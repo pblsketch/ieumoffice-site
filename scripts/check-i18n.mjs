@@ -84,7 +84,8 @@ function comparePage(koHtml, html, lang, address) {
   // language and own address
   const htmlLang = tr.querySelector('html')?.getAttribute('lang')
   if (htmlLang !== lang.code) problems.push(`<html lang="${htmlLang}"> should be "${lang.code}"`)
-  const own = `https://ieumoffice.com/${lang.dir}${address === '/' ? '/' : address}`
+  // Cloudflare Pages serves the static .html pages at the address without the extension
+  const own = `https://ieumoffice.com/${lang.dir}${address.replace(/\.html$/, '')}`
   const canonical = tr.querySelector('link[rel="canonical"]')?.getAttribute('href')
   if (ko.querySelector('link[rel="canonical"]') && canonical !== own) problems.push(`canonical is ${canonical}, should be ${own}`)
   const ogUrl = tr.querySelector('meta[property="og:url"]')?.getAttribute('content')
