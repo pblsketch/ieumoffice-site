@@ -72,7 +72,7 @@
       <p class="meta langs"><a href="/privacy.html" hreflang="ko" lang="ko">한국어</a> · <a href="/en/privacy.html" hreflang="en" lang="en" aria-current="page">English</a> · <a href="/ja/privacy.html" hreflang="ja" lang="ja">日本語</a> · <a href="/zh-tw/privacy.html" hreflang="zh-TW" lang="zh-TW">繁體中文</a> · <a href="/es/privacy.html" hreflang="es" lang="es">Español</a></p>
       <h1>IeumOffice Privacy Policy</h1>
       <p class="meta">
-        Last updated: October 29, 2026 · <a href="#articles">Policy by article</a> · Complete list of data flows:
+        Last updated: November 30, 2026 · <a href="#articles">Policy by article</a> · Complete list of data flows:
         <a href="https://github.com/pblsketch/ieumoffice/blob/main/PRIVACY.md" rel="noopener">PRIVACY.md</a>
       </p>
       <p class="note">
@@ -83,7 +83,8 @@
       <p>
         IeumOffice is a desktop program that opens, edits and saves documents on your own PC.
         The project runs no server of its own, so the app sends nothing to IeumOffice or to its
-        maintainers. It has no usage analytics or telemetry.
+        maintainers. It has no usage analytics or telemetry. The mobile app for Android and iOS is covered
+        under <a href="#mobile">Mobile app</a>.
       </p>
 
       <section id="articles">
@@ -102,7 +103,9 @@
         <ul>
           <li>
             IeumOffice is a desktop program you install and use on your own PC, and the operator runs no server.
-            There is no sign-up or login, and no usage analytics or telemetry.
+            There is no sign-up or login, and no usage analytics or telemetry. The same goes for the mobile app
+            (Android and iOS), which keeps documents and settings on your device only. See
+            <a href="#mobile">Mobile app</a>.
           </li>
           <li>
             Documents, settings and AI chat history are stored only on your PC (on Windows,
@@ -198,10 +201,10 @@
               <td>The periods in Article 4</td>
             </tr>
             <tr>
-              <td>Vercel Inc.<br />(privacy@vercel.com)</td>
+              <td>Cloudflare, Inc.<br />(privacyquestions@cloudflare.com)</td>
               <td>Hosting the website, running the question helper's server function</td>
               <td>The question and the recent conversation in the same window</td>
-              <td>Vercel data centers in the United States and elsewhere / sent over the network when you ask a question</td>
+              <td>Cloudflare data centers in the United States and elsewhere / sent over the network when you ask a question</td>
               <td>Not stored (discarded as soon as it is processed)</td>
             </tr>
             <tr>
@@ -297,7 +300,7 @@
           If this policy changes, the changes and their effective date are posted on this page, and the last-updated
           date at the top is revised. You can see past changes in
           <a href="https://github.com/pblsketch/ieumoffice-site/commits/main/public/privacy.html" rel="noopener">this page's change history</a>.
-          This article-by-article policy takes effect on October 29, 2026.
+          This article-by-article policy takes effect on November 30, 2026.
         </p>
       </section>
 
@@ -511,11 +514,69 @@
         and when it is deleted.
       </p>
 
+      <h2 id="mobile">Mobile app (Android and iOS)</h2>
+      <p>
+        IeumOffice Mobile opens and edits documents on your phone or tablet. Of the desktop features above,
+        subscription programs, Google Drive and the update check are not part of the mobile app. The mobile app
+        also has no accounts, ads, analytics or tracking, and sends nothing to IeumOffice or its maintainers.
+      </p>
+      <h3>What it reads on your device</h3>
+      <p>
+        Only the files and folders you pick in the system picker, and files you send to IeumOffice from other
+        apps. It does not scan the rest of your storage. The PDF tools (merge, split, compress and so on) also run
+        on the device.
+      </p>
+      <h3>What leaves your device</h3>
+      <p>
+        AI is off at first, and while it is off the app makes no AI or search requests. Data leaves only in the
+        cases below, and goes <b>directly</b> from your device to the place named. That service can see your
+        device's public IP address.
+      </p>
+      <ul>
+        <li>
+          <b>Saving an API key.</b> The key is sent to its provider (OpenRouter, Google, OpenAI, Anthropic,
+          DeepSeek, xAI or Mistral) to check it and list models. No document content is sent.
+        </li>
+        <li>
+          <b>AI requests.</b> When you turn AI on and send a request, what you typed, the conversation, the
+          document content the request works on and any photo you attached go to the provider you chose, or to the
+          HTTPS server address you entered. Providers of free connections (OpenRouter free models, the Gemini free
+          tier) may use what they receive to improve their AI.
+        </li>
+        <li>
+          <b>AI internet tools.</b> While they are on, search queries go to Parallel and DuckDuckGo, and requests
+          for pages and pictures go to the site at that address. The app asks you first about an address that has
+          not appeared in the conversation.
+        </li>
+        <li>
+          <b>Image generation</b> (off at first). The prompt and any reference picture go to Google or OpenAI,
+          using the key you saved.
+        </li>
+        <li><b>HTML documents.</b> If a document loads outside resources, requests go to those servers.</li>
+        <li>
+          <b>Send feedback.</b> The app itself sends nothing; it opens the Google survey in your system browser.
+        </li>
+        <li>
+          <b>Print and Share as PDF.</b> A PDF made on the device is handed to the printer or app you choose.
+        </li>
+      </ul>
+      <h3>What stays on your device, and how to delete it</h3>
+      <p>
+        Settings, the lists of recent files, favorites and linked folders, reading positions, recovery copies, up
+        to 20 backups of original HWP files, AI settings and AI-made pictures, temporary files and preview
+        pictures stay in the app's private storage. API keys are encrypted (AES-256-GCM) with a key protected by
+        the Android Keystore or the iOS Keychain. You can delete recovery copies, temporary files, backups and AI
+        results in the app's settings, and removing the app removes everything in its private storage.
+      </p>
+      <p class="note">
+        The complete list for mobile is under "IeumOffice Mobile" in PRIVACY.md.
+      </p>
+
       <h2 id="ask">This site's question helper</h2>
       <p>
         Everything above is about the IeumOffice app. The <b>Ask a question</b> window at the bottom right of
         this site (ieumoffice.com) works separately. When you send it a question, the question and the last few
-        turns of that window's conversation go through the site's server function (Vercel) to Anthropic's
+        turns of that window's conversation go through the site's server function (Cloudflare) to Anthropic's
         Claude. Claude writes the answer from what it finds in IeumOffice's help and guide pages.
       </p>
       <ul>

@@ -72,7 +72,7 @@
       <p class="meta langs"><a href="/privacy.html" hreflang="ko" lang="ko">한국어</a> · <a href="/en/privacy.html" hreflang="en" lang="en">English</a> · <a href="/ja/privacy.html" hreflang="ja" lang="ja" aria-current="page">日本語</a> · <a href="/zh-tw/privacy.html" hreflang="zh-TW" lang="zh-TW">繁體中文</a> · <a href="/es/privacy.html" hreflang="es" lang="es">Español</a></p>
       <h1>プライバシーポリシー</h1>
       <p class="meta">
-        最終更新：2026年10月29日 · <a href="#articles">条項別のプライバシーポリシー</a> · 全項目の一覧（英語）：
+        最終更新：2026年11月30日 · <a href="#articles">条項別のプライバシーポリシー</a> · 全項目の一覧（英語）：
         <a href="https://github.com/pblsketch/ieumoffice/blob/main/PRIVACY.md" rel="noopener">PRIVACY.md</a>
       </p>
       <p class="note">
@@ -175,10 +175,10 @@
               <td>第4条の期間</td>
             </tr>
             <tr>
-              <td>Vercel Inc.<br />（privacy@vercel.com）</td>
+              <td>Cloudflare, Inc.<br />（privacyquestions@cloudflare.com）</td>
               <td>紹介サイトのホスティング、質問アシスタントのサーバー関数の実行</td>
               <td>質問と、同じ画面での直近の会話</td>
-              <td>米国などの Vercel データセンター／質問のときにネットワークで送信</td>
+              <td>米国などの Cloudflare データセンター／質問のときにネットワークで送信</td>
               <td>保存しない（処理後すぐに破棄）</td>
             </tr>
             <tr>
@@ -252,7 +252,7 @@
 
         <h3 id="art11">第11条（ポリシーの変更）</h3>
         <p>
-          このポリシーを変更するときは、このページに変更内容と施行日を掲載し、いちばん上の最終更新日を書き換えます。変更の履歴は<a href="https://github.com/pblsketch/ieumoffice-site/commits/main/public/privacy.html" rel="noopener">このページの変更履歴</a>で見られます。この条項別のポリシーは2026年10月29日から施行します。
+          このポリシーを変更するときは、このページに変更内容と施行日を掲載し、いちばん上の最終更新日を書き換えます。変更の履歴は<a href="https://github.com/pblsketch/ieumoffice-site/commits/main/public/privacy.html" rel="noopener">このページの変更履歴</a>で見られます。この条項別のポリシーは2026年11月30日から施行します。
         </p>
       </section>
 
@@ -408,9 +408,28 @@
         何がどこに残り、いつ削除されるかの全項目の一覧も、PRIVACY.md の「What stays on your PC」にあります。
       </p>
 
+      <h2 id="mobile">モバイルアプリ（Android・iOS）</h2>
+      <p>IeumOffice モバイルは、スマートフォンやタブレットで文書を開いて編集するアプリです。上の PC 向けの内容のうち、サブスクリプションのプログラム、Google ドライブ、新しいバージョンの確認はモバイルアプリにはありません。モバイルアプリにもアカウント・広告・利用統計・追跡はなく、アプリが IeumOffice や開発者に送るものはありません。</p>
+      <h3>端末で読み取るもの</h3>
+      <p>システムのファイル・フォルダー選択画面で利用者が選んだファイルとフォルダー、ほかのアプリから IeumOffice に送られたファイルだけを読み取ります。端末のほかの保存領域は調べません。PDF ツール（結合・分割・圧縮など）も端末の中で処理します。</p>
+      <h3>端末の外に出るもの</h3>
+      <p>AI は最初はオフで、オフの間は AI や検索のリクエストを送りません。次の場合だけ、利用者の端末から記載の送信先へ<b>直接</b>送られます。このとき、そのサービスは端末のグローバル IP アドレスを見ることができます。</p>
+      <ul>
+        <li><b>API キーの保存。</b>キーが正しいかを確かめ、モデルの一覧を受け取るために、そのキーを該当の提供元（OpenRouter、Google、OpenAI、Anthropic、DeepSeek、xAI、Mistral）に送ります。文書の内容は送りません。</li>
+        <li><b>AI への依頼。</b>AI をオンにして依頼すると、入力した文章、会話、依頼が扱う文書の内容、添付した写真が、利用者が選んだ提供元（または利用者が入力した HTTPS サーバー）に送られます。無料接続（OpenRouter の無料モデル、Gemini の無料枠）の提供元は、受け取った内容を AI の改善に使うことがあります。</li>
+        <li><b>AI のインターネットツール。</b>オンの間は、検索語が Parallel と DuckDuckGo に、ページや画像を取得するリクエストがそのアドレスのサイトに送られます。会話に出てきたことのないアドレスは、先に利用者に確認します。</li>
+        <li><b>画像生成</b>（最初はオフ）。オンにすると、画像の説明と参考画像が、利用者がキーを入れた Google または OpenAI に送られます。</li>
+        <li><b>HTML 文書。</b>文書が外部の資料を読み込む場合、そのサーバーにリクエストが送られます。</li>
+        <li><b>意見の送信。</b>アプリが直接送るものはなく、システムのブラウザーで Google のアンケートを開きます。</li>
+        <li><b>印刷・PDF で共有。</b>端末で作った PDF を、利用者が選んだプリンターやアプリに渡します。</li>
+      </ul>
+      <h3>端末に残るものと消し方</h3>
+      <p>設定、最近のファイル・お気に入り・リンクしたフォルダーの一覧、読んでいた位置、復旧用コピー、HWP 原本のバックアップ（最大 20 個）、AI の設定と AI が作った画像、一時ファイルとプレビュー画像が、アプリ専用の保存領域に残ります。API キーは、Android Keystore または iOS キーチェーンが守る鍵で暗号化（AES-256-GCM）して保存します。復旧用コピー・一時ファイル・バックアップ・AI の結果はアプリの設定で消せます。アプリを削除すると、アプリ専用の保存領域のデータも一緒に消えます。</p>
+      <p class="note">モバイルの項目の全一覧は、PRIVACY.md の「IeumOffice Mobile」にあります。</p>
+
       <h2 id="ask">このサイトの質問アシスタント</h2>
       <p>
-        ここまでは IeumOffice のアプリについての内容です。紹介サイト（ieumoffice.com）の右下にある<b>質問する</b>の画面は、アプリとは別に動きます。この画面で質問を送ると、質問と、同じ画面でそれまでにやり取りした会話（直近の数回分）が、サイトのサーバー関数（Vercel）を通って Anthropic の Claude に送られます。Claude は、IeumOffice のヘルプと案内ページから見つけた内容で回答を書きます。
+        ここまでは IeumOffice のアプリについての内容です。紹介サイト（ieumoffice.com）の右下にある<b>質問する</b>の画面は、アプリとは別に動きます。この画面で質問を送ると、質問と、同じ画面でそれまでにやり取りした会話（直近の数回分）が、サイトのサーバー関数（Cloudflare）を通って Anthropic の Claude に送られます。Claude は、IeumOffice のヘルプと案内ページから見つけた内容で回答を書きます。
       </p>
       <ul>
         <li>
