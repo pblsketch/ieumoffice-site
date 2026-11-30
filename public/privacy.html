@@ -72,14 +72,15 @@
       <p class="meta langs"><a href="/privacy.html" hreflang="ko" lang="ko" aria-current="page">한국어</a> · <a href="/en/privacy.html" hreflang="en" lang="en">English</a> · <a href="/ja/privacy.html" hreflang="ja" lang="ja">日本語</a> · <a href="/zh-tw/privacy.html" hreflang="zh-TW" lang="zh-TW">繁體中文</a> · <a href="/es/privacy.html" hreflang="es" lang="es">Español</a></p>
       <h1>개인정보 처리방침</h1>
       <p class="meta">
-        최종 갱신: 2026년 10월 29일 · <a href="#articles">조항별 처리방침</a> · <a href="#english">English version below</a> · 전체 목록(영어):
+        최종 갱신: 2026년 11월 30일 · <a href="#articles">조항별 처리방침</a> · <a href="#english">English version below</a> · 전체 목록(영어):
         <a href="https://github.com/pblsketch/ieumoffice/blob/main/PRIVACY.md" rel="noopener">PRIVACY.md</a>
       </p>
 
       <p>
         이음오피스는 사용자의 PC에서 문서를 열고 고치고 저장하는 데스크톱 프로그램입니다.
         프로젝트가 운영하는 서버가 없어서, 앱이 이음오피스나 만든 사람에게 보내는 것은 아무것도
-        없습니다. 사용 통계와 원격 측정도 없습니다.
+        없습니다. 사용 통계와 원격 측정도 없습니다. Android·iOS용 모바일 앱은 <a href="#mobile">모바일 앱</a>에
+        따로 적었습니다.
       </p>
 
       <section id="articles">
@@ -98,7 +99,8 @@
         <ul>
           <li>
             이음오피스는 사용자의 PC에 설치해 쓰는 데스크톱 프로그램이고, 운영자는 서버를 두지 않습니다.
-            회원가입과 로그인이 없고, 사용 통계·원격 측정도 없습니다.
+            회원가입과 로그인이 없고, 사용 통계·원격 측정도 없습니다. 모바일 앱(Android·iOS)도 같으며, 문서와
+            설정은 기기에만 저장됩니다. 자세한 내용은 <a href="#mobile">모바일 앱</a>에 적습니다.
           </li>
           <li>
             문서, 설정, AI 대화 기록은 사용자의 PC(Windows 기준 <code>%APPDATA%\IeumOffice</code>)에만
@@ -191,10 +193,10 @@
               <td>제4조의 기간</td>
             </tr>
             <tr>
-              <td>Vercel Inc.<br />(privacy@vercel.com)</td>
+              <td>Cloudflare, Inc.<br />(privacyquestions@cloudflare.com)</td>
               <td>소개 사이트 호스팅, 질문 도우미 서버 함수 실행</td>
               <td>질문과 같은 창의 최근 대화</td>
-              <td>미국 등 Vercel 데이터센터 / 질문 시 네트워크로 전송</td>
+              <td>미국 등 Cloudflare 데이터센터 / 질문 시 네트워크로 전송</td>
               <td>저장하지 않음(처리 즉시 폐기)</td>
             </tr>
             <tr>
@@ -284,7 +286,7 @@
         <p>
           이 방침을 바꾸면 이 페이지에 바뀐 내용과 시행일을 게시하고, 맨 위의 최종 갱신일을 고칩니다. 바뀐
           내역은 <a href="https://github.com/pblsketch/ieumoffice-site/commits/main/public/privacy.html" rel="noopener">이 페이지의 변경 기록</a>에서
-          볼 수 있습니다. 이 조항별 방침은 2026년 10월 29일부터 시행합니다.
+          볼 수 있습니다. 이 조항별 방침은 2026년 11월 30일부터 시행합니다.
         </p>
       </section>
 
@@ -489,11 +491,65 @@
         있습니다.
       </p>
 
+      <h2 id="mobile">모바일 앱(Android·iOS)</h2>
+      <p>
+        이음오피스 모바일은 휴대폰과 태블릿에서 문서를 열고 고치는 앱입니다. 위의 PC 내용 가운데 구독 프로그램,
+        Google 드라이브, 새 버전 확인은 모바일 앱에 없습니다. 모바일 앱에도 계정·광고·사용 통계·추적이 없고,
+        앱이 이음오피스나 만든 사람에게 보내는 것은 없습니다.
+      </p>
+      <h3>기기에서 읽는 것</h3>
+      <p>
+        시스템의 파일·폴더 고르기 창에서 사용자가 고른 파일과 폴더, 다른 앱에서 이음오피스로 보낸 파일만
+        읽습니다. 기기의 나머지 저장 공간은 훑지 않습니다. PDF 도구(합치기·나누기·압축 등)도 기기 안에서
+        처리합니다.
+      </p>
+      <h3>기기 밖으로 나가는 것</h3>
+      <p>
+        AI는 처음에 꺼져 있고, 꺼져 있는 동안에는 AI와 검색 요청을 보내지 않습니다. 아래 경우에만, 사용자의
+        기기에서 적힌 곳으로 <b>직접</b> 갑니다. 이때 그 서비스는 기기의 공인 IP 주소를 볼 수 있습니다.
+      </p>
+      <ul>
+        <li>
+          <b>API 키 저장.</b> 키가 맞는지 보고 모델 목록을 받으려고 그 키를 해당 제공자(OpenRouter, Google,
+          OpenAI, Anthropic, DeepSeek, xAI, Mistral)에 보냅니다. 문서 내용은 보내지 않습니다.
+        </li>
+        <li>
+          <b>AI 요청.</b> AI를 켜고 요청하면 입력한 글, 대화, 요청이 다루는 문서 내용, 첨부한 사진이 사용자가
+          고른 제공자(또는 사용자가 넣은 HTTPS 서버 주소)로 갑니다. 무료 연결(OpenRouter 무료 모델, Gemini 무료
+          등급)의 제공자는 받은 내용을 AI 개선에 쓸 수 있습니다.
+        </li>
+        <li>
+          <b>AI의 인터넷 도구.</b> 켜 두면 검색어가 Parallel과 DuckDuckGo로, 페이지와 그림을 가져오는 요청이
+          그 주소의 사이트로 갑니다. 대화에 나온 적 없는 주소는 사용자에게 먼저 묻습니다.
+        </li>
+        <li>
+          <b>그림 생성</b>(처음에 꺼짐). 켜면 그림 설명과 참고 그림이 사용자가 키를 넣은 Google 또는 OpenAI로
+          갑니다.
+        </li>
+        <li><b>HTML 문서.</b> 문서가 바깥 자료를 부르면 그 서버로 요청이 갑니다.</li>
+        <li>
+          <b>의견 보내기.</b> 앱이 직접 보내는 것은 없고, 시스템 브라우저에서 Google 설문을 엽니다.
+        </li>
+        <li>
+          <b>인쇄·PDF로 공유.</b> 기기에서 만든 PDF를 사용자가 고른 프린터나 앱에 넘깁니다.
+        </li>
+      </ul>
+      <h3>기기에 남는 것과 지우는 방법</h3>
+      <p>
+        설정, 최근 파일·즐겨찾기·연결한 폴더 목록, 읽던 위치, 복구 사본, 한글 원본 백업(최대 20개), AI 설정과
+        AI가 만든 그림, 임시 파일과 미리보기 그림이 앱 전용 저장 공간에 남습니다. API 키는 Android Keystore나
+        iOS 키체인이 지키는 키로 암호화해(AES-256-GCM) 저장합니다. 복구 사본·임시 파일·백업·AI 결과는 앱
+        설정에서 지울 수 있고, 앱을 지우면 앱 전용 저장 공간의 자료가 함께 지워집니다.
+      </p>
+      <p class="note">
+        모바일 항목의 전체 목록은 PRIVACY.md의 "IeumOffice Mobile"에 있습니다.
+      </p>
+
       <h2 id="ask">이 사이트의 질문 도우미</h2>
       <p>
         여기까지는 이음오피스 앱에 대한 내용입니다. 소개 사이트(ieumoffice.com) 오른쪽 아래의
         <b>궁금한 점 묻기</b> 창은 앱과 따로 움직입니다. 이 창에 질문을 보내면 질문과 같은 창에서
-        앞서 주고받은 대화(최근 몇 차례)가 사이트의 서버 함수(Vercel)를 거쳐 Anthropic의 Claude로
+        앞서 주고받은 대화(최근 몇 차례)가 사이트의 서버 함수(Cloudflare)를 거쳐 Anthropic의 Claude로
         갑니다. Claude는 이음오피스 도움말과 안내 페이지에서 찾은 내용으로 답을 씁니다.
       </p>
       <ul>
@@ -526,7 +582,7 @@
       <hr />
 
       <h1 id="english">IeumOffice Privacy Policy</h1>
-      <p class="meta">Last updated: October 29, 2026 · The complete list of data flows is in
+      <p class="meta">Last updated: November 30, 2026 · The complete list of data flows is in
         <a href="https://github.com/pblsketch/ieumoffice/blob/main/PRIVACY.md" rel="noopener">PRIVACY.md</a>.
       </p>
 
@@ -534,7 +590,8 @@
         IeumOffice opens, edits and saves documents on your own PC. The project runs no server of
         its own: nothing is sent to IeumOffice or to its maintainers, and the app has no usage
         analytics or telemetry. Data leaves your PC only in the situations listed in PRIVACY.md,
-        and each time it goes directly from your PC to the service named there.
+        and each time it goes directly from your PC to the service named there. The mobile app for Android
+        and iOS is covered in the <a href="/en/privacy.html#mobile">English policy page</a>.
       </p>
 
       <h2>AI requests</h2>
@@ -717,7 +774,7 @@
         Everything above is about the IeumOffice app. The <b>궁금한 점 묻기</b> (ask a question) window at the
         bottom right of this site (ieumoffice.com) works separately: when you send it a question,
         the question and the last few turns of that window's conversation go through the site's
-        server function (Vercel) to Anthropic's Claude, which answers from IeumOffice's help pages.
+        server function (Cloudflare) to Anthropic's Claude, which answers from IeumOffice's help pages.
       </p>
       <ul>
         <li>
