@@ -72,7 +72,7 @@
       <p class="meta langs"><a href="/privacy.html" hreflang="ko" lang="ko">한국어</a> · <a href="/en/privacy.html" hreflang="en" lang="en">English</a> · <a href="/ja/privacy.html" hreflang="ja" lang="ja">日本語</a> · <a href="/zh-tw/privacy.html" hreflang="zh-TW" lang="zh-TW">繁體中文</a> · <a href="/es/privacy.html" hreflang="es" lang="es" aria-current="page">Español</a></p>
       <h1>Política de privacidad</h1>
       <p class="meta">
-        Última actualización: 29 de octubre de 2026 · <a href="#articles">Política artículo por artículo</a> · Lista completa (en inglés):
+        Última actualización: 30 de noviembre de 2026 · <a href="#articles">Política artículo por artículo</a> · Lista completa (en inglés):
         <a href="https://github.com/pblsketch/ieumoffice/blob/main/PRIVACY.md" rel="noopener">PRIVACY.md</a>
       </p>
       <p class="note">
@@ -306,7 +306,7 @@
           Si esta política cambia, se publicarán en esta página los cambios y su fecha de entrada en vigor, y se
           actualizará la fecha de la última actualización que aparece arriba. Puedes ver los cambios en
           <a href="https://github.com/pblsketch/ieumoffice-site/commits/main/public/privacy.html" rel="noopener">el historial de cambios de esta página</a>.
-          Esta política artículo por artículo está en vigor desde el 29 de octubre de 2026.
+          Esta política artículo por artículo está en vigor desde el 30 de noviembre de 2026.
         </p>
       </section>
 
@@ -529,6 +529,25 @@
         La lista completa de qué se guarda, dónde y cuándo se borra también está en la sección «What stays on your
         PC» de PRIVACY.md.
       </p>
+
+      <h2 id="mobile">Aplicación móvil (Android e iOS)</h2>
+      <p>IeumOffice Mobile abre y edita documentos en el teléfono o la tableta. De lo descrito arriba para el PC, los programas de suscripción, Google Drive y la comprobación de versiones nuevas no existen en la aplicación móvil. La aplicación móvil tampoco tiene cuentas, anuncios, estadísticas de uso ni rastreo, y no envía nada a IeumOffice ni a quienes lo desarrollan.</p>
+      <h3>Lo que lee en el dispositivo</h3>
+      <p>Solo los archivos y carpetas que eliges en el selector del sistema y los archivos que envías a IeumOffice desde otras aplicaciones. No examina el resto del almacenamiento. Las herramientas PDF (combinar, dividir, comprimir, etc.) también funcionan en el dispositivo.</p>
+      <h3>Lo que sale del dispositivo</h3>
+      <p>La IA está desactivada al principio y, mientras lo está, la aplicación no hace solicitudes de IA ni de búsqueda. Los datos salen solo en los casos siguientes y van <b>directamente</b> de tu dispositivo al destino indicado. Ese servicio puede ver la dirección IP pública del dispositivo.</p>
+      <ul>
+        <li><b>Guardar una clave de API.</b> La clave se envía a su proveedor (OpenRouter, Google, OpenAI, Anthropic, DeepSeek, xAI o Mistral) para comprobarla y obtener la lista de modelos. No se envía contenido de documentos.</li>
+        <li><b>Solicitudes a la IA.</b> Al activar la IA y enviar una solicitud, lo que escribes, la conversación, el contenido del documento con el que trabaja y las fotos adjuntas se envían al proveedor que elegiste o al servidor HTTPS que indicaste. Los proveedores de las conexiones gratuitas (modelos gratuitos de OpenRouter, nivel gratuito de Gemini) pueden usar lo que reciben para mejorar su IA.</li>
+        <li><b>Herramientas de internet de la IA.</b> Mientras estén activadas, las búsquedas se envían a Parallel y DuckDuckGo, y las solicitudes de páginas e imágenes, al sitio de esa dirección. La aplicación pregunta antes de usar una dirección que no haya aparecido en la conversación.</li>
+        <li><b>Generación de imágenes</b> (desactivada al principio). La descripción y la imagen de referencia se envían a Google u OpenAI con la clave que guardaste.</li>
+        <li><b>Documentos HTML.</b> Si un documento carga recursos externos, las solicitudes van a esos servidores.</li>
+        <li><b>Enviar comentarios.</b> La aplicación no envía nada por sí misma; abre el formulario de Google en el navegador del sistema.</li>
+        <li><b>Imprimir y compartir como PDF.</b> El PDF creado en el dispositivo se entrega a la impresora o aplicación que elijas.</li>
+      </ul>
+      <h3>Lo que queda en el dispositivo y cómo borrarlo</h3>
+      <p>Los ajustes, las listas de archivos recientes, favoritos y carpetas vinculadas, las posiciones de lectura, las copias de recuperación, hasta 20 copias de seguridad de originales HWP, los ajustes de IA y las imágenes creadas por la IA, los archivos temporales y las vistas previas quedan en el almacenamiento privado de la aplicación. Las claves de API se cifran (AES-256-GCM) con una clave protegida por Android Keystore o el llavero de iOS. Las copias de recuperación, los archivos temporales, las copias de seguridad y los resultados de IA se pueden borrar en los ajustes; al desinstalar la aplicación se borra todo lo que hay en su almacenamiento privado.</p>
+      <p class="note">La lista completa para móviles está en «IeumOffice Mobile», en PRIVACY.md.</p>
 
       <h2 id="ask">El asistente de preguntas de este sitio</h2>
       <p>
