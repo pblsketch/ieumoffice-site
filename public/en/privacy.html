@@ -137,6 +137,11 @@
               <td>Entered by the user in a Google Form</td>
             </tr>
             <tr>
+              <td>AI answer report (mobile app)</td>
+              <td>Reason, app version, operating system, AI provider and model<br />Optional: the AI answer</td>
+              <td>Sent by the user from the app (Google Form)</td>
+            </tr>
+            <tr>
               <td>Email inquiries</td>
               <td>The sender's email address and display name, the message and its attachments</td>
               <td>Mail the user sends to pblsketch@gmail.com</td>
@@ -149,7 +154,7 @@
           </tbody>
         </table>
         <p>
-          The IeumOffice program sends no personal information to the operator. The website uses no cookies or
+          The IeumOffice program sends no personal information to the operator. The one exception in the mobile app is an AI answer report the user chooses to send, with the items in the table above. The website uses no cookies or
           visitor analytics tools, and the question helper's log keeps no IP addresses or browser details. The
           operator does not collect unique identifiers such as resident registration numbers, or sensitive
           information.
@@ -158,6 +163,7 @@
         <h3 id="art3">Article 3 (Purposes)</h3>
         <ul>
           <li>Feedback survey: checking and reproducing bugs, improving features, and replying if you left an email address</li>
+          <li>AI answer report (mobile app): checking a problem with an AI answer and improving the feature</li>
           <li>Email inquiries: reading the inquiry and replying</li>
           <li>Question helper: answering questions, and finding the questions it could not answer so the help pages can be filled in</li>
         </ul>
@@ -170,6 +176,7 @@
         <h3 id="art4">Article 4 (Retention and destruction)</h3>
         <ul>
           <li>Feedback survey responses and email inquiries: destroyed one year after handling (such as a reply) is finished.</li>
+          <li>AI answer reports (mobile app): destroyed one year after handling is finished.</li>
           <li>Question helper log: deleted automatically after 90 days.</li>
           <li>If you ask for deletion, the information is destroyed without delay, even before that period ends.</li>
         </ul>
@@ -195,8 +202,8 @@
           <tbody>
             <tr>
               <td>Google LLC<br />(<a href="https://support.google.com/policies/contact/general_privacy_form" rel="noopener">privacy inquiry form</a>)</td>
-              <td>Storing survey responses and question logs (Google Forms, Google Sheets), receiving inquiry mail (Gmail)</td>
-              <td>The survey, mail and question log items in Article 2</td>
+              <td>Storing survey responses, AI answer reports and question logs (Google Forms, Google Sheets), receiving inquiry mail (Gmail)</td>
+              <td>The survey, AI answer report, mail and question log items in Article 2</td>
               <td>Google data centers in the United States and elsewhere / sent over the network when you submit the survey, send mail or ask a question</td>
               <td>The periods in Article 4</td>
             </tr>
@@ -518,7 +525,8 @@
       <p>
         IeumOffice Mobile opens and edits documents on your phone or tablet. Of the desktop features above,
         subscription programs, Google Drive and the update check are not part of the mobile app. The mobile app
-        also has no accounts, ads, analytics or tracking, and sends nothing to IeumOffice or its maintainers.
+        also has no accounts, ads, analytics or tracking. Apart from an AI answer report you choose to send (below),
+        the app sends nothing to its maintainers.
       </p>
       <h3>What it reads on your device</h3>
       <p>
@@ -548,10 +556,7 @@
           for pages and pictures go to the site at that address. The app asks you first about an address that has
           not appeared in the conversation.
         </li>
-        <li>
-          <b>Image generation</b> (off at first). The prompt and any reference picture go to Google or OpenAI,
-          using the key you saved.
-        </li>
+        <li><b>AI answer report.</b> When you tap Report under an AI answer and then Send, the reason you picked, the app version, the OS name and version, and the AI provider and model name (only "custom" for your own server) go to the maintainer's Google Form. The AI answer itself goes only if you tick its box. The document, what you typed, API keys, your name and your email are not sent. The app shows everything that will be sent first.</li>
         <li><b>HTML documents.</b> If a document loads outside resources, requests go to those servers.</li>
         <li>
           <b>Send feedback.</b> The app itself sends nothing; it opens the Google survey in your system browser.
