@@ -138,6 +138,11 @@
               <td>El usuario los escribe directamente en un formulario de Google</td>
             </tr>
             <tr>
+              <td>Denuncia de respuestas de la IA (app móvil)</td>
+              <td>Motivo, versión de la app, sistema operativo, proveedor y modelo de IA<br />Opcional: la respuesta de la IA</td>
+              <td>El usuario la envía desde la app (formulario de Google)</td>
+            </tr>
+            <tr>
               <td>Consultas por correo electrónico</td>
               <td>Dirección de correo y nombre visible del remitente, contenido del mensaje y archivos adjuntos</td>
               <td>Mensajes que el usuario envía a pblsketch@gmail.com</td>
@@ -150,7 +155,7 @@
           </tbody>
         </table>
         <p>
-          El programa IeumOffice no envía ninguna información personal al responsable. El sitio web no usa cookies
+          El programa IeumOffice no envía ninguna información personal al responsable. La única excepción de la app móvil es la denuncia de una respuesta de la IA que el usuario decide enviar, con los datos de la tabla anterior. El sitio web no usa cookies
           ni herramientas de análisis de visitas, y el registro del asistente de preguntas no guarda la dirección IP
           ni datos del navegador. No se recogen identificadores únicos, como el número de registro de residente, ni
           datos sensibles.
@@ -159,6 +164,7 @@
         <h3 id="art3">Artículo 3 (Finalidad del tratamiento)</h3>
         <ul>
           <li>Formulario de «Enviar comentarios»: comprobar y reproducir errores, mejorar funciones y, si dejaste tu correo, responderte</li>
+          <li>Denuncia de respuestas de la IA (app móvil): revisar un problema en una respuesta de la IA y mejorar la función</li>
           <li>Consultas por correo electrónico: leer la consulta y responder</li>
           <li>Asistente de preguntas: responder preguntas y detectar las que no supo responder para completar las guías</li>
         </ul>
@@ -171,6 +177,7 @@
         <h3 id="art4">Artículo 4 (Plazo de conservación y eliminación)</h3>
         <ul>
           <li>Respuestas del formulario de «Enviar comentarios» y consultas por correo: se eliminan cuando pasa un año desde que se terminó de tramitarlas (por ejemplo, desde la respuesta).</li>
+          <li>Denuncias de respuestas de la IA (app móvil): se eliminan cuando pasa un año desde que se terminó de tramitarlas.</li>
           <li>Registro del asistente de preguntas: se borra automáticamente a los 90 días.</li>
           <li>Si el usuario pide que se eliminen, se eliminan sin demora aunque no haya vencido el plazo.</li>
         </ul>
@@ -197,8 +204,8 @@
           <tbody>
             <tr>
               <td>Google LLC<br />(<a href="https://support.google.com/policies/contact/general_privacy_form" rel="noopener">formulario de consultas de privacidad</a>)</td>
-              <td>Guardar las respuestas del formulario y el registro de preguntas (Formularios y Hojas de cálculo de Google), recibir los correos de consulta (Gmail)</td>
-              <td>Los datos del formulario, los correos y el registro de preguntas del artículo 2</td>
+              <td>Guardar las respuestas del formulario, las denuncias de respuestas de la IA y el registro de preguntas (Formularios y Hojas de cálculo de Google), recibir los correos de consulta (Gmail)</td>
+              <td>Los datos del formulario, las denuncias de respuestas de la IA, los correos y el registro de preguntas del artículo 2</td>
               <td>Centros de datos de Google en Estados Unidos y otros países / se envían por la red al enviar el formulario, mandar un correo o hacer una pregunta</td>
               <td>El plazo del artículo 4</td>
             </tr>
@@ -531,7 +538,7 @@
       </p>
 
       <h2 id="mobile">Aplicación móvil (Android e iOS)</h2>
-      <p>IeumOffice Mobile abre y edita documentos en el teléfono o la tableta. De lo descrito arriba para el PC, los programas de suscripción, Google Drive y la comprobación de versiones nuevas no existen en la aplicación móvil. La aplicación móvil tampoco tiene cuentas, anuncios, estadísticas de uso ni rastreo, y no envía nada a IeumOffice ni a quienes lo desarrollan.</p>
+      <p>IeumOffice Mobile abre y edita documentos en el teléfono o la tableta. De lo descrito arriba para el PC, los programas de suscripción, Google Drive y la comprobación de versiones nuevas no existen en la aplicación móvil. La aplicación móvil tampoco tiene cuentas, anuncios, estadísticas de uso ni rastreo. Salvo la denuncia de una respuesta de la IA que decidas enviar (más abajo), no envía nada a quienes la desarrollan.</p>
       <h3>Lo que lee en el dispositivo</h3>
       <p>Solo los archivos y carpetas que eliges en el selector del sistema y los archivos que envías a IeumOffice desde otras aplicaciones. No examina el resto del almacenamiento. Las herramientas PDF (combinar, dividir, comprimir, etc.) también funcionan en el dispositivo.</p>
       <h3>Lo que sale del dispositivo</h3>
@@ -540,7 +547,7 @@
         <li><b>Guardar una clave de API.</b> La clave se envía a su proveedor (OpenRouter, Google, OpenAI, Anthropic, DeepSeek, xAI o Mistral) para comprobarla y obtener la lista de modelos. No se envía contenido de documentos.</li>
         <li><b>Solicitudes a la IA.</b> Al activar la IA y enviar una solicitud, lo que escribes, la conversación, el contenido del documento con el que trabaja y las fotos adjuntas se envían al proveedor que elegiste o al servidor HTTPS que indicaste. Los proveedores de las conexiones gratuitas (modelos gratuitos de OpenRouter, nivel gratuito de Gemini) pueden usar lo que reciben para mejorar su IA.</li>
         <li><b>Herramientas de internet de la IA.</b> Mientras estén activadas, las búsquedas se envían a Parallel y DuckDuckGo, y las solicitudes de páginas e imágenes, al sitio de esa dirección. La aplicación pregunta antes de usar una dirección que no haya aparecido en la conversación.</li>
-        <li><b>Generación de imágenes</b> (desactivada al principio). La descripción y la imagen de referencia se envían a Google u OpenAI con la clave que guardaste.</li>
+        <li><b>Denuncia de una respuesta de la IA.</b> Al pulsar Denunciar bajo una respuesta y luego Enviar, el motivo elegido, la versión de la app, el nombre y la versión del sistema operativo y el proveedor y modelo de IA (solo «custom» en un servidor propio) se envían al formulario de Google del desarrollador. La respuesta de la IA se envía solo si marcas su casilla. No se envían el documento, lo que escribiste, las claves de API, tu nombre ni tu correo. Antes de enviar se muestra todo lo que se enviará.</li>
         <li><b>Documentos HTML.</b> Si un documento carga recursos externos, las solicitudes van a esos servidores.</li>
         <li><b>Enviar comentarios.</b> La aplicación no envía nada por sí misma; abre el formulario de Google en el navegador del sistema.</li>
         <li><b>Imprimir y compartir como PDF.</b> El PDF creado en el dispositivo se entrega a la impresora o aplicación que elijas.</li>
