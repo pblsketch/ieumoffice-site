@@ -61,6 +61,44 @@
 
       <!-- Newest first. Each release adds one <article> at the top (see the site README, "after releasing a new version"). -->
 
+      <article class="release" id="v0.13.5">
+        <p class="release-meta"><b>0.13.5</b><time datetime="2026-12-04">2026 年 12 月 4 日</time></p>
+        <div class="split-head">
+          <h2>Hangul 頁面版面整理、<br />72 款簡報範本與 Mac 簽章</h2>
+          <p>Hangul 文件檢查新增頁面版面整理，簡報新增 72 款設計範本，Word 新增垂直尺規。Mac 版已取得 Apple 的簽章與公證，第一次打開時不會出現警告。</p>
+        </div>
+        <figure class="window window-flat new-shot">
+          <img src="/shots/hwp-pagefit-0135-1600.webp" srcset="/shots/hwp-pagefit-0135-1600.webp 1600w, /shots/hwp-pagefit-0135-2880.webp 2880w" sizes="(min-width: 1230px) 1180px, 96vw" alt="在 Hangul 編輯器開啟秋季書展企劃書（.hwpx），並在右側開啟文件檢查窗格的畫面。檢查規則組為韓國行政安全部行政文件撰寫指引 2.0，下方是選了公文・報告的欄位，以及整理頁面、檢查範本預留字兩個按鈕，並顯示已整理 7 處（2 → 2 頁）的結果。" loading="lazy" />
+        </figure>
+        <p class="new-caption"><b>Hangul 頁面版面整理與範本預留字檢查</b> 在文件檢查窗格中選擇最少修正、方便閱讀或公文・報告其中一種，再按整理頁面，就會一次修正只有一兩行跑到下一頁的段落、單獨留在頁尾的標題、跨頁表格的標題列等問題。按一次復原即可回到原狀。檢查範本預留字會找出範本中留下的預留文字，例如 ○○、□□、「（範例）」或代稱用的假名。</p>
+        <figure class="window window-flat new-shot">
+          <img src="/shots/slides-templates-0135-1600.webp" srcset="/shots/slides-templates-0135-1600.webp 1600w, /shots/slides-templates-0135-2880.webp 2880w" sizes="(min-width: 1230px) 1180px, 96vw" alt="簡報編輯器的選擇範本視窗。左側有範本搜尋欄、全部・報告・講課・介紹・資料篩選，以及 72 個範本清單（Coral、Blue Professional、Monochrome、Neo-Grid Bold 等），右側是所選 Coral 範本的封面樣本與封面・內文・圖解預覽，下方有「使用此樣式」按鈕。" loading="lazy" />
+        </figure>
+        <p class="new-caption"><b>72 款簡報設計範本</b> 在簡報 AI 助理的範本視窗中，可依名稱搜尋 72 款範本，或以報告・講課・介紹・資料篩選。比較封面・內文・圖解樣本後按「使用此樣式」，AI 就會用這個設計製作下一份簡報。做好的檔案也能直接在 PowerPoint 中編輯。</p>
+        <figure class="window window-flat new-shot">
+          <img src="/shots/docs-ruler-0135-1600.webp" srcset="/shots/docs-ruler-0135-1600.webp 1600w, /shots/docs-ruler-0135-2880.webp 2880w" sizes="(min-width: 1230px) 1180px, 96vw" alt="在 Word 編輯器開啟秋季書展企劃書（.docx）的畫面。檢視分頁的尺規按鈕已開啟，文件上方有水平尺規，左側有垂直尺規。" loading="lazy" />
+        </figure>
+        <p class="new-caption"><b>Word 垂直尺規</b> 開啟檢視 → 尺規後，文件左側也會出現垂直尺規，可以一邊看上下邊界一邊調整。水平尺規在捲動時會固定在上方。</p>
+        <dl class="hwp-facts new-facts">
+          <div>
+            <dt>Mac 版簽章與公證</dt>
+            <dd>Mac 版以 Apple 開發者憑證簽章，並取得 Apple 的公證。第一次打開時不會出現「無法驗證開發者」的警告，也不必到系統設定按「強制打開」。</dd>
+          </div>
+          <div>
+            <dt>遮蔽個人資料後再傳給 AI</dt>
+            <dd>在 Hangul 編輯器的 AI 窗格開啟個人資料假名化後，姓名、身分證字號、電話號碼、帳號等資料會先在電腦內換成假名再傳給 AI，寫回文件時再換回原本的值。這是依規則尋找的方式，無法找出所有個人資料，預設為關閉。</dd>
+          </div>
+          <div>
+            <dt>PDF 直線工具與插入圖片頁</dt>
+            <dd>PDF 註解新增直線工具，並可在匯入頁面時選擇 JPEG・PNG 圖片，作為一頁插入。Windows 自動更新從這個版本起只下載有變更的部分。</dd>
+          </div>
+        </dl>
+        <p class="credit">同時修正 Hangul 表格儲存格高度無法縮小、超過 100 頁的 Word 文件匯出 PDF 要花好幾分鐘（50 頁文件從 179 秒縮短為 7 秒）、Word AI 潤飾會刪除註腳・連結・字元格式、Excel 儲存期間修改的內容消失，以及資料驗證沒有擋下輸入的問題。</p>
+        <p class="credit">
+          <a href="https://github.com/pblsketch/ieumoffice/releases/tag/v0.13.5" rel="noopener">查看 0.13.5 的完整修正內容</a>
+        </p>
+      </article>
+
       <article class="release" id="v0.13.4">
         <p class="release-meta"><b>0.13.4</b><time datetime="2026-11-28">2026 年 11 月 28 日</time></p>
         <div class="split-head">

@@ -613,17 +613,13 @@
           <div class="mac-guide-body">
             <p>
               Funciona con macOS 12 o posterior. Mira el chip en el menú Apple → <b>Acerca de este Mac</b>. Si empieza por
-              <b>Apple M</b>, descarga el archivo para Apple Silicon; si dice <b>Intel</b>, el archivo para Intel. Es una aplicación
-              gratuita sin firma de desarrollador de Apple, así que la primera vez tienes que permitirla tú.
+              <b>Apple M</b>, descarga el archivo para Apple Silicon; si dice <b>Intel</b>, el archivo para Intel. Desde la 0.13.5, la versión
+              para Mac está firmada y notarizada por Apple, así que se abre sin advertencias la primera vez.
             </p>
             <ol>
               <li>Abre el <code>.dmg</code> descargado y arrastra IeumOffice a la carpeta <b>Aplicaciones</b>.</li>
-              <li>Abre IeumOffice desde la carpeta Aplicaciones. Si aparece una advertencia, pulsa <b>OK</b>.</li>
-              <li>Abre <b>Ajustes del Sistema → Privacidad y seguridad</b>, pulsa <b>Abrir igualmente</b> junto a «Se ha bloqueado “IeumOffice”», más abajo, y escribe la contraseña del Mac.</li>
-              <li>En la ventana que vuelve a aparecer, pulsa <b>Abrir</b>. A partir de entonces se abre directamente.</li>
+              <li>Abre IeumOffice desde la carpeta Aplicaciones. Si macOS te pregunta una vez si quieres abrir una aplicación descargada de internet, pulsa <b>Abrir</b>.</li>
             </ol>
-            <p>Si aparece que «está dañado y no se puede abrir», no lo muevas a la papelera: ejecuta esta línea en Terminal y vuelve a abrirlo.</p>
-            <pre><code>xattr -dr com.apple.quarantine /Applications/IeumOffice.app</code></pre>
             <p>
               Desde la 0.12.11, si la aplicación está en la carpeta Aplicaciones, basta con pulsar <b>Actualizar ahora</b> →
               <b>Reiniciar e instalar</b> en la ventana de actualización para pasar a la versión nueva y volver a abrirla. Si

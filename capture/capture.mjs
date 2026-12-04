@@ -1053,6 +1053,67 @@ async function htmlTemplates0134Shot(app, shell) {
   console.log('wrote html-templates-0134')
 }
 
+/** 0.13.5: Hangul document check panel with the page-fit tidy bar, after one run on the HWPX report. */
+async function hwpPagefit0135Shot(app, shell, scratch) {
+  const file = join(scratch.docs, '가을 북페어', '가을북페어_기획서.hwpx')
+  cpSync(join(HERE, 'samples-extra', '가을북페어_기획서.hwpx'), file)
+  const before = [...app.windows()]
+  await shell.evaluate((path) => window.aiOffice.openPath(path), file)
+  const page = await editorPage(app, before)
+  await page.waitForSelector('.hwp-app[data-phase="ready"]', { timeout: 90_000 })
+  await sleep(2500)
+  const collapseAi = page.locator('.ai-panel-collapse').first()
+  if (await collapseAi.isVisible().catch(() => false)) await collapseAi.click()
+  await sleep(800)
+  await page.locator('.hwp-topbar-button', { hasText: '문서 점검' }).first().click()
+  await page.locator('.doc-check').first().waitFor({ state: 'visible', timeout: 15_000 })
+  await sleep(2500)
+  await page.locator('select[aria-label="쪽 맞춤 다듬기"]').first().selectOption('gongmun')
+  await page.locator('.doc-check-fix', { hasText: '쪽 다듬기' }).first().click()
+  await page.locator('.doc-check-note').first().waitFor({ state: 'visible', timeout: 30_000 }).catch(() => {})
+  await sleep(2000)
+  await shot(app, 'hwp-pagefit-0135')
+  console.log('wrote hwp-pagefit-0135')
+}
+
+/** 0.13.5: Slides AI helper on a new deck, with the template gallery dialog open. */
+async function slidesTemplates0135Shot(app, shell) {
+  await shell.evaluate(() => window.aiOfficeTabs.activate('home'))
+  await sleep(1000)
+  const before = [...app.windows()]
+  await shell.locator('.quick-card[data-kind="pptx"]').first().click()
+  const page = await editorPage(app, before)
+  await page.locator('[data-template-browse]').first().waitFor({ state: 'visible', timeout: 30_000 })
+  await sleep(1500)
+  await page.locator('[data-template-browse]').first().click()
+  await page.locator('.ai-tpl-dialog').first().waitFor({ state: 'visible', timeout: 15_000 })
+  await sleep(4000)
+  await shot(app, 'slides-templates-0135')
+  console.log('wrote slides-templates-0135')
+  await page.keyboard.press('Escape').catch(() => {})
+  await sleep(600)
+}
+
+/** 0.13.5: Word editor with the horizontal and the new vertical ruler shown. */
+async function docsRuler0135Shot(app, shell, opened) {
+  const entry = opened.find(([name]) => name === 'docs')
+  if (!entry) return
+  await shell.locator('.tab-title', { hasText: entry[1] }).first().click()
+  await sleep(2000)
+  const page = app.windows().find((p) => p.url().includes('://docs/'))
+  if (!page) return
+  await page.getByText('보기', { exact: true }).first().click()
+  await sleep(800)
+  const ruler = page.locator('button.rb-big[data-tip="눈금자 표시/숨기기"]').first()
+  if (!(await ruler.getAttribute('class')).includes('active')) await ruler.click()
+  await sleep(2500)
+  const collapseAi = page.locator('.ai-panel-collapse').first()
+  if (await collapseAi.isVisible().catch(() => false)) await collapseAi.click()
+  await sleep(1500)
+  await shot(app, 'docs-ruler-0135')
+  console.log('wrote docs-ruler-0135')
+}
+
 const want = (name) => !ONLY.length || ONLY.includes(name)
 
 async function main() {
@@ -1174,6 +1235,9 @@ async function main() {
     if (want('file-panel-0134')) await filePanel0134Shot(app, shell, opened)
     if (want('antigravity-0134')) await antigravity0134Shot(app, shell)
     if (want('html-templates-0134')) await htmlTemplates0134Shot(app, shell)
+    if (want('docs-ruler-0135')) await docsRuler0135Shot(app, shell, opened)
+    if (want('slides-templates-0135')) await slidesTemplates0135Shot(app, shell)
+    if (want('hwp-pagefit-0135')) await hwpPagefit0135Shot(app, shell, scratch)
   } finally {
     // an imported document is unsaved and may ask before the app closes: do not wait on it
     if (app) {

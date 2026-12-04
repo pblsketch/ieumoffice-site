@@ -610,17 +610,13 @@
           <div class="mac-guide-body">
             <p>
               It runs on macOS 12 or later. Check your chip under Apple menu → <b>About This Mac</b>. If it starts with
-              <b>Apple M</b>, get the Apple Silicon file; if it says <b>Intel</b>, get the Intel file. It is a free app
-              without an Apple developer signature, so you allow it yourself the first time only.
+              <b>Apple M</b>, get the Apple Silicon file; if it says <b>Intel</b>, get the Intel file. From 0.13.5, the Mac
+              version is signed and notarized by Apple, so it opens without a warning the first time.
             </p>
             <ol>
               <li>Open the downloaded <code>.dmg</code> and drag IeumOffice into the <b>Applications</b> folder.</li>
-              <li>Open IeumOffice from the Applications folder. When a warning appears, click <b>Done</b>.</li>
-              <li>Open <b>System Settings → Privacy &amp; Security</b>, click <b>Open Anyway</b> next to "“IeumOffice” was blocked …" near the bottom, and enter your Mac password.</li>
-              <li>In the window that appears again, click <b>Open</b>. From then on it opens directly.</li>
+              <li>Open IeumOffice from the Applications folder. If macOS asks once whether to open an app downloaded from the internet, click <b>Open</b>.</li>
             </ol>
-            <p>If it says "… is damaged and can't be opened", don't move it to the Trash. Run the line below in Terminal, then open it again.</p>
-            <pre><code>xattr -dr com.apple.quarantine /Applications/IeumOffice.app</code></pre>
             <p>
               From 0.12.11, an app in the Applications folder updates itself: in the update window, click <b>Update Now</b> →
               <b>Restart &amp; Install</b>, and it changes to the new version and opens again. If you are on 0.12.10 or

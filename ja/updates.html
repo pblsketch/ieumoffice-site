@@ -61,6 +61,44 @@
 
       <!-- Newest first. Each release adds one <article> at the top (README "after releasing a new version"). -->
 
+      <article class="release" id="v0.13.5">
+        <p class="release-meta"><b>0.13.5</b><time datetime="2026-12-04">2026年12月4日</time></p>
+        <div class="split-head">
+          <h2>ハングルのページ収まり調整、<br />スライドテンプレート 72 種と Mac 署名</h2>
+          <p>ハングル文書チェックにページ収まり調整を、スライドにデザインテンプレート 72 種を、Word に縦ルーラーを加えました。Mac 版は Apple の署名と公証を受け、最初に開くときも警告なしで開きます。</p>
+        </div>
+        <figure class="window window-flat new-shot">
+          <img src="/shots/hwp-pagefit-0135-1600.webp" srcset="/shots/hwp-pagefit-0135-1600.webp 1600w, /shots/hwp-pagefit-0135-2880.webp 2880w" sizes="(min-width: 1230px) 1180px, 96vw" alt="ハングルエディターで秋のブックフェア企画書（.hwpx）を開き、右側に文書チェックパネルを表示した画面。チェック規則セットは韓国行政安全部の行政文書作成ガイドライン 2.0 で、その下に公文・報告書を選んだ欄と、ページ調整・様式の仮置き確認のボタンがあり、7 か所を調整（2 → 2 ページ）という結果が見えます。" loading="lazy" />
+        </figure>
+        <p class="new-caption"><b>ハングルのページ収まり調整と様式の仮置き確認</b> 文書チェックパネルで最小限の補正・読みやすく・公文・報告書のどれかを選んでページ調整を押すと、次のページに 1～2 行だけはみ出した段落、ページ末に 1 つだけ残った見出し、複数ページにまたがる表の見出し行などをまとめて直します。元に戻すを 1 回押せば元どおりになります。様式の仮置き確認は、○○、□□、「（例）」、仮の人名のように様式に残った仮置きの文字を探します。</p>
+        <figure class="window window-flat new-shot">
+          <img src="/shots/slides-templates-0135-1600.webp" srcset="/shots/slides-templates-0135-1600.webp 1600w, /shots/slides-templates-0135-2880.webp 2880w" sizes="(min-width: 1230px) 1180px, 96vw" alt="スライドエディターのテンプレート選択画面。左側にテンプレート検索欄と、すべて・報告書・講義・紹介・データのフィルター、テンプレート 72 件の一覧（Coral、Blue Professional、Monochrome、Neo-Grid Bold など）があり、右側に選んだ Coral テンプレートの表紙見本と表紙・本文・図解のプレビュー、下に「このスタイルを使う」ボタンが見えます。" loading="lazy" />
+        </figure>
+        <p class="new-caption"><b>スライドのデザインテンプレート 72 種</b> スライド AI アシスタントのテンプレート画面で、72 種を名前で探したり、報告書・講義・紹介・データで絞り込んだりできます。表紙・本文・図解の見本を見比べて「このスタイルを使う」を押すと、AI が次の発表資料をそのデザインで作ります。作ったファイルは PowerPoint でもそのまま編集できます。</p>
+        <figure class="window window-flat new-shot">
+          <img src="/shots/docs-ruler-0135-1600.webp" srcset="/shots/docs-ruler-0135-1600.webp 1600w, /shots/docs-ruler-0135-2880.webp 2880w" sizes="(min-width: 1230px) 1180px, 96vw" alt="Word エディターで秋のブックフェア企画書（.docx）を開いた画面。表示タブのルーラーボタンがオンになり、文書の上に横ルーラー、左に縦ルーラーが表示されています。" loading="lazy" />
+        </figure>
+        <p class="new-caption"><b>Word の縦ルーラー</b> 表示 → ルーラーをオンにすると、文書の左側に縦ルーラーも表示され、上下の余白を見ながら調整できます。横ルーラーはスクロールしても上に固定されます。</p>
+        <dl class="hwp-facts new-facts">
+          <div>
+            <dt>Mac 版の署名と公証</dt>
+            <dd>Mac 版を Apple の開発者証明書で署名し、Apple の公証を受けています。最初に開くときに「開発元を確認できない」という警告が出ず、システム設定で「このまま開く」を押す必要もありません。</dd>
+          </div>
+          <div>
+            <dt>個人情報を伏せて AI に送る</dt>
+            <dd>ハングルエディターの AI パネルで個人情報の仮名化をオンにすると、氏名・住民登録番号・電話番号・口座番号などの値を PC 内で仮の値に置き換えて AI に送り、文書に書き込むときに元の値に戻します。規則で探す方式なので、すべての個人情報を見つけられるわけではありません。初期設定はオフです。</dd>
+          </div>
+          <div>
+            <dt>PDF の直線ツールと画像ページの挿入</dt>
+            <dd>PDF の注釈に直線ツールを加え、ページの取り込みで JPEG・PNG 画像を選んで 1 ページとして挿入できるようにしました。Windows の自動更新は今回から変更部分だけをダウンロードします。</dd>
+          </div>
+        </dl>
+        <p class="credit">ハングルの表のセルの高さが縮まらなかった問題、100 ページを超える Word 文書の PDF 書き出しに数分かかっていた問題（50 ページの文書で 179 秒 → 7 秒）、Word の AI 推敲が脚注・リンク・文字書式を消していた問題、Excel で保存中に編集した内容が消えていた問題と、データの入力規則が入力を止めていなかった問題を修正しました。</p>
+        <p class="credit">
+          <a href="https://github.com/pblsketch/ieumoffice/releases/tag/v0.13.5" rel="noopener">0.13.5 で修正した内容まですべて見る</a>
+        </p>
+      </article>
+
       <article class="release" id="v0.13.4">
         <p class="release-meta"><b>0.13.4</b><time datetime="2026-11-28">2026年11月28日</time></p>
         <div class="split-head">

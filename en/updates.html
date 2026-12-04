@@ -62,6 +62,49 @@
 
       <!-- Newest first. Each release adds one <article> at the top (see the README section on what to do after a release). -->
 
+      <article class="release" id="v0.13.5">
+        <p class="release-meta"><b>0.13.5</b><time datetime="2026-12-04">December 4, 2026</time></p>
+        <div class="split-head">
+          <h2>Hangul page-fit tidy,<br />72 slide templates and Mac signing</h2>
+          <p>
+            Adds page-fit tidying to the Hangul document check, 72 design templates to Slides, and a vertical ruler to
+            Word. The Mac version is now signed and notarized by Apple, so it opens without a warning the first time.
+          </p>
+        </div>
+        <figure class="window window-flat new-shot">
+          <img src="/shots/hwp-pagefit-0135-1600.webp" srcset="/shots/hwp-pagefit-0135-1600.webp 1600w, /shots/hwp-pagefit-0135-2880.webp 2880w" sizes="(min-width: 1230px) 1180px, 96vw" alt="The Hangul editor with a fall book fair plan (.hwpx) open and the document check pane on the right. The rule set is the Ministry of the Interior and Safety administrative document guidelines 2.0. Below it, the Official letters and reports option is selected next to the Tidy pages and Check form placeholders buttons, and the result reads 7 spots tidied (2 → 2 pages)." loading="lazy" />
+        </figure>
+        <p class="new-caption"><b>Hangul page-fit tidy and form placeholder check</b> In the document check pane, pick Minimal fixes, Easy to read, or Official letters and reports, then click Tidy pages. It fixes things like a paragraph that spills only a line or two onto the next page, a heading left alone at the bottom of a page, and the header rows of tables that run across pages, all at once. A single undo puts everything back. Check form placeholders finds placeholders left in a form, such as ○○, □□, "(example)" or a stand-in name like John Doe.</p>
+        <figure class="window window-flat new-shot">
+          <img src="/shots/slides-templates-0135-1600.webp" srcset="/shots/slides-templates-0135-1600.webp 1600w, /shots/slides-templates-0135-2880.webp 2880w" sizes="(min-width: 1230px) 1180px, 96vw" alt="The Choose a template window in the Slides editor. On the left are a template search box, filters for All, Report, Lecture, Intro and Data, and a list of 72 templates (Coral, Blue Professional, Monochrome, Neo-Grid Bold and more). On the right are a cover sample of the selected Coral template, previews of its cover, body and diagram slides, and a Use this style button at the bottom." loading="lazy" />
+        </figure>
+        <p class="new-caption"><b>72 slide design templates</b> In the template window of the Slides AI assistant, search the 72 templates by name or narrow them down to Report, Lecture, Intro or Data. Compare the cover, body and diagram samples, then click Use this style, and the AI makes your next presentation in that design. You can keep editing the file in PowerPoint as is.</p>
+        <figure class="window window-flat new-shot">
+          <img src="/shots/docs-ruler-0135-1600.webp" srcset="/shots/docs-ruler-0135-1600.webp 1600w, /shots/docs-ruler-0135-2880.webp 2880w" sizes="(min-width: 1230px) 1180px, 96vw" alt="The Word editor with a fall book fair plan (.docx) open. The Ruler button on the View tab is on, with a horizontal ruler above the document and a vertical ruler on its left." loading="lazy" />
+        </figure>
+        <p class="new-caption"><b>Word vertical ruler</b> Turn on View → Ruler and a vertical ruler appears on the left of the document, so you can see the top and bottom margins while you adjust them. The horizontal ruler now stays at the top when you scroll.</p>
+        <dl class="hwp-facts new-facts">
+          <div>
+            <dt>Mac version signed and notarized</dt>
+            <dd>The Mac version is signed with an Apple developer certificate and notarized by Apple. The "unidentified developer" warning no longer appears the first time you open it, and you no longer need to click Open Anyway in System Settings.</dd>
+          </div>
+          <div>
+            <dt>Masking personal information sent to AI</dt>
+            <dd>Turn on pseudonymization in the Hangul editor's AI panel, and values such as names, resident registration numbers, phone numbers and bank account numbers are replaced with stand-ins on your PC before they go to the AI, then restored when the AI writes into the document. It finds values by rules, so it cannot catch every piece of personal information. It is off by default.</dd>
+          </div>
+          <div>
+            <dt>PDF line tool and image pages</dt>
+            <dd>PDF annotations get a straight line tool, and Import pages now lets you pick a JPEG or PNG image and add it as a page. Windows auto-updates now download only the parts that changed.</dd>
+          </div>
+        </dl>
+        <p class="credit">
+          Also fixed: Hangul table cells that would not shrink in height, PDF export of Word documents over 100 pages taking several minutes (a 50-page document went from 179 seconds to 7), Word AI polish removing footnotes, links and character formatting, edits disappearing while an Excel file was saving, and Excel data validation not blocking invalid input.
+        </p>
+        <p class="credit">
+          <a href="https://github.com/pblsketch/ieumoffice/releases/tag/v0.13.5" rel="noopener">See everything in 0.13.5, including fixes</a>
+        </p>
+      </article>
+
       <article class="release" id="v0.13.4">
         <p class="release-meta"><b>0.13.4</b><time datetime="2026-11-28">November 28, 2026</time></p>
         <div class="split-head">

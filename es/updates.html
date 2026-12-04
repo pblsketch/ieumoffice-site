@@ -63,6 +63,50 @@
 
       <!-- Newest first. Each release adds one <article> at the top (README "새 버전을 낸 뒤"). -->
 
+      <article class="release" id="v0.13.5">
+        <p class="release-meta"><b>0.13.5</b><time datetime="2026-12-04">4 de diciembre de 2026</time></p>
+        <div class="split-head">
+          <h2>Ajuste de páginas en Hangul,<br />72 plantillas de diapositivas y firma para Mac</h2>
+          <p>
+            Añadimos el ajuste de páginas a la revisión de documentos de Hangul, 72 plantillas de diseño a las
+            diapositivas y una regla vertical a Word. La versión para Mac ya está firmada y notarizada por Apple, así
+            que se abre sin advertencias la primera vez.
+          </p>
+        </div>
+        <figure class="window window-flat new-shot">
+          <img src="/shots/hwp-pagefit-0135-1600.webp" srcset="/shots/hwp-pagefit-0135-1600.webp 1600w, /shots/hwp-pagefit-0135-2880.webp 2880w" sizes="(min-width: 1230px) 1180px, 96vw" alt="El editor de Hangul con el plan de la feria del libro (.hwpx) abierto y el panel de revisión del documento a la derecha. El conjunto de reglas es la guía de redacción de documentos administrativos 2.0 del Ministerio del Interior y Seguridad de Corea. Debajo aparecen la opción Oficios e informes seleccionada, los botones Ajustar páginas y Revisar marcadores de plantilla, y el resultado 7 puntos ajustados (2 → 2 páginas)." loading="lazy" />
+        </figure>
+        <p class="new-caption"><b>Ajuste de páginas y revisión de marcadores en Hangul</b> En el panel de revisión del documento, elige Corrección mínima, Fácil de leer u Oficios e informes y pulsa Ajustar páginas. Se corrigen de una vez cosas como un párrafo que pasa a la página siguiente con solo una o dos líneas, un título que queda solo al final de una página o la fila de encabezado de una tabla que ocupa varias páginas. Con un solo Deshacer todo vuelve a como estaba. Revisar marcadores de plantilla busca los marcadores que quedan en un formulario, como ○○, □□, «(ejemplo)» o un nombre genérico como Fulano de Tal.</p>
+        <figure class="window window-flat new-shot">
+          <img src="/shots/slides-templates-0135-1600.webp" srcset="/shots/slides-templates-0135-1600.webp 1600w, /shots/slides-templates-0135-2880.webp 2880w" sizes="(min-width: 1230px) 1180px, 96vw" alt="La ventana Elegir plantilla del editor de diapositivas. A la izquierda hay un buscador de plantillas, los filtros Todas, Informe, Clase, Presentación y Datos, y la lista de 72 plantillas (Coral, Blue Professional, Monochrome, Neo-Grid Bold y otras). A la derecha se ven la portada de muestra de la plantilla Coral elegida, vistas previas de portada, contenido y diagrama, y abajo el botón Usar este estilo." loading="lazy" />
+        </figure>
+        <p class="new-caption"><b>72 plantillas de diseño para diapositivas</b> En la ventana de plantillas del asistente de IA de diapositivas, busca entre las 72 plantillas por nombre o fíltralas por Informe, Clase, Presentación o Datos. Compara las muestras de portada, contenido y diagrama y pulsa Usar este estilo para que la IA haga tu próxima presentación con ese diseño. El archivo se puede seguir editando en PowerPoint tal cual.</p>
+        <figure class="window window-flat new-shot">
+          <img src="/shots/docs-ruler-0135-1600.webp" srcset="/shots/docs-ruler-0135-1600.webp 1600w, /shots/docs-ruler-0135-2880.webp 2880w" sizes="(min-width: 1230px) 1180px, 96vw" alt="El editor de Word con el plan de la feria del libro (.docx) abierto. El botón Regla de la pestaña Vista está activado, con una regla horizontal encima del documento y una regla vertical a su izquierda." loading="lazy" />
+        </figure>
+        <p class="new-caption"><b>Regla vertical en Word</b> Activa Vista → Regla y aparece también una regla vertical a la izquierda del documento, para ajustar los márgenes superior e inferior viéndolos. La regla horizontal se queda fija arriba al desplazarte.</p>
+        <dl class="hwp-facts new-facts">
+          <div>
+            <dt>Versión para Mac firmada y notarizada</dt>
+            <dd>La versión para Mac está firmada con un certificado de desarrollador de Apple y notarizada por Apple. Al abrirla por primera vez ya no aparece la advertencia de «desarrollador no identificado» ni hace falta pulsar Abrir igualmente en Ajustes del Sistema.</dd>
+          </div>
+          <div>
+            <dt>Ocultar datos personales antes de enviarlos a la IA</dt>
+            <dd>Si activas la seudonimización en el panel de IA del editor de Hangul, datos como nombres, números de registro de residente, teléfonos o cuentas bancarias se sustituyen por seudónimos en tu PC antes de enviarse a la IA y se restauran cuando la IA escribe en el documento. Funciona con reglas, así que no encuentra todos los datos personales. Viene desactivada.</dd>
+          </div>
+          <div>
+            <dt>Línea recta en PDF e imágenes como páginas</dt>
+            <dd>Las anotaciones de PDF suman una herramienta de línea recta, y al importar páginas puedes elegir una imagen JPEG o PNG para añadirla como página. Las actualizaciones automáticas de Windows ahora descargan solo las partes modificadas.</dd>
+          </div>
+        </dl>
+        <p class="credit">
+          También corregimos las celdas de tablas de Hangul que no reducían su altura, la exportación a PDF de documentos de Word de más de 100 páginas que tardaba varios minutos (un documento de 50 páginas pasó de 179 a 7 segundos), el pulido con IA de Word que borraba notas al pie, enlaces y formato de texto, los cambios que se perdían en Excel mientras se guardaba y la validación de datos de Excel que no bloqueaba entradas no válidas.
+        </p>
+        <p class="credit">
+          <a href="https://github.com/pblsketch/ieumoffice/releases/tag/v0.13.5" rel="noopener">Ver todo lo que cambió en 0.13.5, también lo corregido</a>
+        </p>
+      </article>
+
       <article class="release" id="v0.13.4">
         <p class="release-meta"><b>0.13.4</b><time datetime="2026-11-28">28 de noviembre de 2026</time></p>
         <div class="split-head">
