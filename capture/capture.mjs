@@ -1157,6 +1157,22 @@ async function hwpSplit0138Shot(app, shell, scratch) {
   console.log('wrote hwp-split-0138')
 }
 
+/** 0.13.9: a worksheet with thinking frames, made with the built-in hangeul-gosu skill. */
+async function hwpWorksheet0139Shot(app, shell, scratch) {
+  await openHwpExtra(app, shell, scratch, '쟁점토론_활동지.hwpx')
+  await sleep(1500)
+  await shot(app, 'hwp-worksheet-0139')
+  console.log('wrote hwp-worksheet-0139')
+}
+
+/** 0.13.9: a formative quiz with a passage box, <보기> and answer boxes. */
+async function hwpQuiz0139Shot(app, shell, scratch) {
+  await openHwpExtra(app, shell, scratch, '국어_형성평가.hwpx')
+  await sleep(1500)
+  await shot(app, 'hwp-quiz-0139')
+  console.log('wrote hwp-quiz-0139')
+}
+
 async function main() {
   const scratch = makeScratch()
   let app
@@ -1281,6 +1297,8 @@ async function main() {
     if (want('hwp-pagefit-0135')) await hwpPagefit0135Shot(app, shell, scratch)
     if (want('hwp-gosu-0138')) await hwpGosu0138Shot(app, shell, scratch)
     if (want('hwp-split-0138')) await hwpSplit0138Shot(app, shell, scratch)
+    if (want('hwp-worksheet-0139')) await hwpWorksheet0139Shot(app, shell, scratch)
+    if (want('hwp-quiz-0139')) await hwpQuiz0139Shot(app, shell, scratch)
   } finally {
     // an imported document is unsaved and may ask before the app closes: do not wait on it
     if (app) {
