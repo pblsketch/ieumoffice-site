@@ -1357,6 +1357,13 @@ details.more p {
 .download-meta {
   font-weight: 600;
 }
+/* the App Store QR beside the phone button: a PC visitor scans it; phones already have the button */
+.download-qr {
+  width: 88px;
+  height: 88px;
+  border-radius: 8px;
+  image-rendering: pixelated;
+}
 /* under the download buttons: the other Mac disk, so an Intel Mac is not left out */
 .download-alt {
   max-width: 30em;
@@ -2108,6 +2115,13 @@ details.more p {
   .download-option .btn-large {
     padding: 16px 20px;
     font-size: var(--t-base);
+  }
+  /* a column as wide as the row, so a short caption does not narrow the button */
+  .download-option {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .download-qr {
+    display: none;
   }
 }
 
