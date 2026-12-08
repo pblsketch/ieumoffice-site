@@ -1116,6 +1116,47 @@ async function docsRuler0135Shot(app, shell, opened) {
 
 const want = (name) => !ONLY.length || ONLY.includes(name)
 
+/** Open a .hwpx from samples-extra in the Hangul editor, AI panel folded. */
+async function openHwpExtra(app, shell, scratch, name) {
+  const file = join(scratch.docs, '가을 북페어', name)
+  cpSync(join(HERE, 'samples-extra', name), file)
+  const before = [...app.windows()]
+  await shell.evaluate((path) => window.aiOffice.openPath(path), file)
+  const page = await editorPage(app, before)
+  await page.waitForSelector('.hwp-app[data-phase="ready"]', { timeout: 90_000 })
+  await sleep(2500)
+  const collapseAi = page.locator('.ai-panel-collapse').first()
+  if (await collapseAi.isVisible().catch(() => false)) await collapseAi.click()
+  await sleep(800)
+  return page
+}
+
+/** 0.13.8: a report the built-in hangeul-gosu skill made, open in the Hangul editor. */
+async function hwpGosu0138Shot(app, shell, scratch) {
+  await openHwpExtra(app, shell, scratch, '무인반납함_확대계획.hwpx')
+  await sleep(1500)
+  await shot(app, 'hwp-gosu-0138')
+  console.log('wrote hwp-gosu-0138')
+}
+
+/** 0.13.8: one Hangul document split side by side (View > 창 나누기: 좌우로). */
+async function hwpSplit0138Shot(app, shell, scratch) {
+  const page = await openHwpExtra(app, shell, scratch, '가을북페어_기획서.hwpx')
+  const frame = await (await page.waitForSelector('.hwp-editor-host iframe')).contentFrame()
+  const ok = await frame.evaluate(() => window.__ieumSplitWindow('side'))
+  if (!ok) throw new Error('split did not open')
+  await frame.waitForSelector('.ieum-split-mirror canvas', { timeout: 20_000 })
+  await sleep(3000)
+  // the right pane shows page 2, so the picture reads as two places of one document
+  await frame.evaluate(() => {
+    const m = document.querySelector('.ieum-split-mirror')
+    m.scrollTop = m.scrollHeight / 2
+  })
+  await sleep(2000)
+  await shot(app, 'hwp-split-0138')
+  console.log('wrote hwp-split-0138')
+}
+
 async function main() {
   const scratch = makeScratch()
   let app
@@ -1238,6 +1279,8 @@ async function main() {
     if (want('docs-ruler-0135')) await docsRuler0135Shot(app, shell, opened)
     if (want('slides-templates-0135')) await slidesTemplates0135Shot(app, shell)
     if (want('hwp-pagefit-0135')) await hwpPagefit0135Shot(app, shell, scratch)
+    if (want('hwp-gosu-0138')) await hwpGosu0138Shot(app, shell, scratch)
+    if (want('hwp-split-0138')) await hwpSplit0138Shot(app, shell, scratch)
   } finally {
     // an imported document is unsaved and may ask before the app closes: do not wait on it
     if (app) {
