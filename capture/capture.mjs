@@ -1173,6 +1173,120 @@ async function hwpQuiz0139Shot(app, shell, scratch) {
   console.log('wrote hwp-quiz-0139')
 }
 
+/** Open Settings from the account button; returns the crop box of the dialog. */
+async function openSettings(shell) {
+  await shell.evaluate(() => window.aiOfficeTabs.activate('home'))
+  await sleep(1200)
+  await shell.locator('.account-btn').first().click()
+  await sleep(1000)
+  const okBtn = shell.getByRole('button', { name: '확인', exact: true }).first()
+  if (await okBtn.isVisible().catch(() => false)) {
+    await okBtn.click()
+    await sleep(800)
+  }
+}
+
+async function settingsCrop(shell) {
+  return shell.evaluate(() => {
+    const dlg = document.querySelector('.set-dialog') ?? document.querySelector('.set-modal')
+    if (!dlg) return [216, 60, 1008, 668]
+    const r = dlg.getBoundingClientRect()
+    const pad = 24
+    return [
+      Math.max(0, Math.round(r.x - pad)),
+      Math.max(0, Math.round(r.y - pad)),
+      Math.round(r.width + pad * 2),
+      Math.round(r.height + pad * 2),
+    ]
+  })
+}
+
+async function closeSettings(shell) {
+  const closeBtn = shell.locator('.set-close').first()
+  if (await closeBtn.isVisible().catch(() => false)) await closeBtn.click()
+  else await shell.keyboard.press('Escape').catch(() => {})
+  await sleep(800)
+}
+
+/** 0.14.0: Settings > AI with the Solar Free card, before it is turned on (notice and the two optional consents). */
+async function solarFree0140Shot(app, shell) {
+  await openSettings(shell)
+  const card = shell.locator('.ai-sub-card[data-free-solar]').first()
+  await card.waitFor({ state: 'visible', timeout: 15_000 })
+  // start the picture at the section title so the card reads from its heading
+  await shell.evaluate(() => {
+    const card = document.querySelector('.ai-sub-card[data-free-solar]')
+    const head = card?.previousElementSibling?.previousElementSibling ?? card
+    head.scrollIntoView({ block: 'start' })
+  })
+  await sleep(1200)
+  await shot(app, 'solar-free-0140', await settingsCrop(shell))
+  console.log('wrote solar-free-0140')
+  await closeSettings(shell)
+}
+
+/** 0.14.0: Settings > General with screen size, default document zoom and the recent-file switches. */
+async function settingsGeneral0140Shot(app, shell) {
+  await openSettings(shell)
+  await shell.locator('.set-nav-item', { hasText: '일반' }).first().click()
+  await sleep(1200)
+  await shell.evaluate(() => {
+    const leaves = [...document.querySelectorAll('.set-dialog *, .set-modal *')].filter((e) => e.children.length === 0)
+    const leaf = (text) => leaves.find((e) => e.textContent.trim() === text)
+    // the picture shows the zoom and recent-file rows; rows that carry this PC's
+    // account name or folders are not the product's to show, so they are hidden
+    const rowOf = (el) => {
+      let r = el
+      while (r && r.parentElement && !r.parentElement.matches('.set-pane, .set-section, section, [class*="set-pane"]')) r = r.parentElement
+      return r
+    }
+    for (const text of ['사용자 이름', '저장 위치']) {
+      const el = leaf(text)
+      const row = el && rowOf(el)
+      if (row) row.style.display = 'none'
+    }
+    const recent = leaf('홈에 최근 파일 보이기')
+    const size = leaf('화면 크기')
+    // keep both groups in one picture: hide whatever sits between them
+    if (size && recent) {
+      const a = rowOf(size), b = rowOf(recent)
+      if (a && b && a.parentElement === b.parentElement) {
+        let n = a.nextElementSibling
+        let afterZoom = 0
+        while (n && n !== b) {
+          if (afterZoom >= 1) n.style.display = 'none'
+          afterZoom++
+          n = n.nextElementSibling
+        }
+      }
+    }
+    size?.scrollIntoView({ block: 'start' })
+  })
+  await sleep(1000)
+  await shot(app, 'settings-zoom-0140', await settingsCrop(shell))
+  console.log('wrote settings-zoom-0140')
+  await closeSettings(shell)
+}
+
+/** 0.14.0: a booth timetable with diagonal cell borders, open in the Excel editor. */
+async function sheetsDiagonal0140Shot(app, shell, scratch) {
+  const name = '북페어_부스배치표.xlsx'
+  const file = join(scratch.docs, '가을 북페어', name)
+  cpSync(join(HERE, 'samples-extra', name), file)
+  const before = [...app.windows()]
+  await shell.evaluate((path) => window.aiOffice.openPath(path), file)
+  const page = await editorPage(app, before)
+  await page.waitForLoadState('domcontentloaded')
+  await sleep(9000)
+  const collapseAi = page.locator('.ai-panel-collapse').first()
+  if (await collapseAi.isVisible().catch(() => false)) await collapseAi.click()
+  await sleep(1500)
+  await hideSheetStreamingNotice(app)
+  await sleep(300)
+  await shot(app, 'sheets-diagonal-0140')
+  console.log('wrote sheets-diagonal-0140')
+}
+
 async function main() {
   const scratch = makeScratch()
   let app
@@ -1299,6 +1413,9 @@ async function main() {
     if (want('hwp-split-0138')) await hwpSplit0138Shot(app, shell, scratch)
     if (want('hwp-worksheet-0139')) await hwpWorksheet0139Shot(app, shell, scratch)
     if (want('hwp-quiz-0139')) await hwpQuiz0139Shot(app, shell, scratch)
+    if (want('solar-free-0140')) await solarFree0140Shot(app, shell)
+    if (want('settings-zoom-0140')) await settingsGeneral0140Shot(app, shell)
+    if (want('sheets-diagonal-0140')) await sheetsDiagonal0140Shot(app, shell, scratch)
   } finally {
     // an imported document is unsaved and may ask before the app closes: do not wait on it
     if (app) {
