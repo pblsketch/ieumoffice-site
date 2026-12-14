@@ -1287,6 +1287,51 @@ async function sheetsDiagonal0140Shot(app, shell, scratch) {
   console.log('wrote sheets-diagonal-0140')
 }
 
+/** 0.14.2: a half-filled application form in the Hangul editor, with the form check open. */
+async function formReview0142Shot(app, shell, scratch) {
+  const name = '참가신청서_작성중.hwpx'
+  const file = join(scratch.docs, '가을 북페어', name)
+  cpSync(join(HERE, 'samples-extra', name), file)
+  const before = [...app.windows()]
+  await shell.evaluate((path) => window.aiOffice.openPath(path), file)
+  const page = await editorPage(app, before)
+  await page.waitForSelector('.hwp-app[data-phase="ready"]', { timeout: 90_000 })
+  await sleep(4000)
+  const collapseAi = page.locator('.ai-panel-collapse').first()
+  if (await collapseAi.isVisible().catch(() => false)) await collapseAi.click()
+  await sleep(800)
+  await page.getByRole('button', { name: '문서 점검', exact: true }).first().click()
+  await sleep(1500)
+  await page.locator('.form-review').getByRole('button', { name: '양식 점검' }).first().click()
+  await page.locator('.form-review details').first().waitFor({ state: 'visible', timeout: 30_000 }).catch(() => {})
+  await page.evaluate(() => document.querySelectorAll('.form-review details').forEach((d) => (d.open = !/검사 범위/.test(d.querySelector('summary')?.textContent ?? ''))))
+  await sleep(2500)
+  console.log(await page.locator('.form-review').first().innerText().catch(() => 'no form-review'))
+  await shot(app, 'form-review-0142')
+  console.log('wrote form-review-0142')
+}
+
+/** 0.14.2: page break preview of a long sales sheet, page lines and print area ready to drag. */
+async function sheetsPagebreak0142Shot(app, shell, scratch) {
+  const name = '북페어_판매기록.xlsx'
+  const file = join(scratch.docs, '가을 북페어', name)
+  cpSync(join(HERE, 'samples-extra', name), file)
+  const before = [...app.windows()]
+  await shell.evaluate((path) => window.aiOffice.openPath(path), file)
+  const page = await editorPage(app, before)
+  await page.waitForLoadState('domcontentloaded')
+  await sleep(9000)
+  const collapseAi = page.locator('.ai-panel-collapse').first()
+  if (await collapseAi.isVisible().catch(() => false)) await collapseAi.click()
+  await sleep(1000)
+  await page.locator('.view-btn[aria-label="페이지 나누기 미리 보기"]').first().click()
+  await sleep(4000)
+  await hideSheetStreamingNotice(app)
+  await sleep(300)
+  await shot(app, 'sheets-pagebreak-0142')
+  console.log('wrote sheets-pagebreak-0142')
+}
+
 async function main() {
   const scratch = makeScratch()
   let app
@@ -1416,6 +1461,8 @@ async function main() {
     if (want('solar-free-0140')) await solarFree0140Shot(app, shell)
     if (want('settings-zoom-0140')) await settingsGeneral0140Shot(app, shell)
     if (want('sheets-diagonal-0140')) await sheetsDiagonal0140Shot(app, shell, scratch)
+    if (want('form-review-0142')) await formReview0142Shot(app, shell, scratch)
+    if (want('sheets-pagebreak-0142')) await sheetsPagebreak0142Shot(app, shell, scratch)
   } finally {
     // an imported document is unsaved and may ask before the app closes: do not wait on it
     if (app) {
