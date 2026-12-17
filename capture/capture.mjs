@@ -1332,6 +1332,118 @@ async function sheetsPagebreak0142Shot(app, shell, scratch) {
   console.log('wrote sheets-pagebreak-0142')
 }
 
+/**
+ * 0.14.3: the HTML editor's AI panel against a scripted model, as the app's
+ * own e2e tests do it (e2e/diagram-ai.spec.ts). No Claude or Codex program
+ * runs and no subscription is used: the shared `ai:stream` channel is replaced
+ * from the main process. The scripted model reads the outline, reads the list
+ * of visitors, and writes one infographic marker whose numbers quote the
+ * document word for word. The app checks the quotes and draws the chart
+ * itself, as it does for a real model. The panel shows the turn's work as one
+ * line, opened here to show its steps.
+ */
+async function htmlInfographic0143Shot(app, shell, scratch) {
+  const name = '북페어_결과보고.html'
+  const file = join(scratch.docs, '가을 북페어', name)
+  cpSync(join(HERE, 'samples-extra', name), file)
+  const viz = {
+    kind: 'line',
+    title: '날짜별 방문자',
+    sample: false,
+    rows: [
+      ['1일차', 820, '1일차(11월 14일 금) 방문자 820명'],
+      ['2일차', 1140, '2일차(11월 15일 토) 방문자 1,140명'],
+      ['3일차', 1560, '3일차(11월 16일 일) 방문자 1,560명'],
+    ].map(([period, value, evidence]) => ({ label: '방문자', text: '', value, unit: '명', period, evidence })),
+  }
+  const attr = JSON.stringify(viz)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/'/g, '&#39;')
+  const heading = '<h2>3. 다음 해에 고칠 점</h2>'
+  const turns = [
+    { type: 'tool-call', toolCall: { id: 'call-outline', name: 'get_outline', input: {} } },
+    { type: 'tool-call', toolCall: { id: 'call-read', name: 'read_source', input: { start_line: 40, end_line: 52 } } },
+    {
+      type: 'tool-call',
+      toolCall: {
+        id: 'call-write',
+        name: 'apply_ops',
+        input: {
+          ops: [{ op: 'str_replace', old: heading, new: `<template data-ieum-viz="${attr}"></template>\n\n  ${heading}` }],
+          summary: '날짜별 방문자를 꺾은선 그래프로 넣음',
+        },
+      },
+    },
+    {
+      type: 'delta',
+      text: '2번 "날짜별 방문자" 아래에 사흘 동안의 방문자를 꺾은선 그래프로 넣었습니다. 숫자는 문서의 목록에 있는 값을 그대로 썼습니다.',
+    },
+  ]
+  await app.evaluate(
+    ({ ipcMain, webContents }, turns) => {
+      const proto = Object.getPrototypeOf(webContents.getAllWebContents()[0])
+      const realSend = proto.send
+      proto.send = function (channel, ...args) {
+        if (channel === 'ai:subscription-changed') return
+        return realSend.call(this, channel, ...args)
+      }
+      const statuses = {
+        'claude-code': { provider: 'claude-code', state: 'ready', meteredAccepted: false },
+        codex: { provider: 'codex', state: 'not-installed', meteredAccepted: false },
+      }
+      for (const channel of ['ai:subscription-statuses', 'ai:subscription-recheck']) {
+        ipcMain.removeHandler(channel)
+        ipcMain.handle(channel, () => statuses)
+      }
+      ipcMain.removeHandler('ai:stream')
+      ipcMain.handle('ai:stream', (event, request) => {
+        const send = (chunk) => realSend.call(event.sender, 'ai:stream-chunk', { requestId: request.requestId, ...chunk })
+        const tools = request.tools ?? []
+        const step = request.messages.filter((m) => m.role === 'assistant').length
+        const reply = tools.length === 0 ? { type: 'delta', text: '방문자 그래프' } : turns[Math.min(step, turns.length - 1)]
+        setTimeout(() => {
+          send(reply)
+          send({ type: 'done' })
+        }, 900)
+      })
+      for (const wc of webContents.getAllWebContents()) {
+        if (!wc.isDestroyed()) realSend.call(wc, 'ai:subscription-changed', statuses)
+      }
+    },
+    turns,
+  )
+  const before = [...app.windows()]
+  await shell.evaluate((path) => window.aiOffice.openPath(path), file)
+  const page = await editorPage(app, before)
+  await page.locator('.preview-frame').first().waitFor({ state: 'visible', timeout: 60_000 })
+  await sleep(3000)
+  if ((await page.locator('.ai-dock.collapsed').count()) > 0) await page.locator('.ai-rail').first().click()
+  await sleep(800)
+  // the one-time notice about what a subscription request sends
+  const notice = page.getByRole('button', { name: '확인', exact: true }).first()
+  if (await notice.isVisible().catch(() => false)) await notice.click()
+  await sleep(600)
+  await page.locator('.ai-composer textarea').first().fill('2번 날짜별 방문자를 한눈에 보이게 그래프로 넣어 줘')
+  await page.locator('.ai-send-btn').first().click()
+  await page.locator('.ai-msg-streaming').first().waitFor({ state: 'detached', timeout: 90_000 }).catch(() => {})
+  await sleep(2500)
+  // the yellow change marks would tint the chart: clear them, as a person would after looking
+  await page.getByRole('button', { name: '표시 지우기', exact: true }).first().click().catch(() => {})
+  await sleep(800)
+  await page.locator('.ai-work-group-summary').last().click().catch(() => {})
+  await sleep(800)
+  const frame = page.frameLocator('.preview-frame')
+  await frame.locator('figure').first().scrollIntoViewIfNeeded().catch(() => {})
+  await sleep(1500)
+  console.log('figures in the page:', await frame.locator('figure').count())
+  console.log(await page.locator('.copilot, .ai-dock').first().innerText().catch(() => 'no panel'))
+  await shot(app, 'html-infographic-0143')
+  console.log('wrote html-infographic-0143')
+}
+
 async function main() {
   const scratch = makeScratch()
   let app
@@ -1463,6 +1575,7 @@ async function main() {
     if (want('sheets-diagonal-0140')) await sheetsDiagonal0140Shot(app, shell, scratch)
     if (want('form-review-0142')) await formReview0142Shot(app, shell, scratch)
     if (want('sheets-pagebreak-0142')) await sheetsPagebreak0142Shot(app, shell, scratch)
+    if (want('html-infographic-0143')) await htmlInfographic0143Shot(app, shell, scratch)
   } finally {
     // an imported document is unsaved and may ask before the app closes: do not wait on it
     if (app) {

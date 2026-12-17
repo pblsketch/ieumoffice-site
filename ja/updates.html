@@ -61,6 +61,41 @@
 
       <!-- Newest first. Each release adds one <article> at the top (README "after releasing a new version"). -->
 
+      <article class="release" id="v0.14.3">
+        <p class="release-meta"><b>0.14.3</b><time datetime="2026-12-17">2026年12月17日</time></p>
+        <div class="split-head">
+          <h2>AI の作業過程は 1 行に、<br />HTML 文書には資料に合ったグラフ</h2>
+          <p>
+            AI アシスタントの画面が変わりました。1 つの依頼で AI がたどった手順が 1 行にまとまり、押すとすべての手順が開きます。HTML エディターでは、文書にある数字から AI がグラフや図解を選んで入れます。Excel・ハングル・Markdown・HTML の印刷に「現在のページ」が加わりました。
+          </p>
+        </div>
+        <figure class="window window-flat new-shot">
+          <img src="/shots/html-infographic-0143-1600.webp" srcset="/shots/html-infographic-0143-1600.webp 1600w, /shots/html-infographic-0143-2880.webp 2880w" sizes="(min-width: 1230px) 1180px, 96vw" alt="HTML エディターでブックフェアの結果報告を開いた画面。左の AI アシスタントに「2 番の日別の来場者をひと目でわかるようグラフにして」という依頼と「作業過程 3 ステップ」の行があり、開いた行の下に「文書の構造を読む」「ソースを読む」「1 件の修正を適用」が見えます。右の文書では、1 日目 820 人、2 日目 1,140 人、3 日目 1,560 人のリストの下に、同じ数字で描いた「日別の来場者」の折れ線グラフと値のリストが入っています（韓国語表示）。" loading="lazy" />
+        </figure>
+        <p class="new-caption"><b>AI の作業過程は 1 行に、グラフは文書の数字で</b> AI アシスタントは依頼ごとに、AI がたどった手順を「作業過程 3 ステップ」のように 1 行で示し、押すと手順が開きます。HTML エディターでグラフを頼むと、主要数値のカード、ステップ、比較、年表、棒・折れ線・ドーナツグラフなど 12 種類から資料に合うものを AI が選んで入れます。数字は、チャットに書いた文章、添付した資料、開いている文書に実際にあるものだけを使います。</p>
+        <dl class="hwp-facts new-facts">
+          <div>
+            <dt>複数の文書をまとめて添付</dt>
+            <dd>AI 画面の @ メニューで、チェックボックスか Tab で文書を 20 個まで選び、Enter でまとめて添付します。PDF と Markdown のエディターでも、ほかの文書を添付できるようになりました。</dd>
+          </div>
+          <div>
+            <dt>印刷範囲「現在のページ」</dt>
+            <dd>Excel は選んだセルのあるページを、ハングルはカーソルのあるページを印刷します。Markdown・HTML の印刷プレビューはカーソルのあるページで開きます。</dd>
+          </div>
+          <div>
+            <dt>Mac のハングル入力</dt>
+            <dd>Mac でハングルの表に入力すると、最初の子音が抜けて母音だけが残る問題を直しました。</dd>
+          </div>
+          <div>
+            <dt>Hancom ハングルと同じ改ページ</dt>
+            <dd>表の中に表がある文書と、改ページ時の 1 行残し防止がオンの文書が、Hancom ハングルと同じ位置で改ページされます。</dd>
+          </div>
+        </dl>
+        <p class="credit">
+          <a href="https://github.com/pblsketch/ieumoffice/releases/tag/v0.14.3" rel="noopener">0.14.3 の修正をすべて見る</a>
+        </p>
+      </article>
+
       <article class="release" id="v0.14.2">
         <p class="release-meta"><b>0.14.2</b><time datetime="2026-12-14">2026年12月14日</time></p>
         <div class="split-head">
