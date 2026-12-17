@@ -2,7 +2,7 @@
 // Uses Cloudflare's edge Cache API so GitHub sees at most a handful of requests
 // an hour however many visitors load the page.
 
-import { countDownloads } from '../../lib/growth-count.js'
+import { countDownloads, mergeMobileDownloads } from '../../lib/growth-count.js'
 
 const REPO = 'pblsketch/ieumoffice'
 const SNAPSHOT_URL = `https://raw.githubusercontent.com/${REPO}/main/docs/tracking/growth-latest.json`
@@ -42,18 +42,21 @@ export async function onRequestGet({ request, env, waitUntil }) {
 
   let body
   let maxAge = 600
-  try {
-    body = await liveNumbers(env?.GITHUB_TOKEN)
-  } catch {
-    try {
-      body = await snapshotNumbers()
-      maxAge = 120
-    } catch {
-      return Response.json(
-        { error: 'unavailable' },
-        { status: 503, headers: { 'Cache-Control': 'no-store' } },
-      )
-    }
+  const [liveResult, snapshotResult] = await Promise.allSettled([
+    liveNumbers(env?.GITHUB_TOKEN),
+    snapshotNumbers(),
+  ])
+  const snapshot = snapshotResult.status === 'fulfilled' ? snapshotResult.value : null
+  if (liveResult.status === 'fulfilled') {
+    body = mergeMobileDownloads(liveResult.value, snapshot)
+  } else if (snapshot) {
+    body = snapshot
+    maxAge = 120
+  } else {
+    return Response.json(
+      { error: 'unavailable' },
+      { status: 503, headers: { 'Cache-Control': 'no-store' } },
+    )
   }
 
   const response = Response.json(body, {

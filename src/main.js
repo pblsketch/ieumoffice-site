@@ -4,7 +4,7 @@ import './ask.js'
 import './lang-switch.js'
 import { REPO, fetchJson, getReleases, wireDownload } from './release.js'
 import { wireDevices } from './devices.js'
-import { countDownloads } from '../lib/growth-count.js'
+import { countDownloads, mergeMobileDownloads } from '../lib/growth-count.js'
 import { LANG, path, pick, numberLocale } from './i18n.js'
 import { FORMAT_COPY } from './formats-copy.js'
 
@@ -405,15 +405,16 @@ function wireStuckHints() {
 }
 wireStuckHints()
 
-/** Live numbers straight from the GitHub API, or null when it is unreachable. */
+/** Live numbers straight from the GitHub API plus mobile store totals, or null when unreachable. */
 async function liveGrowthNumbers() {
   try {
-    const [releases, repo] = await Promise.all([
+    const [releases, repo, snapshot] = await Promise.all([
       getReleases(),
       fetchJson(`https://api.github.com/repos/${REPO}`),
+      fetchJson(GROWTH_SUMMARY_URL).catch(() => null),
     ])
     if (!Array.isArray(releases)) return null
-    return { ...countDownloads(releases), stars: repo.stargazers_count }
+    return { ...mergeMobileDownloads(countDownloads(releases), snapshot), stars: repo.stargazers_count }
   } catch {
     return null
   }
@@ -448,15 +449,26 @@ function fillStats(strip, data) {
     '[data-stat-windows]': 'windowsInstalls',
     '[data-stat-mac]': 'macosInstalls',
     '[data-stat-linux]': 'linuxInstalls',
+    '[data-stat-ios]': 'iosInstalls',
+    '[data-stat-android]': 'androidInstalls',
     '[data-stat-stars]': 'stars',
   }
+  // Mobile store items stay hidden while 0 (e.g. Android in testing) and appear once reports arrive.
+  const hideWhenZero = new Set(['iosInstalls', 'androidInstalls'])
   let filled = 0
   for (const [sel, key] of Object.entries(pick)) {
     const el = document.querySelector(sel)
     if (!el) continue
-    if (typeof data[key] === 'number' && data[key] >= 0) {
-      el.textContent = data[key].toLocaleString(numberLocale)
-      if (data[key] > 0) filled++
+    const value = data[key]
+    const hasValue = typeof value === 'number' && value >= 0
+    if (hideWhenZero.has(key)) {
+      const visible = hasValue && value > 0
+      if (el.parentElement) el.parentElement.hidden = !visible
+      if (!visible) continue
+    }
+    if (hasValue) {
+      el.textContent = value.toLocaleString(numberLocale)
+      if (value > 0) filled++
     }
   }
   if (filled > 0) strip.hidden = false
