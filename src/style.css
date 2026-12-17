@@ -1315,147 +1315,143 @@ details.more p {
   margin-top: 10px;
   color: var(--muted);
 }
-.download-cta {
-  margin-top: 56px;
-  padding: clamp(32px, 5vw, 56px);
-  border-radius: 28px;
-  background: var(--indigo-deep);
-  color: var(--white);
-  display: grid;
-  justify-items: start;
-  gap: 14px;
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-.download-mark {
-  position: absolute;
-  z-index: -1;
-  right: -90px;
-  top: 50%;
-  width: 440px;
-  height: 440px;
-  transform: translateY(-50%);
-  opacity: 0.35;
-}
-.download-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px 28px;
-  align-items: flex-start;
-}
-.download-option {
-  display: grid;
-  justify-items: start;
-  gap: 10px;
-  min-width: 0;
-}
+
 .btn.is-pending {
   opacity: 0.55;
   pointer-events: none;
 }
-.download-meta {
-  font-weight: 600;
-}
-/* the App Store QR beside the phone button: a PC visitor scans it; phones already have the button */
-.download-qr {
-  width: 88px;
-  height: 88px;
-  border-radius: 8px;
-  image-rendering: pixelated;
-}
-/* under the download buttons: the other Mac disk, so an Intel Mac is not left out */
-.download-alt {
-  max-width: 30em;
-  padding: 10px 14px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.08);
-  font-size: var(--t-sm);
-  color: rgba(255, 255, 255, 0.72);
-}
-.download-alt > span {
-  display: block;
-}
-.download-alt .download-alt-file {
-  margin-top: 3px;
-  color: rgba(255, 255, 255, 0.55);
-}
-.download-alt a {
-  color: var(--white);
-  font-weight: 650;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.download-small {
-  color: rgba(255, 255, 255, 0.65);
-  font-size: var(--t-sm);
-}
 
-/* one download area for every device: [PC | phone & tablet], then the visitor's own system */
+/* the download section: every device as a card of the same size, grouped PC / phone & tablet;
+   the visitor's own card gets the filled button and a mark (src/devices.js) */
 .download [hidden],
 .hero-actions [hidden] {
   display: none !important;
 }
-.device-tabs {
-  display: inline-flex;
-  gap: 4px;
-  margin-top: 32px;
-  padding: 4px;
-  border-radius: 14px;
-  background: var(--paper);
-  box-shadow: inset 0 0 0 1px var(--line);
-}
-.device-tabs button {
-  padding: 10px 20px;
-  border: 0;
-  border-radius: 10px;
-  background: none;
-  font: inherit;
-  font-weight: 650;
+.download-lede {
+  margin-top: 16px;
   color: var(--muted);
-  cursor: pointer;
+  font-size: var(--t-md);
 }
-.device-tabs button:hover {
-  color: var(--ink);
+.device-group {
+  margin-top: 40px;
 }
-.device-tabs button[aria-selected='true'] {
+.device-group-title {
+  margin-bottom: 14px;
+  font-size: var(--t-base);
+  font-weight: 720;
+  color: var(--muted);
+}
+.platforms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.platform {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 24px;
+  border-radius: 18px;
   background: var(--white);
-  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.platform > * {
+  margin: 0;
+}
+.platform.is-yours {
   box-shadow:
-    0 1px 0 var(--line),
-    0 6px 16px -10px rgba(28, 23, 102, 0.45);
+    0 0 0 2px var(--indigo),
+    0 18px 40px -26px rgba(43, 36, 137, 0.55);
 }
-.device-tabs button:focus-visible {
-  outline: 2px solid var(--indigo);
-  outline-offset: 2px;
-}
-.device-panel .steps {
-  margin-top: 32px;
-}
-#device-mobile .download-cta {
-  margin-top: 32px;
-}
-.download-os-others {
+.platform-yours {
+  display: none;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(67, 56, 202, 0.1);
+  color: var(--indigo);
   font-size: var(--t-sm);
-  color: rgba(255, 255, 255, 0.72);
+  font-weight: 700;
 }
-.download-os-others button {
-  margin-left: 6px;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
+.platform.is-yours .platform-yours {
+  display: block;
+}
+.platform-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--t-md);
+  font-weight: 760;
+  color: var(--ink);
+}
+.platform-name svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.platform-req {
+  color: var(--muted);
+  font-size: var(--t-sm);
+}
+.platform-btn {
+  margin-top: 6px;
+  align-self: stretch;
+  justify-content: center;
+}
+.btn-line {
+  color: var(--indigo-deep);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.btn-line:hover {
+  box-shadow: inset 0 0 0 1.5px var(--indigo);
+}
+.platform-file,
+.platform-other {
+  font-size: var(--t-sm);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.platform-file {
+  font-weight: 600;
+  color: var(--ink);
+}
+.platform-other a,
+.platform-help a {
+  color: var(--indigo);
   font-weight: 650;
-  color: var(--white);
-  text-decoration: underline;
   text-underline-offset: 3px;
-  cursor: pointer;
 }
-.download-soon {
-  color: rgba(255, 255, 255, 0.72);
+.platform-other-file {
+  display: block;
+}
+.platform-help {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: var(--t-sm);
+  color: var(--muted);
+}
+.platform-qr {
+  width: 76px;
+  height: 76px;
+  border-radius: 8px;
+  image-rendering: pixelated;
+  box-shadow: 0 0 0 1px var(--line);
+}
+@media (max-width: 900px) {
+  .platforms {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .download-next {
-  margin-top: 28px;
+  margin-top: 40px;
   font-weight: 600;
 }
 .download-feedback {
@@ -1739,57 +1735,6 @@ details.more p {
   background: #0f6cbd;
 }
 
-/* the download section's one-row version */
-.stuck {
-  margin-top: clamp(32px, 5vw, 44px);
-}
-.stuck-title {
-  font-weight: 720;
-}
-.stuck-title span {
-  font-weight: 400;
-  color: var(--muted);
-}
-.symptoms.symptoms-compact {
-  width: auto;
-  margin-top: 18px;
-}
-.symptoms-compact .symptom {
-  display: grid;
-  grid-template-columns: 76px 1fr;
-  grid-template-rows: auto auto;
-  column-gap: 12px;
-  row-gap: 0;
-  align-items: center;
-  padding: 10px 12px;
-  border-radius: 14px;
-}
-.symptoms-compact .symptom-pic {
-  grid-row: span 2;
-  border-radius: 8px;
-}
-.symptoms-compact .symptom > b {
-  margin-top: 0;
-  font-size: var(--t-sm);
-  align-self: end;
-}
-.symptoms-compact .symptom > span:last-child {
-  font-size: 0.8125rem;
-  align-self: start;
-}
-.stuck-more {
-  margin-top: 14px;
-  font-size: var(--t-sm);
-  color: var(--muted);
-}
-
-/* five cards at middle widths: 3 + 2 reads better than a lone card on its own row */
-@media (min-width: 901px) and (max-width: 1239px) {
-  .symptoms-compact {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 900px) {
   .symptoms {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1802,13 +1747,8 @@ details.more p {
   .symptom > span:last-child {
     display: none;
   }
-  /* phones mostly read here and install on a PC later: titles are enough */
-  .symptoms-compact .symptom {
-    display: block;
-  }
-  .symptoms-compact .symptom-pic {
-    display: none;
-  }
+  
+  
 }
 
 /* the hint that appears right after a download starts */
@@ -2184,27 +2124,10 @@ details.more p {
     font-size: 0.9375rem;
     gap: 8px;
   }
-  .download-options {
-    width: 100%;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
-  }
-  .download-option,
-  .download-option .btn-large {
-    width: 100%;
-    justify-content: center;
-  }
-  .download-option .btn-large {
-    padding: 16px 20px;
-    font-size: var(--t-base);
-  }
-  /* a column as wide as the row, so a short caption does not narrow the button */
-  .download-option {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .download-qr {
-    display: none;
-  }
+  
+  
+  
+  
+  
 }
 

@@ -34,6 +34,9 @@ export async function getLatestRelease() {
 
 /* ---------- download: the latest release's installer, if there is one */
 
+const MAC_ARM = /^IeumOffice-.*-arm64\.dmg$/i
+const MAC_INTEL = /^IeumOffice-.*-x64\.dmg$/i
+
 /** One intent is one download. The same installer is linked from the hero and
  *  the download section, and the hero used to jump to the section on the same
  *  click, leaving a second copy under the pointer. A download link now only
@@ -92,7 +95,13 @@ export async function wireDownload() {
 
   try {
     const rel = await getLatestRelease()
-    wireMac(rel)
+    // a system whose build is not on the newest release yet (the Mac disks are built
+    // apart and can come later) gets the newest release that has it
+    const list = await getReleases().catch(() => null)
+    const stable = Array.isArray(list) ? list.filter((r) => !r.draft && !r.prerelease) : []
+    const newestWith = (re) =>
+      [rel, ...stable].find((r) => r.assets?.some((a) => re.test(a.name))) ?? rel
+    wireMac(newestWith(MAC_ARM), newestWith(MAC_INTEL))
     wireLinux(rel)
     const exe = rel.assets?.find((a) => /^IeumOffice-Setup-.*\.exe$/i.test(a.name))
     if (!exe) throw new Error('no installer')
@@ -113,10 +122,11 @@ export async function wireDownload() {
 
   /** the two Mac disks, when the release carries them: Apple Silicon and Intel
    *  are built and attached separately, and an Intel Mac cannot run the arm64 one */
-  function wireMac(rel) {
-    const version = rel.tag_name.replace(/^v/, '')
-    const arm = rel.assets?.find((a) => /^IeumOffice-.*-arm64\.dmg$/i.test(a.name))
-    const intel = rel.assets?.find((a) => /^IeumOffice-.*-x64\.dmg$/i.test(a.name))
+  function wireMac(armRel, intelRel) {
+    const version = armRel.tag_name.replace(/^v/, '')
+    const intelVersion = intelRel.tag_name.replace(/^v/, '')
+    const arm = armRel.assets?.find((a) => MAC_ARM.test(a.name))
+    const intel = intelRel.assets?.find((a) => MAC_INTEL.test(a.name))
     const mb = (asset) => Math.round(asset.size / 1024 / 1024)
 
     if (arm) {
@@ -141,7 +151,7 @@ export async function wireDownload() {
         a.href = intel.browser_download_url
       })
       guardRepeatedDownload([...macIntelLinks])
-      if (macIntelLabel) macIntelLabel.textContent = L.intel(version)
+      if (macIntelLabel) macIntelLabel.textContent = L.intel(intelVersion)
       if (macIntelMeta) macIntelMeta.textContent = `${intel.name} (${mb(intel)}MB)`
       // on the landing page the Intel line stays out of the way until there is a file for it
       if (macAlt) macAlt.hidden = false

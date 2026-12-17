@@ -153,7 +153,7 @@
               <span>iPhone・iPad 版を入手</span>
             </a>
             <a class="btn btn-ghost" href="#download" data-other-devices>
-              <span>ほかのデバイス</span>
+              <span>すべてのデバイスを見る</span>
             </a>
             <a class="btn btn-ghost" href="https://github.com/pblsketch/ieumoffice" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.7.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.2-4.6-5.1 0-1.1.4-2 1-2.7-.1-.2-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.5.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5a10.1 10.1 0 0 0 6.8-9.7C22 6.6 17.5 2 12 2z" fill="currentColor" stroke="none"/></svg>
@@ -450,155 +450,90 @@
       <section class="download" id="download">
         <p class="eyebrow">インストール</p>
         <h2>使うデバイスにインストールしてください。</h2>
-        <div class="device-tabs" role="tablist" aria-label="デバイスを選ぶ" data-device-tabs>
-          <button type="button" role="tab" id="device-tab-pc" aria-controls="device-pc" aria-selected="true" data-device-tab="pc">PC</button>
-          <button type="button" role="tab" id="device-tab-mobile" aria-controls="device-mobile" aria-selected="false" tabindex="-1" data-device-tab="mobile">スマートフォン・タブレット</button>
-        </div>
+        <p class="download-lede">どの版も無料で、インストールしたアプリは 4 時間ごとに新しいバージョンを確認します。</p>
 
-        <div class="device-panel" id="device-pc" role="tabpanel" aria-labelledby="device-tab-pc" data-device-panel="pc">
-          <ol class="steps" data-os-steps="win">
-            <li>
-              <h3>インストーラーをダウンロード</h3>
-              <p>下のボタンから <code>IeumOffice-Setup.exe</code> をダウンロードします。64 ビット版 Windows 10 と 11 用です。</p>
-            </li>
-            <li>
-              <h3>警告が出たら</h3>
-              <p>
-                新しく出た無料のプログラムなので、Windows が警告を出すことがあります。止められたら、下でいま見えている画面を選んでください。どこを押せばよいかをお見せします。
+        <div class="device-group" data-device-group="pc">
+          <h3 class="device-group-title">PC</h3>
+          <div class="platforms">
+            <article class="platform" data-platform="win">
+              <p class="platform-yours">いま使っているデバイス</p>
+              <h4 class="platform-name">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /></svg>
+                Windows
+              </h4>
+              <p class="platform-req">Windows 10・11（64 ビット）</p>
+              <a class="btn btn-line platform-btn" href="https://github.com/pblsketch/ieumoffice/releases" data-download data-download-main>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" /></svg>
+                <span data-download-label>Windows 版をダウンロード</span>
+              </a>
+              <p class="platform-file" data-download-meta>GitHub のリリースページからダウンロードします。</p>
+              <p class="platform-help"><a href="/ja/install">警告が出たり、ブロックされたりしたとき</a></p>
+            </article>
+
+            <article class="platform" data-platform="mac">
+              <p class="platform-yours">いま使っているデバイス</p>
+              <h4 class="platform-name">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2" /><path d="M2 19h20" /></svg>
+                Mac
+              </h4>
+              <p class="platform-req">Apple Silicon（M1 以降） · Intel</p>
+              <a class="btn btn-line platform-btn" href="https://github.com/pblsketch/ieumoffice/releases" data-download-mac>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" /></svg>
+                <span data-download-mac-label>Mac 版をダウンロード</span>
+              </a>
+              <p class="platform-file" data-download-mac-meta>Apple Silicon（M1 以降）</p>
+              <p class="platform-other" data-download-mac-alt hidden>
+                Intel Mac：<a href="https://github.com/pblsketch/ieumoffice/releases" data-download-mac-intel><span data-download-mac-intel-label>Intel Mac 版をダウンロード</span></a>
+                <span class="platform-other-file" data-download-mac-intel-meta>Intel</span>
               </p>
-            </li>
-            <li>
-              <h3>AI を接続</h3>
-              <p>初回起動時の案内で Claude や ChatGPT のサブスクリプションを接続します。サブスクリプションがなければ無料の AI を接続します。つまずいたら <a class="text-link" href="/ja/connect">AI 接続のヘルプ</a>をご覧ください。</p>
-            </li>
-          </ol>
-          <ol class="steps" data-os-steps="mac" hidden>
-            <li>
-              <h3>ディスクイメージをダウンロード</h3>
-              <p>下のボタンから <code>.dmg</code> ファイルをダウンロードして開き、IeumOffice をアプリケーション フォルダーにドラッグします。M1 以降の Mac 用と Intel Mac 用のファイルは別々です。</p>
-            </li>
-            <li>
-              <h3>初めて開くときの確認</h3>
-              <p>最初の 1 回だけ、macOS が開いてよいかを尋ねます。何を押すかは<a class="text-link" href="/ja/install#mac">Mac で初めて開くとき</a>にあります。</p>
-            </li>
-            <li>
-              <h3>AI を接続</h3>
-              <p>初回起動時の案内で Claude や ChatGPT のサブスクリプションを接続します。サブスクリプションがなければ無料の AI を接続します。つまずいたら <a class="text-link" href="/ja/connect">AI 接続のヘルプ</a>をご覧ください。</p>
-            </li>
-          </ol>
-          <ol class="steps" data-os-steps="linux" hidden>
-            <li>
-              <h3>インストーラーをダウンロード</h3>
-              <p>下のボタンから AppImage をダウンロードします。64 ビット（x64）用で、deb と rpm のパッケージもあります。</p>
-            </li>
-            <li>
-              <h3>実行またはインストール</h3>
-              <p>AppImage は実行権限を付ければすぐに開けます。ディストリビューションごとのコマンドは<a class="text-link" href="/ja/install#linux">Linux でインストールするとき</a>にあります。</p>
-            </li>
-            <li>
-              <h3>AI を接続</h3>
-              <p>初回起動時の案内で Claude や ChatGPT のサブスクリプションを接続します。サブスクリプションがなければ無料の AI を接続します。つまずいたら <a class="text-link" href="/ja/connect">AI 接続のヘルプ</a>をご覧ください。</p>
-            </li>
-          </ol>
+              <p class="platform-help"><a href="/ja/install#mac">初めて開くときに確認の画面が出たら</a></p>
+            </article>
 
-          <div class="download-cta">
-            <svg class="download-mark" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#ieum-lines" /></svg>
-            <div class="download-options">
-              <div class="download-option" data-os-option="win">
-                <a class="btn btn-amber btn-large" href="https://github.com/pblsketch/ieumoffice/releases" data-download data-download-main>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" /></svg>
-                  <span data-download-label>Windows 版をダウンロード</span>
-                </a>
-                <p class="download-meta" data-download-meta>GitHub のリリースページからダウンロードします。</p>
-              </div>
-              <div class="download-option" data-os-option="mac" hidden>
-                <a class="btn btn-amber btn-large" href="https://github.com/pblsketch/ieumoffice/releases" data-download-mac>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" /></svg>
-                  <span data-download-mac-label>Mac 版をダウンロード</span>
-                </a>
-                <p class="download-meta" data-download-mac-meta>Apple Silicon（M1 以降）</p>
-                <p class="download-alt" data-download-mac-alt hidden>
-                  <span>Intel Mac の場合は <a href="https://github.com/pblsketch/ieumoffice/releases" data-download-mac-intel><span data-download-mac-intel-label>Intel Mac 版をダウンロード</span></a></span>
-                  <span class="download-alt-file" data-download-mac-intel-meta>Intel</span>
-                </p>
-              </div>
-              <div class="download-option" data-os-option="linux" hidden>
-                <a class="btn btn-amber btn-large" href="https://github.com/pblsketch/ieumoffice/releases" data-download-linux>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" /></svg>
-                  <span data-download-linux-label>Linux 版をダウンロード</span>
-                </a>
-                <p class="download-meta" data-download-linux-meta>64 ビット（x64） · AppImage · deb · rpm</p>
-              </div>
-            </div>
-            <p class="download-os-others">
-              ほかの OS：
-              <button type="button" data-os-pick="win">Windows</button>
-              <button type="button" data-os-pick="mac">Mac</button>
-              <button type="button" data-os-pick="linux">Linux</button>
-            </p>
-            <p class="download-small">インストールしたアプリは 4 時間ごとに新しいバージョンを確認します。画面の言語は 22 あります。</p>
-          </div>
-
-          <div class="stuck" data-os-stuck="win">
-            <p class="stuck-title">インストールでつまずきましたか？ <span>いま見えている画面を選んでください。</span></p>
-            <nav class="symptoms symptoms-compact" aria-label="インストールでつまずいた画面を選ぶ">
-              <a class="symptom" href="/ja/install#edge">
-                <span class="symptom-pic symptom-pic-edge" aria-hidden="true">
-                  <i class="sp-bar"></i><i class="sp-panel"><b></b><s></s><s></s></i>
-                </span>
-                <b>Edge でダウンロードできない</b>
-                <span>「一般的にダウンロードされていません」</span>
+            <article class="platform" data-platform="linux">
+              <p class="platform-yours">いま使っているデバイス</p>
+              <h4 class="platform-name">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="m7 9 3 3-3 3M13 15h4" /></svg>
+                Linux
+              </h4>
+              <p class="platform-req">64 ビット（x64） · AppImage · deb · rpm</p>
+              <a class="btn btn-line platform-btn" href="https://github.com/pblsketch/ieumoffice/releases" data-download-linux>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" /></svg>
+                <span data-download-linux-label>Linux 版をダウンロード</span>
               </a>
-              <a class="symptom" href="/ja/install#pc-protect">
-                <span class="symptom-pic symptom-pic-blue" aria-hidden="true">
-                  <i class="sp-blue"><b></b><s></s><s></s></i>
-                </span>
-                <b>青い警告画面が出る</b>
-                <span>「Windows によって PC が保護されました」</span>
-              </a>
-              <a class="symptom" href="/ja/install#smart-app-control">
-                <span class="symptom-pic symptom-pic-sac" aria-hidden="true">
-                  <i class="sp-sac"><b></b><s></s><s></s><u></u></i>
-                </span>
-                <b>スマート アプリ コントロールにブロックされた</b>
-                <span>「安全でない可能性のあるアプリ」</span>
-              </a>
-              <a class="symptom" href="/ja/install#find-file">
-                <span class="symptom-pic symptom-pic-folder" aria-hidden="true">
-                  <i class="sp-folder"></i>
-                </span>
-                <b>ダウンロードしたファイルが見つからない</b>
-                <span>ダウンロード フォルダーを開く</span>
-              </a>
-              <a class="symptom" href="/ja/install#installer">
-                <span class="symptom-pic symptom-pic-setup" aria-hidden="true">
-                  <i class="sp-setup"><b></b><s></s><u></u></i>
-                </span>
-                <b>インストーラーで何を押せばいい？</b>
-                <span>次へ → インストール → 完了</span>
-              </a>
-            </nav>
+              <p class="platform-file" data-download-linux-meta>64 ビット（x64） · AppImage</p>
+              <p class="platform-help"><a href="/ja/install#linux">deb・rpm ファイルとインストールコマンド</a></p>
+            </article>
           </div>
         </div>
 
-        <div class="device-panel" id="device-mobile" role="tabpanel" aria-labelledby="device-tab-mobile" data-device-panel="mobile" hidden>
-          <div class="download-cta">
-            <svg class="download-mark" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#ieum-lines" /></svg>
-            <div class="download-options">
-              <div class="download-option download-option-mobile">
-                <a class="btn btn-amber btn-large" href="https://apps.apple.com/kr/app/id6840882729" rel="noopener">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5h8a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 20V4A1.5 1.5 0 0 1 8 2.5zM11 18.5h2" /></svg>
-                  <span>iPhone・iPad 版を入手</span>
-                </a>
-                <p class="download-meta">App Store（韓国のみ）· iOS 15 以降</p>
-                <img class="download-qr" src="/qr-app-store.svg" width="88" height="88" alt="App Store ページの QR コード。スマートフォンのカメラで読み取ると開きます。" loading="lazy" />
-              </div>
-              <div class="download-option">
-                <p class="download-meta">Android</p>
-                <p class="download-soon">テスト中のため、まだダウンロードできません。</p>
-              </div>
-            </div>
-            <p class="download-small">スマートフォンのアプリでは、ハングル・PDF・Word・Excel・Markdown・HTML の文書を開いて編集し、EPUB と PowerPoint の資料を閲覧できます。</p>
+        <div class="device-group" data-device-group="mobile">
+          <h3 class="device-group-title">スマートフォン・タブレット</h3>
+          <div class="platforms">
+            <article class="platform" data-platform="ios">
+              <p class="platform-yours">いま使っているデバイス</p>
+              <h4 class="platform-name">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2" /><path d="M11 18.5h2" /></svg>
+                iPhone・iPad
+              </h4>
+              <p class="platform-req">iOS 15 以降 · App Store（韓国のみ）</p>
+              <a class="btn btn-line platform-btn" href="https://apps.apple.com/kr/app/id6840882729" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" /></svg>
+                <span>App Store で入手</span>
+              </a>
+              <img class="platform-qr" src="/qr-app-store.svg" width="76" height="76" alt="App Store ページの QR コード。スマートフォンのカメラで読み取ると開きます。" loading="lazy" />
+              <p class="platform-help">ハングル・PDF・Word・Excel・Markdown・HTML の文書を開いて編集し、EPUB と PowerPoint の資料を閲覧できます。</p>
+            </article>
+
+            <article class="platform" data-platform="android">
+              <p class="platform-yours">いま使っているデバイス</p>
+              <h4 class="platform-name">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2" /><path d="M11 18.5h2" /></svg>
+                Android
+              </h4>
+              <p class="platform-req">テスト中のため、まだダウンロードできません。</p>
+              <span class="btn btn-line platform-btn is-pending" aria-disabled="true">準備中</span>
+              <p class="platform-help"><a href="/ja/updates">公開したらアップデート情報でお知らせします</a></p>
+            </article>
           </div>
         </div>
 
