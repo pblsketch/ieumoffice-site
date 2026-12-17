@@ -23,6 +23,31 @@
   color: var(--muted);
 }
 
+/* the Store version skips every warning below */
+.store-tip {
+  width: var(--wrap);
+  margin: 28px auto 0;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: rgba(67, 56, 202, 0.06);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+.store-tip p {
+  flex: 1 1 26em;
+  max-width: 46em;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.store-tip b {
+  color: var(--ink);
+}
+.store-tip .btn {
+  flex: none;
+}
+
 /* one guide per symptom */
 .guide {
   scroll-margin-top: 84px;
