@@ -135,8 +135,22 @@
   .nav .lang-menu {
     margin-left: auto;
   }
+  /* the help menu comes first and takes the free space; the language menu sits right after it */
+  .nav .help-menu + .lang-menu {
+    margin-left: 0;
+  }
   .nav .lang-menu + .btn-small {
     margin-left: 0;
+  }
+}
+@media (max-width: 480px) {
+  .nav {
+    gap: 12px;
+  }
+  .nav-brand span,
+  .nav .btn-small,
+  .help-menu summary {
+    white-space: nowrap;
   }
 }
 @media (max-width: 600px) {
@@ -162,4 +176,20 @@
 :root:lang(zh-TW) .stage {
   font-family: 'Segoe UI', 'Microsoft JhengHei UI', 'Microsoft JhengHei', 'PingFang TC', sans-serif;
   word-break: normal;
+}
+
+/* the help menu shares the language menu's look; its list opens under the word */
+.help-menu ul {
+  left: 0;
+  right: auto;
+  min-width: 220px;
+}
+.help-caret {
+  width: 14px !important;
+  height: 14px !important;
+  stroke-width: 2.2 !important;
+}
+.help-menu a[aria-current] {
+  font-weight: 720;
+  color: var(--indigo);
 }

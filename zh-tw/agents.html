@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>從其他 AI 程式使用 · IeumOffice</title>
+    <meta name="description" content="讓 Claude Desktop、Claude Code、Codex、Cursor、VS Code 等 AI 程式用 IeumOffice 建立、讀取和修改 Hangul、Word、Excel、PowerPoint、PDF 文件的方法。只要在 IeumOffice 的設定中，為每個程式按一次 [連線]。" />
+    <link rel="canonical" href="https://ieumoffice.com/zh-tw/agents" />
+    <meta name="theme-color" content="#2b2489" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="IeumOffice" />
+    <meta property="og:url" content="https://ieumoffice.com/zh-tw/agents" />
+    <meta property="og:title" content="從其他 AI 程式使用 · IeumOffice" />
+    <meta property="og:description" content="依程式分別說明，如何讓你使用的 AI 程式用 IeumOffice 建立和修改文件。" />
+    <meta property="og:image" content="https://ieumoffice.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="page-install page-connect page-agents">
+    <a class="skip" href="#main">跳到主要內容</a>
+
+    <header class="nav is-scrolled is-solid">
+      <a class="nav-brand" href="/zh-tw/" aria-label="IeumOffice 首頁">
+        <svg class="nav-mark" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#ieum-mark" /></svg>
+        <span>IeumOffice</span>
+      </a>
+      <nav class="nav-links" aria-label="頁面導覽">
+        <a href="/zh-tw/updates">更新消息</a>
+        <a href="/zh-tw/story">製作故事</a>
+        <a href="/zh-tw/#formats">文件</a>
+        <a href="/zh-tw/#ai">AI</a>
+      </nav>
+      <a class="btn btn-small" href="/zh-tw/#download">下載</a>
+    </header>
+
+    <main id="main">
+      <header class="install-head">
+        <p class="eyebrow">從其他 AI 程式使用</p>
+        <h1>在慣用的 AI 程式中用 IeumOffice 製作文件</h1>
+        <p class="install-lede">
+          Claude Desktop、Claude Code、Codex、Cursor、VS Code 等 AI 程式，可以用 IeumOffice 建立、讀取和修改 Hangul、Word、Excel、PowerPoint、PDF 文件。只要在 IeumOffice 的設定中，為每個程式按一次<b>連線</b>。
+        </p>
+      </header>
+
+      <!-- the three steps every app shares -->
+      <section class="guide" id="how" aria-labelledby="how-title">
+        <div class="guide-head">
+          <p class="guide-tag">共通</p>
+          <h2 id="how-title">連線只要三步</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>安裝 IeumOffice</h3>
+            <p>在電腦上安裝 IeumOffice。還沒有的話，請到<a class="text-link" href="/zh-tw/#download">下載</a>取得。</p>
+          </li>
+          <li>
+            <h3>在「設定 → 整合」中連線</h3>
+            <p>
+              打開首頁左下角的<b>設定</b>，前往<b>整合</b>。<b>在其他 AI 程式中使用 IeumOffice</b> 會把這台電腦上找到的程式一個一列列出。在你使用的程式那一列按<b>連線</b>，確認要修改的檔案後按<b>確認</b>。
+            </p>
+          </li>
+          <li>
+            <h3>重新開啟後直接說</h3>
+            <p>
+              Claude Desktop 要完全結束後重新開啟，其他程式則開啟新對話或新視窗。接著像平常一樣說「把報告.md 做成 Word 文件」就可以了。
+            </p>
+          </li>
+        </ol>
+
+        <figure class="agents-pane" aria-label="重繪的「設定 → 整合」畫面">
+          <p class="agents-pane-title">在其他 AI 程式中使用 IeumOffice</p>
+          <ul>
+            <li><b>Claude Desktop</b><span>未連線</span><i class="agents-btn agents-btn-primary">連線</i></li>
+            <li><b>Claude Code</b><span class="is-on">已連線</span><i class="agents-btn">中斷連線</i></li>
+            <li><b>Cursor</b><span>未連線</span><i class="agents-btn agents-btn-primary">連線</i></li>
+          </ul>
+          <p class="agents-pane-check"><b>檢查連線</b><span>IeumOffice 伺服器有回應</span></p>
+        </figure>
+        <p class="symptoms-more">
+          看不到<b>連線</b>按鈕的話，請把 IeumOffice 更新到最新版本。按下連線後，IeumOffice 會在該程式的設定檔中加入一個 <code>ieumoffice</code> 項目。檔案的其他內容保持不變。
+        </p>
+      </section>
+
+      <!-- one section per app -->
+      <section class="guide" id="apps" aria-labelledby="apps-title">
+        <div class="guide-head">
+          <p class="guide-tag">各程式</p>
+          <h2 id="apps-title">選擇你使用的程式</h2>
+          <p>連線後工具出現的位置，以及手動加入時要填的內容，每個程式都略有不同。</p>
+        </div>
+        <nav class="symptoms agents-apps" aria-label="選擇 AI 程式">
+          <a class="symptom" href="#claude-desktop"><b>Claude Desktop</b><span>Claude 桌面應用程式</span></a>
+          <a class="symptom" href="#claude-code"><b>Claude Code</b><span>終端機和編輯器中的 Claude</span></a>
+          <a class="symptom" href="#codex"><b>Codex</b><span>OpenAI 的程式設計工具</span></a>
+          <a class="symptom" href="#cursor"><b>Cursor</b><span>AI 程式碼編輯器</span></a>
+          <a class="symptom" href="#vscode"><b>VS Code</b><span>Copilot 聊天的工具</span></a>
+          <a class="symptom" href="#gemini"><b>Gemini CLI</b><span>Google 的終端機 AI</span></a>
+          <a class="symptom" href="#other"><b>其他程式</b><span>Copilot CLI、OpenCode、Windsurf 等</span></a>
+        </nav>
+
+        <details class="mac-guide" id="claude-desktop">
+          <summary>Claude Desktop</summary>
+          <div class="mac-guide-body">
+            <p>
+              按下<b>連線</b>，會在 <code>claude_desktop_config.json</code> 中加入 IeumOffice。Claude Desktop 只在啟動時讀取這個檔案，所以不要只關閉視窗，要完全結束。Windows 從工作列右側的圖示區結束，Mac 從選單列的 Claude 選單結束，然後重新開啟。
+            </p>
+            <p>新對話的工具（連接器）清單中出現 <b>ieumoffice</b>，就表示已經連線。</p>
+            <p>
+              Claude Desktop 不會讀取 skill 資料夾，所以只加入 MCP。
+            </p>
+          </div>
+        </details>
+
+        <details class="mac-guide" id="claude-code">
+          <summary>Claude Code</summary>
+          <div class="mac-guide-body">
+            <p>
+              按下<b>連線</b>，會在 <code>~/.claude.json</code> 中加入 IeumOffice，並在 <code>~/.claude/skills</code> 安裝 IeumOffice 的 skill。skill 中有修改文件時使用的指令和注意事項。
+            </p>
+            <p>開啟新的工作階段並輸入 <code>/mcp</code>，就會看到 <b>ieumoffice</b>。</p>
+            <p>想在終端機中自己註冊的話，請複製 IeumOffice 設定中<b>手動設定 → 複製 MCP 設定</b>裡的 <code>claude mcp add …</code> 指令並執行。</p>
+          </div>
+        </details>
+
+        <details class="mac-guide" id="codex">
+          <summary>Codex</summary>
+          <div class="mac-guide-body">
+            <p>
+              按下<b>連線</b>，會在 <code>~/.codex/config.toml</code> 中加入 <code>[mcp_servers.ieumoffice]</code> 表格，並把 skill 安裝到多個程式共同讀取的 <code>~/.agents/skills</code>。檔案中的其他表格和註解保持不變。
+            </p>
+            <p>開啟新的工作階段並輸入 <code>/mcp</code>，就會看到 <b>ieumoffice</b>。</p>
+          </div>
+        </details>
+
+        <details class="mac-guide" id="cursor">
+          <summary>Cursor</summary>
+          <div class="mac-guide-body">
+            <p>
+              按下<b>連線</b>，會在 <code>~/.cursor/mcp.json</code> 中加入 IeumOffice，並把 skill 安裝到 <code>~/.agents/skills</code>。
+            </p>
+            <p>在 Cursor 設定的 MCP 項目中，確認 <b>ieumoffice</b> 已開啟。看不到的話，請重新載入 Cursor 視窗。</p>
+          </div>
+        </details>
+
+        <details class="mac-guide" id="vscode">
+          <summary>VS Code</summary>
+          <div class="mac-guide-body">
+            <p>
+              按下<b>連線</b>，會在 VS Code 使用者設定資料夾的 <code>mcp.json</code> 中加入 IeumOffice。可以在 Copilot 聊天的代理模式中當作工具使用。
+            </p>
+            <p>在命令選擇區執行 <b>MCP: List Servers</b>，就會看到 <b>ieumoffice</b>。</p>
+            <p>
+              <code>mcp.json</code> 中有註解時，IeumOffice 不會修改檔案，那一列會出現<b>複製要加入的內容</b>。請把複製的內容貼到 <code>servers</code> 裡面。
+            </p>
+          </div>
+        </details>
+
+        <details class="mac-guide" id="gemini">
+          <summary>Gemini CLI</summary>
+          <div class="mac-guide-body">
+            <p>
+              按下<b>連線</b>，會在 <code>~/.gemini/settings.json</code> 中加入 IeumOffice，並把 skill 安裝到 <code>~/.agents/skills</code>。
+            </p>
+            <p>開啟新的工作階段並輸入 <code>/mcp</code>，就會看到 <b>ieumoffice</b>。</p>
+          </div>
+        </details>
+
+        <details class="mac-guide" id="other">
+          <summary>其他程式</summary>
+          <div class="mac-guide-body">
+            <p>
+              Copilot CLI、OpenCode、Windsurf 如果出現在清單中，也用同樣的方法連線。不在清單中的程式，只要支援 MCP 也能使用。請在 IeumOffice 設定的<b>手動設定 → 複製 MCP 設定</b>中複製 JSON，貼到該程式的 MCP 設定中。
+            </p>
+            <p>
+              能執行終端機指令的程式，不用 MCP、只裝 skill 也可以。在<b>手動設定 → 只安裝 skill</b> 中選擇該程式讀取的資料夾，或下載成 zip。
+            </p>
+          </div>
+        </details>
+      </section>
+
+      <!-- first things to ask -->
+      <section class="guide" id="try" aria-labelledby="try-title">
+        <div class="guide-head">
+          <p class="guide-tag">試試看</p>
+          <h2 id="try-title">先試著這樣說</h2>
+          <p>在已連線的程式中開啟新對話，試著這樣說。不需要自己輸入指令。</p>
+        </div>
+        <ul class="agents-try">
+          <li>「把 ~/Downloads/report.md 做成 Word 文件」</li>
+          <li>「做一份介紹第三季業績的 6 頁簡報」</li>
+          <li>「把 budget.xlsx 轉成 PDF，並在 IeumOffice 中打開」</li>
+        </ul>
+      </section>
+
+      <!-- when it does not work -->
+      <section class="guide guide-other" id="stuck" aria-labelledby="stuck-title">
+        <div class="guide-head">
+          <p class="guide-tag">卡住時</p>
+          <h2 id="stuck-title">連線時卡住的話</h2>
+          <p>找到你看到的訊息，點開來看。</p>
+        </div>
+
+        <details class="mac-guide" id="not-listed">
+          <summary>清單中沒有我使用的程式</summary>
+          <div class="mac-guide-body">
+            <p>
+              IeumOffice 是看程式的設定資料夾是否存在，來判斷有沒有安裝。如果只安裝了程式卻從沒打開過，資料夾可能還不存在。請把程式打開一次再關閉，然後重新開啟 IeumOffice 的「設定 → 整合」。
+            </p>
+            <p>還是沒有的話，請像<a href="#other">其他程式</a>那樣手動設定。</p>
+          </div>
+        </details>
+
+        <details class="mac-guide" id="no-tools">
+          <summary>已經連線，卻看不到工具</summary>
+          <div class="mac-guide-body">
+            <p>
+              程式通常在啟動或開啟新對話時讀取設定。Claude Desktop 要完全結束後重新開啟，其他程式則開啟新對話或新視窗。
+            </p>
+            <p>
+              請按 IeumOffice 設定中的<b>檢查連線</b>。如果出現「IeumOffice 伺服器有回應」，表示 IeumOffice 這邊正常，是該程式還沒讀取設定。如果出現錯誤，請把那段文字透過傳送意見回饋寄給我們。
+            </p>
+          </div>
+        </details>
+
+        <details class="mac-guide" id="occupied">
+          <summary>出現「另一個程式正在使用相同名稱（ieumoffice）」</summary>
+          <div class="mac-guide-body">
+            <p>
+              該程式的設定中，已經有別的東西用了 <code>ieumoffice</code> 這個名稱。IeumOffice 不會自行更換。按下<b>取代</b>，會先顯示這個名稱目前在執行什麼，確認後才換成 IeumOffice。
+            </p>
+          </div>
+        </details>
+
+        <details class="mac-guide" id="manual">
+          <summary>出現「需要手動加入」</summary>
+          <div class="mac-guide-body">
+            <p>
+              設定檔中有註解，或是 IeumOffice 不認得的格式時，為了不弄壞檔案，IeumOffice 不會修改它。請按那一列的<b>複製要加入的內容</b>，打開設定檔，貼到同名的區塊裡。
+            </p>
+          </div>
+        </details>
+
+        <details class="mac-guide" id="mac">
+          <summary>在 Mac 上沒有連線按鈕</summary>
+          <div class="mac-guide-body">
+            <p>
+              如果是在打開的磁碟映像檔（.dmg）裡直接執行 IeumOffice，就不會連線。因為重新開啟後就會消失的路徑會被寫進設定檔。請把 IeumOffice 移到應用程式資料夾，再從那裡執行。
+            </p>
+          </div>
+        </details>
+
+        <details class="mac-guide" id="command-line">
+          <summary>想用終端機指令註冊</summary>
+          <div class="mac-guide-body">
+            <p>如果在終端機中可以使用 <code>ieumoffice</code> 指令，就這樣執行。如果顯示找不到指令，請依照 IeumOffice 設定中<b>手動設定</b>的說明註冊一次。</p>
+            <pre><code>ieumoffice mcp install all
+ieumoffice mcp install claude-desktop
+ieumoffice mcp list</code></pre>
+            <p>
+              <code>all</code> 會註冊到這台電腦上找到的所有程式，指定名稱則只註冊到那一個程式。可用的名稱有 <code>claude-desktop</code>、<code>claude-code</code>、<code>codex</code>、<code>cursor</code>、<code>vscode</code>、<code>gemini</code>、<code>copilot</code>、<code>opencode</code>、<code>windsurf</code>。
+            </p>
+          </div>
+        </details>
+      </section>
+
+      <section class="guide guide-help">
+        <p>
+          IeumOffice 在這台電腦上建立和修改檔案。已連線的 AI 程式讀取的文件內容，會依該程式的設定傳送給那家公司。IeumOffice 不會讀取或儲存該程式的登入資訊，在設定檔中也只加入或移除一個 <code>ieumoffice</code> 項目。
+        </p>
+        <p>
+          還是不行的話，請透過<a class="text-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfD_dlKfi_ZkcjBJFTH3S2nldTIoW0cMI9d_yDaEe6DwKY47A/viewform" rel="noopener">傳送意見回饋</a>告訴我們你使用的程式和看到的訊息。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-brand">
+        <svg class="nav-mark" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#ieum-mark" /></svg>
+        <div>
+          <p class="maker">製作者 <b>Junil Park（박준일）</b>，溫陽女子高中韓國語文教師 · <a href="/zh-tw/story">製作故事</a></p>
+          <p>
+            IeumOffice 是以開源專案
+            <a href="https://github.com/genspark-ai/genoffice" rel="noopener">GenOffice</a>（Apache-2.0）為基礎修改而成的程式，
+            Hangul 編輯器以 <a href="https://github.com/edwardkim/rhwp" rel="noopener">rhwp</a>（MIT）為基礎。本網站的字型是 Wanted Sans 和 Gowun Batang（SIL OFL 1.1）。
+          </p>
+          <p>Claude 是 Anthropic 的商標，ChatGPT 和 Codex 是 OpenAI 的商標。IeumOffice 與這兩家公司沒有關係。</p>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="外部連結">
+        <a href="https://github.com/pblsketch/ieumoffice" rel="noopener">GitHub</a>
+        <a href="https://github.com/pblsketch/ieumoffice/releases" rel="noopener">版本發布</a>
+        <a href="https://github.com/pblsketch/ieumoffice/issues" rel="noopener">回報問題</a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfD_dlKfi_ZkcjBJFTH3S2nldTIoW0cMI9d_yDaEe6DwKY47A/viewform" rel="noopener">傳送意見回饋</a>
+        <a href="/zh-tw/install">安裝說明</a>
+        <a href="/zh-tw/connect">AI 連線說明</a>
+        <a href="/zh-tw/agents" aria-current="page">從其他 AI 程式使用</a>
+        <a href="/zh-tw/faq">常見問題</a>
+        <a href="/zh-tw/#opensource">開源</a>
+        <a href="/zh-tw/privacy.html">個人資料</a>
+        <a href="https://github.com/pblsketch/ieumoffice/blob/main/LICENSE" rel="noopener">授權</a>
+      </nav>
+      <div class="footer-legal">
+        <p>
+          任何人都能免費使用，依現狀提供，不另作任何保證。<a href="/zh-tw/legal.html">法律聲明</a>（授權・商標） · 聯絡
+          <a href="mailto:pblsketch@gmail.com">pblsketch@gmail.com</a>
+        </p>
+      </div>
+    </footer>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <clipPath id="m-upper"><rect width="1024" height="512" /></clipPath>
+        <clipPath id="m-lower"><rect y="512" width="1024" height="512" /></clipPath>
+        <mask id="m-under-ring" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+          <rect width="1024" height="1024" fill="#fff" />
+          <circle cx="399" cy="512" r="192" fill="none" stroke="#000" stroke-width="160" clip-path="url(#m-upper)" />
+        </mask>
+        <mask id="m-under-square" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+          <rect width="1024" height="1024" fill="#fff" />
+          <rect x="453" y="330" width="364" height="364" rx="96" fill="none" stroke="#000" stroke-width="160" clip-path="url(#m-lower)" />
+        </mask>
+        <symbol id="ieum-mark" viewBox="0 0 1024 1024">
+          <rect width="1024" height="1024" rx="230" fill="#4338CA" />
+          <g fill="none" stroke-width="112">
+            <rect x="453" y="330" width="364" height="364" rx="96" stroke="#FFB020" mask="url(#m-under-ring)" />
+            <circle cx="399" cy="512" r="192" stroke="#FFFFFF" mask="url(#m-under-square)" />
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+
+    <script type="module" src="/src/agents.js"></script>
+  </body>
+</html>

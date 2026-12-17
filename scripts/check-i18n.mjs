@@ -22,6 +22,7 @@ const PAGES = [
   ['story.html', '/story'],
   ['install.html', '/install'],
   ['connect.html', '/connect'],
+  ['agents.html', '/agents'],
   ['faq.html', '/faq'],
   ['public/privacy.html', '/privacy.html'],
   ['public/legal.html', '/legal.html'],

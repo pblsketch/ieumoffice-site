@@ -137,17 +137,24 @@
             edit them, and save them in their original format. Anyone can use it for free.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-amber" href="#download" data-download>
+            <a class="btn btn-amber" href="#download" data-download data-os-hero="win">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" /></svg>
               <span>Download for Windows</span>
             </a>
-            <a class="btn btn-ghost" href="/en/install#mac" data-download-mac>
+            <a class="btn btn-amber" href="/en/install#mac" data-download-mac data-os-hero="mac" hidden>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" /></svg>
               <span>Download for Mac</span>
             </a>
-            <a class="btn btn-ghost" href="/en/install#linux" data-download-linux>
+            <a class="btn btn-amber" href="/en/install#linux" data-download-linux data-os-hero="linux" hidden>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" /></svg>
               <span>Download for Linux</span>
+            </a>
+            <a class="btn btn-amber" href="https://apps.apple.com/kr/app/id6840882729" rel="noopener" data-os-hero="ios" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5h8a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 20V4A1.5 1.5 0 0 1 8 2.5zM11 18.5h2" /></svg>
+              <span>Get it for iPhone and iPad</span>
+            </a>
+            <a class="btn btn-ghost" href="#download" data-other-devices>
+              <span>Other devices</span>
             </a>
             <a class="btn btn-ghost" href="https://github.com/pblsketch/ieumoffice" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.7.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.2-4.6-5.1 0-1.1.4-2 1-2.7-.1-.2-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.5.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5a10.1 10.1 0 0 0 6.8-9.7C22 6.6 17.5 2 12 2z" fill="currentColor" stroke="none"/></svg>
@@ -155,9 +162,8 @@
             </a>
           </div>
           <p class="hero-note">
-            <span data-version>Beta</span> · Windows 10 and 11 (64-bit) ·
-            <a href="/en/install#mac"><span class="nowrap">Mac (Apple Silicon · Intel)</span></a> ·
-            <a href="/en/install#linux"><span class="nowrap">Linux (x64 · deb, rpm)</span> install guide</a>
+            <span data-version>Beta</span> · Windows · Mac · Linux · iPhone/iPad ·
+            <a href="/en/install">Install help</a>
           </p>
           <p class="hero-stats" data-hero-stats hidden>
             <span><b data-stat-downloads></b>downloads in total</span>
@@ -334,9 +340,9 @@
           <p class="eyebrow">Developers</p>
           <h2>Coding agents work on the same documents.</h2>
           <p>
-            The app includes the terminal command <code>ieumoffice</code>, an MCP server and an agent skill. Register them in
-            Settings → Integrations, and Claude Code, Codex and Cursor can read and edit the same files.
+            The app includes the terminal command <code>ieumoffice</code>, an MCP server and an agent skill. In Settings → Integrations, click [Connect] on an app’s row, and Claude Desktop, Claude Code, Codex, Cursor and VS Code can read and edit the same files.
           </p>
+          <p><a class="dev-link" href="/en/agents">Connection guide for each app →</a></p>
         </div>
         <pre class="terminal" aria-label="Terminal example"><code><span class="t-dim">PS&gt;</span> ieumoffice docs read fall-book-fair-plan.docx
 <span class="t-dim">PS&gt;</span> ieumoffice sheet read book-fair-budget.xlsx
@@ -452,114 +458,166 @@
       <!-- Download -->
       <section class="download" id="download">
         <p class="eyebrow">Install</p>
-        <h2>Three steps to install.</h2>
-        <ol class="steps">
-          <li>
-            <h3>Get the installer</h3>
-            <p>Use the button below to get <code>IeumOffice-Setup.exe</code>. It is for 64-bit Windows 10 and 11.</p>
-          </li>
-          <li>
-            <h3>If a warning appears</h3>
-            <p>
-              Because it is a new free program, Windows may show a warning. If you get stuck, pick the screen you see
-              below. We'll show you where to click.
-            </p>
-          </li>
-          <li>
-            <h3>Connect an AI</h3>
-            <p>In the first-run guide, connect your Claude or ChatGPT subscription. Without a subscription, connect a free AI. If you get stuck, see <a class="text-link" href="/en/connect">AI connection help</a>.</p>
-          </li>
-        </ol>
-        <div class="download-cta">
-          <svg class="download-mark" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#ieum-lines" /></svg>
-          <div class="download-options">
-            <div class="download-option">
-              <a class="btn btn-amber btn-large" href="https://github.com/pblsketch/ieumoffice/releases" data-download data-download-main>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" /></svg>
-                <span data-download-label>Download for Windows</span>
-              </a>
-              <p class="download-meta" data-download-meta>From the GitHub releases page.</p>
-            </div>
-            <div class="download-option">
-              <a class="btn btn-ghost btn-large" href="https://github.com/pblsketch/ieumoffice/releases" data-download-mac>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" /></svg>
-                <span data-download-mac-label>Download for Mac</span>
-              </a>
-              <p class="download-meta" data-download-mac-meta>Apple Silicon (M1 or later)</p>
-              <p class="download-alt" data-download-mac-alt hidden>
-                <span>On an Intel Mac? <a href="https://github.com/pblsketch/ieumoffice/releases" data-download-mac-intel><span data-download-mac-intel-label>Download for Intel Mac</span></a></span>
-                <span class="download-alt-file" data-download-mac-intel-meta>Intel</span>
+        <h2>Install it on the device you use.</h2>
+        <div class="device-tabs" role="tablist" aria-label="Choose a device" data-device-tabs>
+          <button type="button" role="tab" id="device-tab-pc" aria-controls="device-pc" aria-selected="true" data-device-tab="pc">PC</button>
+          <button type="button" role="tab" id="device-tab-mobile" aria-controls="device-mobile" aria-selected="false" tabindex="-1" data-device-tab="mobile">Phone &amp; tablet</button>
+        </div>
+
+        <div class="device-panel" id="device-pc" role="tabpanel" aria-labelledby="device-tab-pc" data-device-panel="pc">
+          <ol class="steps" data-os-steps="win">
+            <li>
+              <h3>Get the installer</h3>
+              <p>Use the button below to get <code>IeumOffice-Setup.exe</code>. It is for 64-bit Windows 10 and 11.</p>
+            </li>
+            <li>
+              <h3>If a warning appears</h3>
+              <p>
+                Because it is a new free program, Windows may show a warning. If you get stuck, pick the screen you see
+                below. We'll show you where to click.
               </p>
+            </li>
+            <li>
+              <h3>Connect an AI</h3>
+              <p>In the first-run guide, connect your Claude or ChatGPT subscription. Without a subscription, connect a free AI. If you get stuck, see <a class="text-link" href="/en/connect">AI connection help</a>.</p>
+            </li>
+          </ol>
+          <ol class="steps" data-os-steps="mac" hidden>
+            <li>
+              <h3>Get the disk image</h3>
+              <p>Use the button below to get the <code>.dmg</code> file, open it, and drag IeumOffice into the Applications folder. There are separate files for Macs with M1 or later and for Intel Macs.</p>
+            </li>
+            <li>
+              <h3>Confirm the first time you open it</h3>
+              <p>The first time, macOS asks whether it may open the app. What to click is in <a class="text-link" href="/en/install#mac">Opening it the first time on a Mac</a>.</p>
+            </li>
+            <li>
+              <h3>Connect an AI</h3>
+              <p>In the first-run guide, connect your Claude or ChatGPT subscription. Without a subscription, connect a free AI. If you get stuck, see <a class="text-link" href="/en/connect">AI connection help</a>.</p>
+            </li>
+          </ol>
+          <ol class="steps" data-os-steps="linux" hidden>
+            <li>
+              <h3>Get the installer</h3>
+              <p>Use the button below to get the AppImage. It is for 64-bit (x64), and deb and rpm packages are also available.</p>
+            </li>
+            <li>
+              <h3>Run it or install it</h3>
+              <p>Give the AppImage permission to run and open it right away. Commands for each distribution are in <a class="text-link" href="/en/install#linux">Installing on Linux</a>.</p>
+            </li>
+            <li>
+              <h3>Connect an AI</h3>
+              <p>In the first-run guide, connect your Claude or ChatGPT subscription. Without a subscription, connect a free AI. If you get stuck, see <a class="text-link" href="/en/connect">AI connection help</a>.</p>
+            </li>
+          </ol>
+
+          <div class="download-cta">
+            <svg class="download-mark" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#ieum-lines" /></svg>
+            <div class="download-options">
+              <div class="download-option" data-os-option="win">
+                <a class="btn btn-amber btn-large" href="https://github.com/pblsketch/ieumoffice/releases" data-download data-download-main>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" /></svg>
+                  <span data-download-label>Download for Windows</span>
+                </a>
+                <p class="download-meta" data-download-meta>From the GitHub releases page.</p>
+              </div>
+              <div class="download-option" data-os-option="mac" hidden>
+                <a class="btn btn-amber btn-large" href="https://github.com/pblsketch/ieumoffice/releases" data-download-mac>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" /></svg>
+                  <span data-download-mac-label>Download for Mac</span>
+                </a>
+                <p class="download-meta" data-download-mac-meta>Apple Silicon (M1 or later)</p>
+                <p class="download-alt" data-download-mac-alt hidden>
+                  <span>On an Intel Mac? <a href="https://github.com/pblsketch/ieumoffice/releases" data-download-mac-intel><span data-download-mac-intel-label>Download for Intel Mac</span></a></span>
+                  <span class="download-alt-file" data-download-mac-intel-meta>Intel</span>
+                </p>
+              </div>
+              <div class="download-option" data-os-option="linux" hidden>
+                <a class="btn btn-amber btn-large" href="https://github.com/pblsketch/ieumoffice/releases" data-download-linux>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" /></svg>
+                  <span data-download-linux-label>Download for Linux</span>
+                </a>
+                <p class="download-meta" data-download-linux-meta>64-bit (x64) · AppImage · deb · rpm</p>
+              </div>
             </div>
-            <div class="download-option">
-              <a class="btn btn-ghost btn-large" href="https://github.com/pblsketch/ieumoffice/releases" data-download-linux>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" /></svg>
-                <span data-download-linux-label>Download for Linux</span>
-              </a>
-              <p class="download-meta" data-download-linux-meta>64-bit (x64) · AppImage · deb · rpm</p>
-            </div>
-            <div class="download-option download-option-mobile">
-              <a class="btn btn-ghost btn-large" href="https://apps.apple.com/kr/app/id6840882729" rel="noopener">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5h8a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 20V4A1.5 1.5 0 0 1 8 2.5zM11 18.5h2" /></svg>
-                <span>Get it for iPhone and iPad</span>
-              </a>
-              <p class="download-meta">App Store (Korea only) · iOS 15 or later</p>
-              <img class="download-qr" src="/qr-app-store.svg" width="88" height="88" alt="QR code for the App Store page. Scan it with your phone camera." loading="lazy" />
-            </div>
+            <p class="download-os-others">
+              Other systems:
+              <button type="button" data-os-pick="win">Windows</button>
+              <button type="button" data-os-pick="mac">Mac</button>
+              <button type="button" data-os-pick="linux">Linux</button>
+            </p>
+            <p class="download-small">Once installed, the app checks for a new version every 4 hours. The interface comes in 22 languages.</p>
           </div>
-          <p class="download-small">
-            Once installed, the app checks for a new version every 4 hours. The interface comes in 22 languages. If you
-            like it, please <a href="https://github.com/pblsketch/ieumoffice" rel="noopener" data-star-target>star it on GitHub</a>.
-          </p>
-          <p class="download-small">
-            If something is awkward or missing after you try it, tell us through
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfD_dlKfi_ZkcjBJFTH3S2nldTIoW0cMI9d_yDaEe6DwKY47A/viewform" rel="noopener">Send feedback</a>.
-          </p>
+
+          <div class="stuck" data-os-stuck="win">
+            <p class="stuck-title">Stuck while installing? <span>Pick the screen you see.</span></p>
+            <nav class="symptoms symptoms-compact" aria-label="Pick the screen where installing got stuck">
+              <a class="symptom" href="/en/install#edge">
+                <span class="symptom-pic symptom-pic-edge" aria-hidden="true">
+                  <i class="sp-bar"></i><i class="sp-panel"><b></b><s></s><s></s></i>
+                </span>
+                <b>Edge won't download it</b>
+                <span>"… isn't commonly downloaded"</span>
+              </a>
+              <a class="symptom" href="/en/install#pc-protect">
+                <span class="symptom-pic symptom-pic-blue" aria-hidden="true">
+                  <i class="sp-blue"><b></b><s></s><s></s></i>
+                </span>
+                <b>A blue warning appears</b>
+                <span>"Windows protected your PC"</span>
+              </a>
+              <a class="symptom" href="/en/install#smart-app-control">
+                <span class="symptom-pic symptom-pic-sac" aria-hidden="true">
+                  <i class="sp-sac"><b></b><s></s><s></s><u></u></i>
+                </span>
+                <b>Smart App Control blocked it</b>
+                <span>"an app that may be unsafe"</span>
+              </a>
+              <a class="symptom" href="/en/install#find-file">
+                <span class="symptom-pic symptom-pic-folder" aria-hidden="true">
+                  <i class="sp-folder"></i>
+                </span>
+                <b>I can't find the downloaded file</b>
+                <span>Open the Downloads folder</span>
+              </a>
+              <a class="symptom" href="/en/install#installer">
+                <span class="symptom-pic symptom-pic-setup" aria-hidden="true">
+                  <i class="sp-setup"><b></b><s></s><u></u></i>
+                </span>
+                <b>What do I click in the installer?</b>
+                <span>Next → Install → Finish</span>
+              </a>
+            </nav>
+          </div>
         </div>
-        <div class="stuck">
-          <p class="stuck-title">Stuck while installing? <span>Pick the screen you see.</span></p>
-          <nav class="symptoms symptoms-compact" aria-label="Pick the screen where installing got stuck">
-            <a class="symptom" href="/en/install#edge">
-              <span class="symptom-pic symptom-pic-edge" aria-hidden="true">
-                <i class="sp-bar"></i><i class="sp-panel"><b></b><s></s><s></s></i>
-              </span>
-              <b>Edge won't download it</b>
-              <span>"… isn't commonly downloaded"</span>
-            </a>
-            <a class="symptom" href="/en/install#pc-protect">
-              <span class="symptom-pic symptom-pic-blue" aria-hidden="true">
-                <i class="sp-blue"><b></b><s></s><s></s></i>
-              </span>
-              <b>A blue warning appears</b>
-              <span>"Windows protected your PC"</span>
-            </a>
-            <a class="symptom" href="/en/install#smart-app-control">
-              <span class="symptom-pic symptom-pic-sac" aria-hidden="true">
-                <i class="sp-sac"><b></b><s></s><s></s><u></u></i>
-              </span>
-              <b>Smart App Control blocked it</b>
-              <span>"an app that may be unsafe"</span>
-            </a>
-            <a class="symptom" href="/en/install#find-file">
-              <span class="symptom-pic symptom-pic-folder" aria-hidden="true">
-                <i class="sp-folder"></i>
-              </span>
-              <b>I can't find the downloaded file</b>
-              <span>Open the Downloads folder</span>
-            </a>
-            <a class="symptom" href="/en/install#installer">
-              <span class="symptom-pic symptom-pic-setup" aria-hidden="true">
-                <i class="sp-setup"><b></b><s></s><u></u></i>
-              </span>
-              <b>What do I click in the installer?</b>
-              <span>Next → Install → Finish</span>
-            </a>
-          </nav>
-          <p class="stuck-more">
-            On a Mac or Linux: <a class="text-link" href="/en/install#mac">Opening it the first time on a Mac</a> ·
-            <a class="text-link" href="/en/install#linux">Installing on Linux</a>
-          </p>
+
+        <div class="device-panel" id="device-mobile" role="tabpanel" aria-labelledby="device-tab-mobile" data-device-panel="mobile" hidden>
+          <div class="download-cta">
+            <svg class="download-mark" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#ieum-lines" /></svg>
+            <div class="download-options">
+              <div class="download-option download-option-mobile">
+                <a class="btn btn-amber btn-large" href="https://apps.apple.com/kr/app/id6840882729" rel="noopener">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5h8a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 20V4A1.5 1.5 0 0 1 8 2.5zM11 18.5h2" /></svg>
+                  <span>Get it for iPhone and iPad</span>
+                </a>
+                <p class="download-meta">App Store (Korea only) · iOS 15 or later</p>
+                <img class="download-qr" src="/qr-app-store.svg" width="88" height="88" alt="QR code for the App Store page. Scan it with your phone camera." loading="lazy" />
+              </div>
+              <div class="download-option">
+                <p class="download-meta">Android</p>
+                <p class="download-soon">Still in testing, so it isn’t available yet.</p>
+              </div>
+            </div>
+            <p class="download-small">The phone app opens and edits Hangul, PDF, Word, Excel, Markdown and HTML documents, and shows EPUB and PowerPoint files.</p>
+          </div>
         </div>
+
+        <p class="download-next">
+          After installing: <a class="text-link" href="/en/connect">Connect an AI</a> · <a class="text-link" href="/en/agents">Use from other AI apps</a> · <a class="text-link" href="/en/faq">FAQ</a>
+        </p>
+        <p class="download-feedback">
+          If something is awkward or missing after you try it, tell us through <a href="https://docs.google.com/forms/d/e/1FAIpQLSfD_dlKfi_ZkcjBJFTH3S2nldTIoW0cMI9d_yDaEe6DwKY47A/viewform" rel="noopener">Send feedback</a>. If you like it, please <a href="https://github.com/pblsketch/ieumoffice" rel="noopener" data-star-target>star it on GitHub</a>.
+        </p>
       </section>
     </main>
 
@@ -583,6 +641,7 @@
         <a href="https://docs.google.com/forms/d/e/1FAIpQLSfD_dlKfi_ZkcjBJFTH3S2nldTIoW0cMI9d_yDaEe6DwKY47A/viewform" rel="noopener">Send feedback</a>
         <a href="/en/install">Install help</a>
         <a href="/en/connect">AI connection help</a>
+        <a href="/en/agents">Use from other AI apps</a>
         <a href="/en/faq">FAQ</a>
         <a href="#opensource">Open source</a>
         <a href="/en/privacy.html">Privacy</a>

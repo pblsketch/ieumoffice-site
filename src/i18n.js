@@ -31,7 +31,7 @@ export function pick(table) {
 export const numberLocale = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', 'zh-TW': 'zh-TW', es: 'es-ES' }[LANG]
 
 // the site's own pages, as the question helper's sources and answers link them
-const SITE_PAGES = /^(?:https:\/\/ieumoffice\.com)?(\/(?:updates|story|install|connect|faq|privacy(?:\.html)?|legal\.html)?(?=$|[#?]).*)$/
+const SITE_PAGES = /^(?:https:\/\/ieumoffice\.com)?(\/(?:updates|story|install|connect|agents|faq|privacy(?:\.html)?|legal\.html)?(?=$|[#?]).*)$/
 
 /** a link to a Korean page of this site, pointed at this language's copy; other links stay */
 export function localUrl(url) {

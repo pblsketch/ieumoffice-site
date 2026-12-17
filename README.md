@@ -2,11 +2,13 @@
 
 [이음오피스](https://github.com/pblsketch/ieumoffice)를 소개하고 설치 파일을 내려받는 한 쪽짜리 사이트입니다. Vite로 만들고 Cloudflare Pages에 올립니다.
 
-페이지는 다섯 개이고, 모든 페이지에 질문 도우미 창이 붙습니다(아래 "질문 도우미"). 메인(`index.html`), 업데이트 소식(`updates.html`, 주소 `/updates`), 만든 이야기(`story.html`, 주소 `/story`), 설치 도움말(`install.html`, 주소 `/install`), AI 연결 도움말(`connect.html`, 주소 `/connect`). 만든 이야기는 저장소 주인이 직접 쓴 글이므로 맞춤법과 띄어쓰기 말고는 손대지 않습니다.
+페이지는 일곱 개이고, 모든 페이지에 질문 도우미 창이 붙습니다(아래 "질문 도우미"). 메인(`index.html`), 업데이트 소식(`updates.html`, 주소 `/updates`), 만든 이야기(`story.html`, 주소 `/story`), 설치 도움말(`install.html`, 주소 `/install`), AI 연결 도움말(`connect.html`, 주소 `/connect`), 다른 AI 프로그램에서 쓰기(`agents.html`, 주소 `/agents`), 자주 묻는 질문(`faq.html`, 주소 `/faq`). 도움말 페이지 넷(설치·AI 연결·다른 AI 프로그램·자주 묻는 질문)은 위 막대의 **도움말** 메뉴 한 곳에서 들어갑니다. 이 메뉴는 언어 메뉴처럼 빌드가 넣으므로(`vite.config.js`의 `HELP`) 페이지마다 손으로 적지 않고, 페이지의 `nav-links`에도 같은 링크를 다시 두지 않습니다. 만든 이야기는 저장소 주인이 직접 쓴 글이므로 맞춤법과 띄어쓰기 말고는 손대지 않습니다.
 
-설치 도움말은 "지금 보이는 화면"을 고르면 다시 그린 화면 위에서 마우스가 누를 곳을 차례로 보여 줍니다. 장면마다 주소가 있어(`/install#edge`, `#pc-protect`, `#smart-app-control`, `#find-file`, `#installer`, `#mac`, `#linux`) 의견 보내기 답장에 그대로 붙일 수 있습니다. 화면은 그림이 아니라 HTML이라 Edge나 Windows 문구가 바뀌면 `install.html`의 글자만 고칩니다. 움직임 순서는 `src/install.js`의 `SCENES`에 있습니다. 메인에는 내려받기 상자 아래 카드 한 줄과, 내려받기를 누른 직후 뜨는 작은 안내만 둡니다. 예전 주소 `/#mac`, `/#linux`는 설치 도움말로 넘어갑니다.
+설치 도움말은 "지금 보이는 화면"을 고르면 다시 그린 화면 위에서 마우스가 누를 곳을 차례로 보여 줍니다. 장면마다 주소가 있어(`/install#edge`, `#pc-protect`, `#smart-app-control`, `#find-file`, `#installer`, `#mac`, `#linux`) 의견 보내기 답장에 그대로 붙일 수 있습니다. 화면은 그림이 아니라 HTML이라 Edge나 Windows 문구가 바뀌면 `install.html`의 글자만 고칩니다. 움직임 순서는 `src/install.js`의 `SCENES`에 있습니다. 메인의 내려받기 구역은 기기를 고르는 한 곳입니다. [PC | 휴대폰·태블릿] 탭이 있고, PC는 방문자의 운영체제(`src/devices.js`의 `detectDevice`)를 골라 그 버튼 하나와 그 운영체제의 설치 단계만 보입니다. 다른 운영체제는 버튼 아래 작은 글 단추로 바꿉니다. "막혔나요?" 카드 한 줄은 Windows일 때만 나오고, Mac·Linux는 단계 안에서 설치 도움말의 해당 절로 잇습니다. 맨 위(hero)도 같은 판단으로 버튼 하나와 "다른 기기"만 둡니다. 스크립트가 없으면 Windows·PC로 보입니다. 내려받기를 누른 직후에는 작은 안내가 뜹니다. 예전 주소 `/#mac`, `/#linux`는 설치 도움말로 넘어갑니다.
 
 AI 연결 도움말은 앱의 연결 도우미(앱 저장소 결정 0047)와 같은 질문 "지금 쓰고 있는 AI가 있나요?"로 시작해, 고른 길(Claude 구독, ChatGPT 바로 연결, Codex 프로그램, 무료 AI)을 다시 그린 이음오피스 창 위에서 보여 줍니다. 주소는 `/connect#claude`, `#chatgpt`, `#codex`, `#free`(앱의 "연결하는 방법 화면으로 보기"가 `packages/ai-provider/src/connect-help.ts`에서 이 이름으로 엽니다), 막혔을 때의 답은 `#login-stuck`, `#update`, `#metered`, `#check-failed`, `#claude-free`, `#mac`, `#gemini`입니다. 카드의 글은 앱의 한국어 문구(`packages/ui/src/strings-ai-subscription/ko.ts`, 무료 카드는 `apps/shell/src/renderer/src/strings.ts`)를 그대로 옮겼으니, 앱에서 문구나 단계가 바뀌면 `connect.html`도 맞춥니다. 움직임 순서는 `src/connect.js`에, 두 도움말이 함께 쓰는 재생기는 `src/player.js`에 있습니다.
+
+다른 AI 프로그램에서 쓰기 페이지(`/agents`)는 앱의 설정 → 연동 "다른 AI 프로그램에서 쓰기"(앱 저장소 결정 0243)를 프로그램별로 설명합니다. 앱의 "프로그램별 안내 보기"가 `/agents#claude-desktop`, `#claude-code`, `#codex`, `#cursor`, `#vscode`, `#gemini`, `#other`로 열므로(앱의 `AGENTS_HELP_SECTIONS`) 절 이름을 바꾸지 않습니다. 단추 이름은 앱의 `apps/shell/src/renderer/src/i18n/agent-connect/<언어>.ts` 문구를 따릅니다.
 
 ```sh
 npm install
@@ -34,7 +36,7 @@ npm run build    # dist/ 에 만들기
 | 번체 중국어 | `zh-tw/` | `zh-TW` |
 | 스페인어 | `es/` | `es` |
 
-- 페이지 여섯 개는 `<폴더>/<이름>.html`, 개인정보 처리방침과 법적 고지는 `public/<폴더>/privacy.html`·`legal.html`입니다. 주소는 `/en/`, `/en/install#mac`처럼 폴더가 앞에 붙고, Cloudflare Pages가 `.html` 없는 주소를 자동으로 잇습니다.
+- 페이지 일곱 개는 `<폴더>/<이름>.html`, 개인정보 처리방침과 법적 고지는 `public/<폴더>/privacy.html`·`legal.html`입니다. 주소는 `/en/`, `/en/install#mac`처럼 폴더가 앞에 붙고, Cloudflare Pages가 `.html` 없는 주소를 자동으로 잇습니다.
 - 언어 목록은 `src/i18n.js`의 `LANGS` 한 곳입니다. 빌드(`vite.config.js`)가 이 목록으로 페이지를 모으고, 각 페이지의 `<head>`에 `hreflang` 대체 주소를, 위쪽 막대에 언어 메뉴를 넣습니다. 번역본에 메뉴를 손으로 넣지 않습니다. 정적 파일인 개인정보·법적 고지는 맨 위의 언어 줄과 `hreflang`을 직접 적어 두었습니다. `public/sitemap.xml`에도 모든 언어 주소가 있습니다.
 - 페이지가 브라우저 언어와 다르고 그 언어판이 있으면 왼쪽 아래에 "이 페이지는 ○○어로도 있습니다" 띠가 한 번 뜹니다(`src/lang-switch.js`). 메뉴에서 언어를 고르거나 띠를 닫으면 그 선택을 브라우저에 기억하고 다시 묻지 않습니다. 주소를 저절로 옮기지는 않습니다.
 - 스크립트가 만드는 글(편집기 탭 설명, 내려받기 단추, 단계 재생기, 질문 창)은 각 파일 안의 `{ ko, en, ja, 'zh-TW', es }` 표에 있습니다. 편집기 탭의 다른 언어 글은 `src/formats-copy.js`입니다. 한국어 글을 고치면 이 표들도 같이 고칩니다.

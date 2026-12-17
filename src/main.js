@@ -3,6 +3,7 @@ import './style.css'
 import './ask.js'
 import './lang-switch.js'
 import { REPO, fetchJson, getReleases, wireDownload } from './release.js'
+import { wireDevices } from './devices.js'
 import { countDownloads } from '../lib/growth-count.js'
 import { LANG, path, pick, numberLocale } from './i18n.js'
 import { FORMAT_COPY } from './formats-copy.js'
@@ -302,6 +303,7 @@ document.querySelectorAll('[data-ai-demo]').forEach(setupDemo)
 const GROWTH_SUMMARY_URL =
   'https://raw.githubusercontent.com/pblsketch/ieumoffice/main/docs/tracking/growth-latest.json'
 
+wireDevices()
 wireDownload()
 
 /* ---------- right after a download starts, point at the screen that may come

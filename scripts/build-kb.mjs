@@ -88,6 +88,7 @@ const PAGES = [
   ['index.html', '/', '이음오피스 소개'],
   ['install.html', '/install', '설치 도움말'],
   ['connect.html', '/connect', 'AI 연결 도움말'],
+  ['agents.html', '/agents', '다른 AI 프로그램에서 쓰기'],
   ['faq.html', '/faq', '자주 묻는 질문'],
   ['updates.html', '/updates', '업데이트 소식'],
   ['story.html', '/story', '만든 이야기'],

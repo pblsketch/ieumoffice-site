@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Usar desde otras apps de IA · IeumOffice</title>
+    <meta name="description" content="Cómo hacer que programas de IA como Claude Desktop, Claude Code, Codex, Cursor y VS Code creen, lean y editen documentos de Hangul, Word, Excel, PowerPoint y PDF con IeumOffice. En la configuración de IeumOffice basta con pulsar Conectar una vez para cada programa." />
+    <link rel="canonical" href="https://ieumoffice.com/es/agents" />
+    <meta name="theme-color" content="#2b2489" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="IeumOffice" />
+    <meta property="og:url" content="https://ieumoffice.com/es/agents" />
+    <meta property="og:title" content="Usar desde otras apps de IA · IeumOffice" />
+    <meta property="og:description" content="Cómo hacer que el programa de IA que usas cree y edite documentos con IeumOffice, programa por programa." />
+    <meta property="og:image" content="https://ieumoffice.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="es_ES" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="page-install page-connect page-agents">
+    <a class="skip" href="#main">Saltar al contenido</a>
+
+    <header class="nav is-scrolled is-solid">
+      <a class="nav-brand" href="/es/" aria-label="IeumOffice, ir al inicio">
+        <svg class="nav-mark" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#ieum-mark" /></svg>
+        <span>IeumOffice</span>
+      </a>
+      <nav class="nav-links" aria-label="Secciones de la página">
+        <a href="/es/updates">Novedades</a>
+        <a href="/es/story">Por qué lo hice</a>
+        <a href="/es/#formats">Documentos</a>
+        <a href="/es/#ai">IA</a>
+      </nav>
+      <a class="btn btn-small" href="/es/#download">Descargar</a>
+    </header>
+
+    <main id="main">
+      <header class="install-head">
+        <p class="eyebrow">Usar desde otras apps de IA</p>
+        <h1>Crea documentos con IeumOffice desde el programa de IA que ya usas</h1>
+        <p class="install-lede">
+          Programas de IA como Claude Desktop, Claude Code, Codex, Cursor y VS Code pueden crear, leer y editar documentos de
+          Hangul, Word, Excel, PowerPoint y PDF con IeumOffice. En la configuración de IeumOffice basta con pulsar
+          <b>Conectar</b> una vez para cada programa.
+        </p>
+      </header>
+
+      <!-- the three steps every app shares -->
+      <section class="guide" id="how" aria-labelledby="how-title">
+        <div class="guide-head">
+          <p class="guide-tag">Para todos</p>
+          <h2 id="how-title">Se conecta en tres pasos</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Instala IeumOffice</h3>
+            <p>Instala IeumOffice en tu PC. Si aún no lo tienes, descárgalo en <a class="text-link" href="/es/#download">Descargar</a>.</p>
+          </li>
+          <li>
+            <h3>Conecta en Configuración → Integraciones</h3>
+            <p>
+              Abre <b>Configuración</b>, abajo a la izquierda de la pantalla de inicio, y ve a <b>Integraciones</b>. En
+              <b>Usar IeumOffice desde otros programas de IA</b> aparece una fila por cada programa encontrado en este PC. Pulsa
+              <b>Conectar</b> en la fila del programa que usas, revisa el archivo que se va a cambiar y pulsa <b>Confirmar</b>.
+            </p>
+          </li>
+          <li>
+            <h3>Vuelve a abrirlo y pídelo</h3>
+            <p>
+              Cierra Claude Desktop por completo y ábrelo de nuevo; en los demás programas, abre un chat nuevo o una ventana
+              nueva. Después basta con pedirlo como siempre, por ejemplo: «Convierte informe.md en un documento de Word».
+            </p>
+          </li>
+        </ol>
+
+        <figure class="agents-pane" aria-label="La pantalla Configuración → Integraciones, redibujada">
+          <p class="agents-pane-title">Usar IeumOffice desde otros programas de IA</p>
+          <ul>
+            <li><b>Claude Desktop</b><span>No conectado</span><i class="agents-btn agents-btn-primary">Conectar</i></li>
+            <li><b>Claude Code</b><span class="is-on">Conectado</span><i class="agents-btn">Desconectar</i></li>
+            <li><b>Cursor</b><span>No conectado</span><i class="agents-btn agents-btn-primary">Conectar</i></li>
+          </ul>
+          <p class="agents-pane-check"><b>Comprobar la conexión</b><span>El servidor de IeumOffice responde</span></p>
+        </figure>
+        <p class="symptoms-more">
+          Si no ves el botón <b>Conectar</b>, actualiza IeumOffice a la última versión. Al pulsar Conectar, IeumOffice añade una
+          sola entrada <code>ieumoffice</code> al archivo de configuración de ese programa. El resto del archivo se queda igual.
+        </p>
+      </section>
+
+      <!-- one section per app -->
+      <section class="guide" id="apps" aria-labelledby="apps-title">
+        <div class="guide-head">
+          <p class="guide-tag">Por programa</p>
+          <h2 id="apps-title">Elige el programa que usas</h2>
+          <p>Dónde aparecen las herramientas después de conectar, y qué escribir si lo haces a mano, cambia un poco de un programa a otro.</p>
+        </div>
+        <nav class="symptoms agents-apps" aria-label="Elegir un programa de IA">
+          <a class="symptom" href="#claude-desktop"><b>Claude Desktop</b><span>La aplicación de escritorio de Claude</span></a>
+          <a class="symptom" href="#claude-code"><b>Claude Code</b><span>Claude en la terminal y los editores</span></a>
+          <a class="symptom" href="#codex"><b>Codex</b><span>El programa de programación de OpenAI</span></a>
+          <a class="symptom" href="#cursor"><b>Cursor</b><span>Editor de código con IA</span></a>
+          <a class="symptom" href="#vscode"><b>VS Code</b><span>Herramientas en el chat de Copilot</span></a>
+          <a class="symptom" href="#gemini"><b>Gemini CLI</b><span>La IA de terminal de Google</span></a>
+          <a class="symptom" href="#other"><b>Otros programas</b><span>Copilot CLI, OpenCode, Windsurf y más</span></a>
+        </nav>
+
+        <details class="mac-guide" id="claude-desktop">
+          <summary>Claude Desktop</summary>
+          <div class="mac-guide-body">
+            <p>
+              <b>Conectar</b> añade IeumOffice a <code>claude_desktop_config.json</code>. Claude Desktop solo lee este archivo al
+              abrirse, así que no basta con cerrar la ventana: ciérralo por completo. En Windows, ciérralo desde los iconos del
+              extremo derecho de la barra de tareas; en Mac, desde el menú Claude de la barra de menús. Luego ábrelo de nuevo.
+            </p>
+            <p>Si <b>ieumoffice</b> aparece en la lista de herramientas (conectores) de un chat nuevo, está conectado.</p>
+            <p>
+              Claude Desktop no lee carpetas de skills, así que solo se añade MCP.
+            </p>
+          </div>
+        </details>
+
+        <details class="mac-guide" id="claude-code">
+          <summary>Claude Code</summary>
+          <div class="mac-guide-body">
+            <p>
+              <b>Conectar</b> añade IeumOffice a <code>~/.claude.json</code> e instala también el skill de IeumOffice en
+              <code>~/.claude/skills</code>. El skill contiene los comandos para editar documentos y lo que conviene tener en cuenta.
+            </p>
+            <p>Abre una sesión nueva y escribe <code>/mcp</code>: aparece <b>ieumoffice</b>.</p>
+            <p>Para registrarlo tú mismo desde la terminal, copia el comando <code>claude mcp add …</code> de <b>Configurar a mano → Copiar la configuración MCP</b> en la configuración de IeumOffice y ejecútalo.</p>
+          </div>
+        </details>
+
+        <details class="mac-guide" id="codex">
+          <summary>Codex</summary>
+          <div class="mac-guide-body">
+            <p>
+              <b>Conectar</b> añade la tabla <code>[mcp_servers.ieumoffice]</code> a <code>~/.codex/config.toml</code> e instala el
+              skill en <code>~/.agents/skills</code>, que leen varios programas. Las demás tablas y los comentarios del archivo se
+              quedan igual.
+            </p>
+            <p>Abre una sesión nueva y escribe <code>/mcp</code>: aparece <b>ieumoffice</b>.</p>
+          </div>
+        </details>
+
+        <details class="mac-guide" id="cursor">
+          <summary>Cursor</summary>
+          <div class="mac-guide-body">
+            <p>
+              <b>Conectar</b> añade IeumOffice a <code>~/.cursor/mcp.json</code> e instala el skill en
+              <code>~/.agents/skills</code>.
+            </p>
+            <p>En el apartado MCP de la configuración de Cursor, comprueba que <b>ieumoffice</b> está activado. Si no lo ves, vuelve a cargar la ventana de Cursor.</p>
+          </div>
+        </details>
+
+        <details class="mac-guide" id="vscode">
+          <summary>VS Code</summary>
+          <div class="mac-guide-body">
+            <p>
+              <b>Conectar</b> añade IeumOffice a <code>mcp.json</code>, en la carpeta de configuración de usuario de VS Code. Puedes
+              usarlo como herramienta en el modo agente del chat de Copilot.
+            </p>
+            <p>Ejecuta <b>MCP: List Servers</b> en la paleta de comandos: aparece <b>ieumoffice</b>.</p>
+            <p>
+              Si <code>mcp.json</code> tiene comentarios, IeumOffice no cambia el archivo y en esa fila aparece <b>Copiar la
+              entrada</b>. Pega lo que copiaste dentro de <code>servers</code>.
+            </p>
+          </div>
+        </details>
+
+        <details class="mac-guide" id="gemini">
+          <summary>Gemini CLI</summary>
+          <div class="mac-guide-body">
+            <p>
+              <b>Conectar</b> añade IeumOffice a <code>~/.gemini/settings.json</code> e instala el skill en
+              <code>~/.agents/skills</code>.
+            </p>
+            <p>Abre una sesión nueva y escribe <code>/mcp</code>: aparece <b>ieumoffice</b>.</p>
+          </div>
+        </details>
+
+        <details class="mac-guide" id="other">
+          <summary>Otros programas</summary>
+          <div class="mac-guide-body">
+            <p>
+              Si Copilot CLI, OpenCode o Windsurf aparecen en la lista, se conectan igual. Un programa que no está en la lista
+              también puede usar IeumOffice si admite MCP. Copia el JSON en <b>Configurar a mano → Copiar la configuración
+              MCP</b> de la configuración de IeumOffice y pégalo en la configuración MCP de ese programa.
+            </p>
+            <p>
+              Si el programa puede ejecutar comandos de terminal, basta con el skill, sin MCP. En <b>Configurar a mano → Instalar
+              solo el skill</b>, elige la carpeta que lee ese programa o descárgalo como zip.
+            </p>
+          </div>
+        </details>
+      </section>
+
+      <!-- first things to ask -->
+      <section class="guide" id="try" aria-labelledby="try-title">
+        <div class="guide-head">
+          <p class="guide-tag">Pruébalo</p>
+          <h2 id="try-title">Qué pedir primero</h2>
+          <p>Abre un chat nuevo en un programa conectado y pide algo así. No hace falta que escribas ningún comando.</p>
+        </div>
+        <ul class="agents-try">
+          <li>«Convierte ~/Downloads/report.md en un documento de Word»</li>
+          <li>«Haz una presentación de 6 diapositivas que presente los resultados del tercer trimestre»</li>
+          <li>«Pasa budget.xlsx a PDF y ábrelo en IeumOffice»</li>
+        </ul>
+      </section>
+
+      <!-- when it does not work -->
+      <section class="guide guide-other" id="stuck" aria-labelledby="stuck-title">
+        <div class="guide-head">
+          <p class="guide-tag">Si te atascas</p>
+          <h2 id="stuck-title">Si te atascas al conectar</h2>
+          <p>Busca el mensaje que ves y ábrelo.</p>
+        </div>
+
+        <details class="mac-guide" id="not-listed">
+          <summary>El programa que uso no está en la lista</summary>
+          <div class="mac-guide-body">
+            <p>
+              IeumOffice sabe si un programa está instalado buscando su carpeta de configuración. Si instalaste el programa pero
+              nunca lo abriste, puede que la carpeta aún no exista. Abre el programa una vez, ciérralo y vuelve a abrir
+              Configuración → Integraciones en IeumOffice.
+            </p>
+            <p>Si sigue sin aparecer, configúralo a mano como en <a href="#other">Otros programas</a>.</p>
+          </div>
+        </details>
+
+        <details class="mac-guide" id="no-tools">
+          <summary>Lo conecté, pero no aparecen las herramientas</summary>
+          <div class="mac-guide-body">
+            <p>
+              Los programas suelen leer su configuración al abrirse o al abrir un chat nuevo. Cierra Claude Desktop por completo
+              y ábrelo de nuevo; en los demás programas, abre un chat nuevo o una ventana nueva.
+            </p>
+            <p>
+              Pulsa <b>Comprobar la conexión</b> en la configuración de IeumOffice. Si sale «El servidor de IeumOffice responde»,
+              IeumOffice funciona bien y es ese programa el que aún no ha leído su configuración. Si sale un error, envíanos ese
+              texto con Enviar comentarios.
+            </p>
+          </div>
+        </details>
+
+        <details class="mac-guide" id="occupied">
+          <summary>Veo «Otro programa usa el mismo nombre (ieumoffice)»</summary>
+          <div class="mac-guide-body">
+            <p>
+              La configuración de ese programa ya tiene otra cosa con el nombre <code>ieumoffice</code>. IeumOffice no la cambia por
+              su cuenta. Si pulsas <b>Reemplazar</b>, te muestra qué ejecuta ahora ese nombre y, cuando confirmas, lo cambia por
+              IeumOffice.
+            </p>
+          </div>
+        </details>
+
+        <details class="mac-guide" id="manual">
+          <summary>Veo «añade la entrada tú mismo»</summary>
+          <div class="mac-guide-body">
+            <p>
+              Si el archivo de configuración tiene comentarios o una forma que IeumOffice no conoce, IeumOffice no lo toca para no
+              estropearlo. Pulsa <b>Copiar la entrada</b> en esa fila, abre el archivo de configuración y pégalo dentro del grupo
+              del mismo nombre.
+            </p>
+          </div>
+        </details>
+
+        <details class="mac-guide" id="mac">
+          <summary>En Mac no hay botón Conectar</summary>
+          <div class="mac-guide-body">
+            <p>
+              Si estás ejecutando IeumOffice desde dentro de la imagen de disco (.dmg) abierta, no se conecta, porque en el archivo
+              de configuración quedaría una ruta que desaparece al volver a abrirlo. Mueve IeumOffice a la carpeta Aplicaciones y
+              ábrelo desde allí.
+            </p>
+          </div>
+        </details>
+
+        <details class="mac-guide" id="command-line">
+          <summary>Quiero registrarlo con un comando de terminal</summary>
+          <div class="mac-guide-body">
+            <p>Si puedes usar el comando <code>ieumoffice</code> en la terminal, ejecuta esto. Si dice que no encuentra el comando, regístralo una vez como se explica en <b>Configurar a mano</b>, en la configuración de IeumOffice.</p>
+            <pre><code>ieumoffice mcp install all
+ieumoffice mcp install claude-desktop
+ieumoffice mcp list</code></pre>
+            <p>
+              <code>all</code> lo registra en todos los programas encontrados en este PC; con un nombre, solo en ese programa. Los
+              nombres que puedes usar son <code>claude-desktop</code>, <code>claude-code</code>, <code>codex</code>,
+              <code>cursor</code>, <code>vscode</code>, <code>gemini</code>, <code>copilot</code>, <code>opencode</code> y
+              <code>windsurf</code>.
+            </p>
+          </div>
+        </details>
+      </section>
+
+      <section class="guide guide-help">
+        <p>
+          IeumOffice crea y edita archivos en este PC. El contenido de los documentos que lee un programa de IA conectado se envía
+          a la empresa de ese programa según su configuración. IeumOffice no lee ni guarda los datos de inicio de sesión de ese
+          programa, y en el archivo de configuración solo añade o quita la entrada <code>ieumoffice</code>.
+        </p>
+        <p>
+          Si aun así no funciona, cuéntanos en
+          <a class="text-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfD_dlKfi_ZkcjBJFTH3S2nldTIoW0cMI9d_yDaEe6DwKY47A/viewform" rel="noopener">Enviar comentarios</a>
+          qué programa usas y qué mensaje ves.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-brand">
+        <svg class="nav-mark" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#ieum-mark" /></svg>
+        <div>
+          <p class="maker">Creado por <b>Junil Park</b> (박준일), profesor de lengua coreana en el instituto femenino Onyang · <a href="/es/story">Por qué lo hice</a></p>
+          <p>
+            IeumOffice es una versión modificada del proyecto de código abierto
+            <a href="https://github.com/genspark-ai/genoffice" rel="noopener">GenOffice</a> (Apache-2.0), y su editor de Hangul
+            se basa en <a href="https://github.com/edwardkim/rhwp" rel="noopener">rhwp</a> (MIT). Las fuentes de este sitio son
+            Wanted Sans y Gowun Batang (SIL OFL 1.1).
+          </p>
+          <p>Claude es una marca de Anthropic; ChatGPT y Codex son marcas de OpenAI. IeumOffice no tiene relación con ninguna de las dos empresas.</p>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="Enlaces externos">
+        <a href="https://github.com/pblsketch/ieumoffice" rel="noopener">GitHub</a>
+        <a href="https://github.com/pblsketch/ieumoffice/releases" rel="noopener">Versiones</a>
+        <a href="https://github.com/pblsketch/ieumoffice/issues" rel="noopener">Informar de un problema</a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfD_dlKfi_ZkcjBJFTH3S2nldTIoW0cMI9d_yDaEe6DwKY47A/viewform" rel="noopener">Enviar comentarios</a>
+        <a href="/es/install">Ayuda de instalación</a>
+        <a href="/es/connect">Ayuda para conectar la IA</a>
+        <a href="/es/agents" aria-current="page">Usar desde otras apps de IA</a>
+        <a href="/es/faq">Preguntas frecuentes</a>
+        <a href="/es/#opensource">Código abierto</a>
+        <a href="/es/privacy.html">Privacidad</a>
+        <a href="https://github.com/pblsketch/ieumoffice/blob/main/LICENSE" rel="noopener">Licencia</a>
+      </nav>
+      <div class="footer-legal">
+        <p>
+          Gratis para todos. Se ofrece tal cual, sin garantías.
+          <a href="/es/legal.html">Aviso legal</a> (licencias y marcas) · Contacto:
+          <a href="mailto:pblsketch@gmail.com">pblsketch@gmail.com</a>
+        </p>
+      </div>
+    </footer>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <clipPath id="m-upper"><rect width="1024" height="512" /></clipPath>
+        <clipPath id="m-lower"><rect y="512" width="1024" height="512" /></clipPath>
+        <mask id="m-under-ring" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+          <rect width="1024" height="1024" fill="#fff" />
+          <circle cx="399" cy="512" r="192" fill="none" stroke="#000" stroke-width="160" clip-path="url(#m-upper)" />
+        </mask>
+        <mask id="m-under-square" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+          <rect width="1024" height="1024" fill="#fff" />
+          <rect x="453" y="330" width="364" height="364" rx="96" fill="none" stroke="#000" stroke-width="160" clip-path="url(#m-lower)" />
+        </mask>
+        <symbol id="ieum-mark" viewBox="0 0 1024 1024">
+          <rect width="1024" height="1024" rx="230" fill="#4338CA" />
+          <g fill="none" stroke-width="112">
+            <rect x="453" y="330" width="364" height="364" rx="96" stroke="#FFB020" mask="url(#m-under-ring)" />
+            <circle cx="399" cy="512" r="192" stroke="#FFFFFF" mask="url(#m-under-square)" />
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+
+    <script type="module" src="/src/agents.js"></script>
+  </body>
+</html>

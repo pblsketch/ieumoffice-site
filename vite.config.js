@@ -24,10 +24,20 @@ const shotsOrigin = {
   },
 }
 
-// six pages: the landing page, the release history at /updates, the maker's story at /story,
-// the install help at /install, the AI connect help at /connect and the questions at /faq.
-// Korean is at the root; each other language keeps the same six under its folder (src/i18n.js).
-const PAGES = ['index', 'updates', 'story', 'install', 'connect', 'faq']
+// seven pages: the landing page, the release history at /updates, the maker's story at /story,
+// the install help at /install, the AI connect help at /connect, using the app from other AI
+// apps at /agents and the questions at /faq. Korean is at the root; each other language keeps
+// the same pages under its folder (src/i18n.js).
+const PAGES = ['index', 'updates', 'story', 'install', 'connect', 'agents', 'faq']
+
+/** The help pages, gathered in one menu in every page's top bar (one way in to each). */
+const HELP = {
+  ko: { label: '도움말', install: '설치 도움말', connect: 'AI 연결', agents: '다른 AI 프로그램에서 쓰기', faq: '자주 묻는 질문' },
+  en: { label: 'Help', install: 'Install help', connect: 'Connect AI', agents: 'Use from other AI apps', faq: 'FAQ' },
+  ja: { label: 'ヘルプ', install: 'インストールのヘルプ', connect: 'AI の接続', agents: 'ほかの AI アプリから使う', faq: 'よくある質問' },
+  'zh-TW': { label: '說明', install: '安裝說明', connect: 'AI 連線', agents: '從其他 AI 程式使用', faq: '常見問題' },
+  es: { label: 'Ayuda', install: 'Ayuda de instalación', connect: 'Conectar la IA', agents: 'Usar desde otras apps de IA', faq: 'Preguntas frecuentes' },
+}
 const ORIGIN = 'https://ieumoffice.com'
 
 const pageAddress = (dir, page) => `${dir ? `/${dir}` : ''}/${page === 'index' ? '' : page}`
@@ -63,9 +73,20 @@ const languageLinks = {
       `<details class="lang-menu" data-lang-menu>` +
       `<summary aria-label="Language / 언어: ${here.label}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>${here.label}</span></summary>` +
       `<ul>${items}</ul></details>\n      `
+    const help = HELP[here.code] ?? HELP.ko
+    const helpItems = ['install', 'connect', 'agents', 'faq']
+      .map((p) => {
+        const current = p === page ? ' aria-current="page"' : ''
+        return `<li><a href="${pageAddress(here.dir, p)}"${current}>${help[p]}</a></li>`
+      })
+      .join('')
+    const helpMenu =
+      `<details class="lang-menu help-menu" data-nav-menu>` +
+      `<summary>${help.label}<svg class="help-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></summary>` +
+      `<ul>${helpItems}</ul></details>\n      `
     return html
       .replace('</head>', `  ${alternates}\n  </head>`)
-      .replace(/(<header class="nav[^>]*>[\s\S]*?)(<a class="btn btn-small")/, `$1${menu}$2`)
+      .replace(/(<header class="nav[^>]*>[\s\S]*?)(<a class="btn btn-small")/, `$1${helpMenu}${menu}$2`)
   },
 }
 

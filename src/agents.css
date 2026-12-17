@@ -1,0 +1,112 @@
+/* /agents: the redrawn Settings → Integrations list and the app picker */
+
+.agents-pane {
+  max-width: 34em;
+  margin: 40px 0 0;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow:
+    0 1px 0 var(--line),
+    0 24px 50px -30px rgba(28, 23, 102, 0.45);
+}
+.agents-pane-title {
+  margin: 0;
+  font-weight: 720;
+  color: var(--ink);
+}
+.agents-pane ul {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.agents-pane li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 14px;
+  font-size: var(--t-sm);
+}
+.agents-pane li + li {
+  border-top: 1px solid var(--line);
+}
+.agents-pane li b {
+  color: var(--ink);
+}
+.agents-pane li span {
+  color: var(--muted);
+}
+.agents-pane li span.is-on {
+  color: #107c41;
+}
+.agents-btn {
+  padding: 4px 12px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-style: normal;
+  font-weight: 650;
+  color: var(--ink);
+}
+.agents-btn-primary {
+  background: var(--ink);
+  box-shadow: none;
+  color: var(--white);
+}
+.agents-pane-check {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 14px 0 0;
+  font-size: var(--t-sm);
+  color: var(--muted);
+}
+.agents-pane-check b {
+  color: var(--ink);
+}
+
+/* the app picker: name cards without pictures, so they sit closer */
+.symptoms.agents-apps {
+  width: auto;
+  margin: 28px 0 8px;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+.agents-apps .symptom {
+  min-height: 0;
+  padding: 16px 18px;
+}
+
+.agents-try {
+  display: grid;
+  gap: 10px;
+  max-width: 40em;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.agents-try li {
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: var(--white);
+  box-shadow: 0 1px 0 var(--line);
+  color: var(--ink);
+}
+
+.page-agents .steps {
+  max-width: none;
+}
+
+@media (max-width: 640px) {
+  .agents-pane li {
+    grid-template-columns: 1fr auto;
+  }
+  .agents-pane li span {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
+.agents-apps .symptom > b {
+  margin-top: 0;
+}

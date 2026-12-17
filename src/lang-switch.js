@@ -32,14 +32,19 @@ keepHash()
 addEventListener('hashchange', keepHash)
 for (const a of links) a.addEventListener('click', () => remember(a.dataset.langLink))
 
-if (menu) {
+// the top bar's menus (language, help): a click elsewhere or Escape closes them, and one opening closes the other
+const menus = [...document.querySelectorAll('[data-lang-menu], [data-nav-menu]')]
+for (const m of menus) {
   document.addEventListener('click', (event) => {
-    if (menu.open && !menu.contains(event.target)) menu.open = false
+    if (m.open && !m.contains(event.target)) m.open = false
   })
-  menu.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && menu.open) {
-      menu.open = false
-      menu.querySelector('summary').focus()
+  m.addEventListener('toggle', () => {
+    if (m.open) for (const other of menus) if (other !== m) other.open = false
+  })
+  m.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && m.open) {
+      m.open = false
+      m.querySelector('summary').focus()
     }
   })
 }
