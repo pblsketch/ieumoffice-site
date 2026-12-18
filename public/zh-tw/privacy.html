@@ -222,6 +222,9 @@
             IeumOffice 是供包括教師在內的成人在工作上使用的程式。沒有註冊程序，營運者也不接收學生資訊，因此不蒐集未滿 14 歲兒童的個人資料。
           </li>
           <li>
+            Solar Free 僅限年滿 14 歲的使用者使用。未滿 14 歲需要法定代理人同意。
+          </li>
+          <li>
             含有學生作文或學生資訊的文件，只會儲存在開啟該文件的電腦上，不會傳給營運者。
           </li>
           <li>
@@ -260,7 +263,7 @@
 
         <h3 id="art11">第 11 條（政策的變更）</h3>
         <p>
-          變更本政策時，會在本頁公告變更內容與施行日期，並更新最上方的最後更新日期。變更紀錄可以在<a href="https://github.com/pblsketch/ieumoffice-site/commits/main/public/privacy.html" rel="noopener">本頁的變更紀錄</a>中查看。本逐條政策自 2026 年 11 月 30 日起施行。2026 年 12 月 18 日變更（同日施行）：補充行動應用程式的新版本檢查與 Android 文件掃描所傳送的內容，並將第 5 條的「本人帳戶」改為「本人的裝置」。
+          變更本政策時，會在本頁公告變更內容與施行日期，並更新最上方的最後更新日期。變更紀錄可以在<a href="https://github.com/pblsketch/ieumoffice-site/commits/main/public/privacy.html" rel="noopener">本頁的變更紀錄</a>中查看。本逐條政策自 2026 年 11 月 30 日起施行。2026 年 12 月 18 日變更（同日施行）：補充行動應用程式的新版本檢查與 Android 文件掃描所傳送的內容，並將第 5 條的「本人帳戶」改為「本人的裝置」。同日另補充行動應用程式的 Solar Free 所傳送的內容，以及可使用 Solar Free 的年齡（年滿 14 歲）。
         </p>
       </section>
 
@@ -274,7 +277,7 @@
           AI 使用的技能內容，以及允許 AI 自行使用的技能之標題與說明）、對話紀錄，會傳送給 AI 提供者（你的 Claude・ChatGPT 訂閱、你選擇的 API 金鑰提供者，或免費連結的 OpenRouter・Google）。每次傳送都直接以你的帳戶進行。
         </li>
         <li>
-          <b>Solar Free</b>（開啟時）。對話內容、應用程式安裝權杖與連線資訊（IP）會傳送給 Upstage。Upstage 為了 Solar Free 認證、使用上限管理與防止不當使用，會保存連線資訊、安裝權杖與服務使用紀錄 1 年。只有在兩項選擇性同意都勾選時，Upstage 才會儲存對話內容（1 年）。不同意就不儲存；關閉同意後，會在 5 天內刪除已儲存的原始資料。依照 Upstage 的<a href="https://www.upstage.ai/privacy-policy" rel="noopener">隱私權政策</a>處理。
+          <b>Solar Free</b>（開啟時）。對話內容、應用程式安裝權杖與連線資訊（IP）會傳送給 Upstage。Upstage 為了 Solar Free 認證、使用上限管理與防止不當使用，會保存連線資訊、安裝權杖與服務使用紀錄 1 年。只有在兩項選擇性同意都勾選時，Upstage 才會儲存對話內容（1 年）。不同意就不儲存；關閉同意後，會在 5 天內刪除已儲存的原始資料。依照 Upstage 的<a href="https://www.upstage.ai/privacy-policy" rel="noopener">隱私權政策</a>處理。Solar Free 僅限年滿 14 歲的使用者使用。未滿 14 歲需要法定代理人同意。
         </li>
         <li>
           <b>搜尋・圖片。</b>AI 或 <code>ieumoffice search</code> 搜尋網路時，搜尋字詞會傳送到搜尋服務；以網址插入圖片時，請求會傳送到代管該圖片的網站。
@@ -426,8 +429,11 @@
       <h3>離開裝置的內容</h3>
       <p>AI 一開始是關閉的，關閉期間不會送出 AI 或搜尋請求。只有在下列情況下，資料才會從使用者的裝置<b>直接</b>傳送到所列的地方。此時該服務可以看到裝置的公開 IP 位址。</p>
       <ul>
-        <li><b>儲存 API 金鑰。</b>為了確認金鑰並取得模型清單，會將該金鑰傳送給對應的供應商（OpenRouter、Google、OpenAI、Anthropic、DeepSeek、xAI、Mistral、Upstage）。不會傳送文件內容。</li>
-        <li><b>AI 請求。</b>開啟 AI 並送出請求時，輸入的文字、對話、請求所處理的文件內容與附加的照片，會傳送給使用者選擇的供應商（或使用者填寫的 HTTPS 伺服器）。免費連接（OpenRouter 免費模型、Gemini 免費方案）的供應商可能會用收到的內容改進其 AI。</li>
+        <li><b>儲存 API 金鑰。</b>為了確認金鑰並取得模型清單，會將該金鑰傳送給您在設定清單中選擇的供應商（OpenRouter、Google、OpenAI、Anthropic、Upstage 等）。不會傳送文件內容。</li>
+        <li><b>AI 請求。</b>開啟 AI 並送出請求時，輸入的文字、對話、請求所處理的文件內容與附加的照片，會傳送給使用者選擇的供應商（或使用者填寫的 HTTPS 伺服器）。OpenRouter 免費模型與 Gemini 免費方案的供應商可能會用收到的內容改進其 AI。</li>
+        <li>
+          <b>Solar Free</b>（開啟時）。對話內容、應用程式安裝權杖與連線資訊（IP）會傳送給 Upstage。Upstage 為了 Solar Free 認證、使用上限管理與防止不當使用，會保存連線資訊、安裝權杖與服務使用紀錄 1 年。只有在兩項選擇性同意都勾選時，Upstage 才會儲存對話內容（1 年）。不同意就不儲存；關閉同意後，會在 5 天內刪除已儲存的原始資料。依照 Upstage 的<a href="https://www.upstage.ai/privacy-policy" rel="noopener">隱私權政策</a>處理。儲存的對話會用於服務診斷、模型評估與模型訓練，已用於訓練的模型不會刪除。附加的照片不會傳送給 Solar Free。Solar Free 僅限年滿 14 歲的使用者使用。未滿 14 歲需要法定代理人同意。若要查閱或刪除 Upstage 保存的紀錄，請透過該政策所列的聯絡方式提出。
+        </li>
         <li><b>AI 的網際網路工具。</b>開啟期間，搜尋詞會傳送到 Parallel 與 DuckDuckGo，取得網頁與圖片的請求會傳送到該位址的網站。對話中沒有出現過的位址會先詢問使用者。</li>
         <li><b>AI 回答檢舉。</b>按下 AI 回答下方的「檢舉」再按「傳送」時，所選原因、應用程式版本、作業系統名稱與版本、AI 供應商與模型名稱（自行架設的伺服器只傳送「custom」）會傳送到開發者的 Google 表單。只有勾選一併傳送時才會傳送 AI 回答。不會傳送文件、輸入的文字、API 金鑰、姓名或電子郵件。傳送前會顯示所有將送出的內容。</li>
         <li><b>HTML 文件。</b>文件載入外部資源時，請求會傳送到那些伺服器。</li>
