@@ -4,7 +4,7 @@ import './ask.js'
 import './lang-switch.js'
 import { REPO, fetchJson, getReleases, wireDownload } from './release.js'
 import { wireDevices } from './devices.js'
-import { countDownloads, mergeMobileDownloads } from '../lib/growth-count.js'
+import { countDownloads, mergeStoreDownloads } from '../lib/growth-count.js'
 import { LANG, path, pick, numberLocale } from './i18n.js'
 import { FORMAT_COPY } from './formats-copy.js'
 
@@ -405,7 +405,7 @@ function wireStuckHints() {
 }
 wireStuckHints()
 
-/** Live numbers straight from the GitHub API plus mobile store totals, or null when unreachable. */
+/** Live numbers straight from the GitHub API plus store totals, or null when unreachable. */
 async function liveGrowthNumbers() {
   try {
     const [releases, repo, snapshot] = await Promise.all([
@@ -414,7 +414,7 @@ async function liveGrowthNumbers() {
       fetchJson(GROWTH_SUMMARY_URL).catch(() => null),
     ])
     if (!Array.isArray(releases)) return null
-    return { ...mergeMobileDownloads(countDownloads(releases), snapshot), stars: repo.stargazers_count }
+    return { ...mergeStoreDownloads(countDownloads(releases), snapshot), stars: repo.stargazers_count }
   } catch {
     return null
   }

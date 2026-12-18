@@ -6,7 +6,7 @@
 // minutes, so GitHub sees a handful of requests an hour however many people visit.
 // GITHUB_TOKEN, when set in the Vercel project, lifts the server's own limit.
 
-import { countDownloads, mergeMobileDownloads } from '../lib/growth-count.js'
+import { countDownloads, mergeStoreDownloads } from '../lib/growth-count.js'
 
 const REPO = 'pblsketch/ieumoffice'
 const SNAPSHOT_URL = `https://raw.githubusercontent.com/${REPO}/main/docs/tracking/growth-latest.json`
@@ -42,7 +42,7 @@ export async function GET() {
   const [liveResult, snapshotResult] = await Promise.allSettled([liveNumbers(), snapshotNumbers()])
   const snapshot = snapshotResult.status === 'fulfilled' ? snapshotResult.value : null
   if (liveResult.status === 'fulfilled') {
-    body = mergeMobileDownloads(liveResult.value, snapshot)
+    body = mergeStoreDownloads(liveResult.value, snapshot)
   } else if (snapshot) {
     body = snapshot
     maxAge = 120 // try GitHub again soon
