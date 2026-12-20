@@ -22,10 +22,9 @@ export function wireDevices() {
   const device = detectDevice()
   const mobile = device === 'ios' || device === 'android'
 
-  // hero: one button for this device; Android has no app yet, so the Windows one stays
-  const heroPick = device === 'android' ? 'win' : device
+  // hero: one button for this device
   for (const el of document.querySelectorAll('[data-os-hero]')) {
-    el.hidden = el.dataset.osHero !== heroPick
+    el.hidden = el.dataset.osHero !== device
   }
 
   // cards: the same for every device, this one marked and given the filled button
