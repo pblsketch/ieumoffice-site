@@ -457,7 +457,7 @@ function fillStats(strip, data) {
   const hideWhenZero = new Set(['iosInstalls', 'androidInstalls'])
   // Google Play reports installs several days late, so the first days after the 2026-12-20 launch
   // would show only the closed-test installs. The item opens by itself on this date.
-  const showFrom = { androidInstalls: Date.parse('2026-12-23T00:00:00+09:00') }
+  const showFrom = { androidInstalls: Date.parse('2026-12-26T00:00:00+09:00') }
   let filled = 0
   for (const [sel, key] of Object.entries(pick)) {
     const el = document.querySelector(sel)
