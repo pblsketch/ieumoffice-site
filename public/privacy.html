@@ -115,10 +115,11 @@
           </li>
           <li>
             녹음 노트의 녹음, 말을 글로 옮기기(Cohere Transcribe 2 Nano), 말한 사람 나누기(NVIDIA Nemotron 3
-            Diarization)는 사용자의 PC나 휴대폰 안에서 합니다. 앱은 녹음한 소리와 옮긴 글을 어디에도 보내지 않습니다.
-            사용자가 노트 옆의 AI에게 물을 때만 노트의 글이 위와 같이 사용자가 고른 AI 서비스로 가고, 소리는 그때도
-            가지 않습니다. 마이크는 녹음할 때와 녹음 시작 화면에 소리 크기를 보여 줄 때만 씁니다. 말을 글로 옮기는
-            모델은 사용자가 받겠다고 할 때만 내려받습니다.
+            Diarization)는 사용자의 PC나 휴대폰 안에서 합니다. 앱이 녹음한 소리나 옮긴 글을 스스로 어디에 보내지는
+            않습니다. 노트의 글과 표시, 메모는 사용자가 노트 옆의 AI에게 묻거나, 노트를 다른 AI 창에 첨부하거나, 홈의
+            AI에게 물어 AI가 파일에서 그 노트를 찾아 읽거나, 사용자가 연결한 AI 프로그램이 열려 있는 노트를 읽을 때
+            위와 같이 그 AI 서비스로 갑니다. 소리는 그때도 가지 않습니다. 마이크는 녹음할 때와 녹음 시작 화면에 소리
+            크기를 보여 줄 때만 씁니다. 말을 글로 옮기는 모델은 사용자가 받겠다고 할 때만 내려받습니다.
           </li>
           <li>
             운영자가 직접 처리하는 개인정보는 이용자가 스스로 보내는 경우뿐입니다. 의견 보내기 설문, 이메일 문의,
@@ -308,7 +309,8 @@
           2026년 12월 18일 변경(같은 날 시행): 모바일 앱의 새 버전 확인과 Android 문서 스캔이 보내는 것을 적었고, 제5조의
           "본인의 계정에서"를 "본인의 기기에서"로 고쳤습니다.
           같은 날 모바일 앱의 Solar Free가 보내는 것과 Solar Free를 쓸 수 있는 나이(만 14세 이상)를 적었습니다.
-          2026년 ○월 ○일 변경(같은 날 시행): 녹음 노트의 녹음과 글 옮기기, 음성 모델 받기, 마이크 사용에 관한 내용을 더했습니다.
+          2026년 ○월 ○일 변경(같은 날 시행): 녹음 노트의 녹음과 글 옮기기, 음성 모델 받기, 마이크 사용에 관한 내용을
+          더했습니다. 녹음 노트가 든 버전부터 해당합니다.
         </p>
       </section>
 
@@ -322,8 +324,9 @@
         <li>
           <b>AI 대화.</b> 사용자가 보낸 글, 요청이 다루는 문서 내용, 첨부한 파일과 그림, 스킬(고르거나
           AI가 쓴 스킬의 내용, AI가 스스로 쓰게 둔 스킬의 제목과 설명), 대화 기록이 AI 제공자(사용자의 Claude·ChatGPT 구독, 사용자가 고른 API 키 제공자, 또는 무료
-          연결의 OpenRouter·Google)에게 갑니다. 각 전송은 사용자 계정으로 직접 갑니다. 녹음 노트 옆의 AI에게 물으면
-          노트의 글이 같은 길로 가고, 녹음한 소리는 보내지 않습니다.
+          연결의 OpenRouter·Google)에게 갑니다. 각 전송은 사용자 계정으로 직접 갑니다. 녹음 노트 옆의 AI에게 묻거나
+          노트를 다른 AI 창에 첨부하거나 홈의 AI가 파일에서 노트를 찾아 읽으면 노트의 글이 같은 길로 갑니다. 사용자가
+          앱에 연결한 다른 AI 프로그램도 열려 있는 노트의 글을 읽을 수 있습니다. 녹음한 소리는 보내지 않습니다.
         </li>
         <li>
           <b>Solar Free</b>(켠 경우). 대화 내용, 앱 설치 토큰, 접속 정보(IP)가 업스테이지로 갑니다. 업스테이지는 Solar Free
@@ -558,9 +561,12 @@
       </p>
       <p>
         녹음 노트는 마이크를 씁니다. 처음 녹음을 시작할 때 마이크와 알림 권한을 먼저 묻고, 사용자가 녹음을 시작한
-        뒤에만 녹음합니다. 화면을 끄거나 다른 앱으로 가도 녹음은 이어지며, 그동안 Android에서는 녹음 중이라는 알림이,
-        iOS에서는 시스템의 마이크 표시가 계속 보입니다. 녹음, 말을 글로 옮기기(Cohere Transcribe 2 Nano), 말한 사람
-        나누기(NVIDIA Nemotron 3 Diarization)는 기기 안에서 하고, 녹음한 소리와 옮긴 글을 앱이 어디에도 보내지 않습니다.
+        뒤에만 녹음합니다. 마이크를 허락한 뒤에는 녹음 시작 화면에서도 소리 크기를 보여 주려고 마이크를 열며, 그
+        소리는 남기지 않습니다. 화면을 끄거나 다른 앱으로 가도 녹음은 이어지며, 그동안 Android에서는 녹음 중이라는
+        알림이(알림을 허락한 경우), iOS에서는 시스템의 마이크 표시가 계속 보입니다. 녹음, 말을 글로 옮기기(Cohere
+        Transcribe 2 Nano), 말한 사람 나누기(NVIDIA Nemotron 3 Diarization)는 기기 안에서 하고, 앱이 녹음한 소리나
+        옮긴 글을 스스로 어디에 보내지는 않습니다. 사용자가 AI에게 묻거나 노트를 공유할 때 나가는 것은 아래에
+        적습니다.
       </p>
       <h3>기기 밖으로 나가는 것</h3>
       <p>
@@ -598,6 +604,7 @@
         <li><b>문서 스캔(Android).</b> 스캔한 사진과 인식한 글자는 기기 안에서만 처리하고 보내지 않습니다. Android에서는 Google ML Kit을 쓰며, 문서 스캔이나 글자 인식을 처음 쓸 때부터 ML Kit이 진단·사용 지표(기기 정보, 앱 이름과 버전, 설치별 식별자, 성능, 입출력 크기, 오류 코드)를 Google로 보냅니다. iOS에서는 보내는 것이 없습니다.</li>
         <li><b>새 버전 확인.</b> 홈을 열 때(앱을 켤 때마다 한 번)나 직접 확인을 누를 때, iOS는 앱 식별자와 기기의 국가 코드를 Apple에 보냅니다. Android는 앱이 직접 보내지 않고 기기의 Google Play가 답합니다. 홈의 알림은 설정에서 끌 수 있습니다.</li>
         <li><b>음성 모델 받기.</b> 녹음 노트에 쓸 음성 모델을 받겠다고 했을 때만 모델 파일을 Hugging Face에서 받습니다. Hugging Face가 응답하지 않거나 예상한 파일과 다른 파일을 주면 GitHub에 둔 이음오피스의 사본(<a href="https://github.com/pblsketch/ieumoffice-models" rel="noopener">github.com/pblsketch/ieumoffice-models</a>)에서 받습니다. 사용자가 끄지 않으면 Wi-Fi에서만 받습니다. 요청에는 앱 이름만 들어가고, 녹음, 글, 계정은 보내지 않습니다. 파일을 내주는 서버는 여느 내려받기와 마찬가지로 기기의 IP 주소를 봅니다.</li>
+        <li><b>녹음 노트 공유.</b> 녹음 노트에서 [공유]를 누르면 고른 문서나 노트 사본을 기기의 공유 창에 넘기고, 사용자가 고른 앱이나 사람에게 갑니다. 처음에는 글만 보내는 쪽이 골라져 있습니다. 아직 옮긴 글이 없는 노트와 [PC로 보내기]는 소리를 넣는 쪽이 골라져 있으며, 보내기 전에 바꿀 수 있습니다. 홈 목록의 [공유]는 소리와 메모가 든 노트 파일을 그대로 넘기므로 먼저 묻습니다.</li>
       </ul>
       <h3>기기에 남는 것과 지우는 방법</h3>
       <p>
@@ -673,7 +680,9 @@
         give both optional consents, and deletes stored original data within 5 days of turning a consent off. Upstage
         keeps connection information (IP), the install token and a usage log for 1 year (its
         <a href="https://www.upstage.ai/privacy-policy" rel="noopener">privacy policy</a>).
-        If you ask AI beside a voice note, the note's text goes to the AI provider in the same way; its sound never does.
+        If you ask AI beside a voice note, attach the note in another AI panel, or ask the home AI and it finds and
+        reads the note among your files, the note's text goes to the AI provider in the same way. Another AI program
+        you connected to the app can read the text of a note that is open. The sound is never sent.
       </p>
 
       <h2 id="google-drive-en">Google Drive</h2>
@@ -841,8 +850,9 @@
           save. Only that recorder opens the microphone, and only while you record and while the start screen shows
           how loud it is; an icon next to the clock shows while it records. Recording, writing down what was said
           (Cohere Transcribe 2 Nano) and telling the speakers apart (NVIDIA Nemotron 3 Diarization) happen on this PC,
-          and the app sends the sound and the text nowhere. They are kept as they are, not encrypted. A recording you
-          have not saved stays until you delete it. Nothing by which a voice could be recognized is stored.
+          and the app sends the sound and the text nowhere by itself. They are kept as they are, not encrypted. A
+          recording you have not saved stays until you delete it. Nothing by which a voice could be recognized is
+          stored.
         </li>
         <li>
           The speech models (<code>speech</code> in the data folder), downloaded only if you agree: from Hugging

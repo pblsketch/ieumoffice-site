@@ -120,10 +120,12 @@
           </li>
           <li>
             Voice notes are recorded, written down (Cohere Transcribe 2 Nano) and split by speaker (NVIDIA Nemotron 3
-            Diarization) on your PC or phone. The app sends the recorded sound and its text nowhere. Only when you ask
-            the AI beside a note does the note's text go, as above, to the AI service you chose; even then the sound
-            does not. The microphone is used only while you record and while the start screen shows how loud it is.
-            The speech models are downloaded only if you agree.
+            Diarization) on your PC or phone. The app sends the recorded sound and its text nowhere by itself. The
+            note's text, marks and memos go, as above, to the AI service when you ask the AI beside the note, attach
+            the note in another AI panel, or ask the home AI and it finds and reads the note among your files, and
+            when an AI program you connected reads a note that is open. Even then the sound does not go. The
+            microphone is used only while you record and while the start screen shows how loud it is. The speech
+            models are downloaded only if you agree.
           </li>
           <li>
             The only personal information the operator handles directly is what users choose to send: the feedback
@@ -321,7 +323,9 @@
           Changed on December 18, 2026, effective the same day: the policy now states what the mobile app's version check and
           Android document scan send, and Article 5 says "your own device" instead of "your own account".
           Also on that day: the policy now states what Solar Free in the mobile app sends and who may use Solar Free (people aged 14 or over).
-          Changed on YYYY-MM-DD, effective the same day: the policy now covers voice notes (recording and writing down on the device, downloading the speech models, and the microphone).
+          Changed on YYYY-MM-DD, effective the same day: the policy now covers voice notes (recording and writing down
+          on the device, downloading the speech models, and the microphone). This applies from the version that has
+          voice notes.
         </p>
       </section>
 
@@ -335,10 +339,11 @@
         <li>
           <b>AI chat.</b> What you typed, the document content the request works on, the files and images you
           attached, skills (the text of those you pick or the AI uses, and the title and description of those the AI
-          may use on its own), and the conversation are sent to the AI provider (your Claude or ChatGPT
-          subscription, an API-key provider you chose, or a free connection through OpenRouter or Google). Each
-          request goes directly under your own account. If you ask the AI beside a voice note, the note's text goes
-          the same way; the recorded sound is never sent.
+          may use on its own), and the conversation are sent to the AI provider (your Claude or ChatGPT subscription,
+          an API-key provider you chose, or a free connection through OpenRouter or Google). Each request goes
+          directly under your own account. If you ask the AI beside a voice note, attach the note in another AI panel,
+          or the home AI finds and reads it among your files, the note's text goes the same way. Another AI program
+          you connected to the app can also read the text of a note that is open. The recorded sound is never sent.
         </li>
         <li>
           <b>Solar Free</b> (if you turn it on). Your conversation, the app's install token and your connection
@@ -585,11 +590,13 @@
         on the device.
       </p>
       <p>
-        Voice notes use the microphone. The app asks for the microphone, and for notifications, when you first start
-        a recording, and records only after you start it. Recording goes on with the screen off or in another app;
-        while it does, a notification shows this the whole time on Android, and the system's microphone indicator
-        does on iOS. Recording, writing down what was said (Cohere Transcribe 2 Nano) and telling the speakers apart
-        (NVIDIA Nemotron 3 Diarization) happen on the device, and the app sends the sound and the text nowhere.
+        Voice notes use the microphone. The app asks for the microphone, and for notifications, when you first start a
+        recording, and records only after you start it. Once you allowed the microphone, the start screen also opens
+        it to show how loud it is; that sound is not kept. Recording goes on with the screen off or in another app;
+        while it does, a notification shows this the whole time on Android if you allow notifications, and the
+        system's microphone indicator does on iOS. Recording, writing down what was said (Cohere Transcribe 2 Nano)
+        and telling the speakers apart (NVIDIA Nemotron 3 Diarization) happen on the device, and the app sends the
+        sound and the text nowhere by itself. What leaves when you ask AI or share a note is listed below.
       </p>
       <h3>What leaves your device</h3>
       <p>
@@ -632,6 +639,7 @@
         <li><b>Document Scan (Android).</b> Scanned pictures and recognized text are processed on the device and are not sent. On Android the app uses Google ML Kit. From the first time you use Document Scan or text recognition, ML Kit sends diagnostic and usage metrics to Google: device information, the app's name and version, a per-installation identifier, performance, input and output sizes, and error codes. On iOS nothing is sent.</li>
         <li><b>New version check.</b> When the home opens (once per app start) or when you check yourself, iOS sends the app's identifier and the device's country code to Apple. On Android the app itself sends nothing; Google Play on the device answers. You can turn the notice on the home off in Settings.</li>
         <li><b>Downloading the speech models.</b> Only when you agree to download the speech models for a voice note, the model files are downloaded from Hugging Face. If Hugging Face does not answer or gives a file other than the expected one, they come from IeumOffice's copy on GitHub (<a href="https://github.com/pblsketch/ieumoffice-models" rel="noopener">github.com/pblsketch/ieumoffice-models</a>). Over Wi-Fi only, unless you turn that off. The request names only the app; no recording, text or account is sent. As with any download, those servers see your device's IP address.</li>
+        <li><b>Sharing a voice note.</b> When you press Share in a voice note, the app hands the document you chose, or a copy of the note, to the device's share sheet, and it goes to the app or person you pick. At first only the text is chosen. For a note that has no text yet, and for Send to computer, the sound is chosen; you can change this before sending. Share in the home's list hands over the note file as it is, with its sound and memos, so the app asks first.</li>
       </ul>
       <h3>What stays on your device, and how to delete it</h3>
       <p>
