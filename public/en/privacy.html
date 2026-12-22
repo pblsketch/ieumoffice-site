@@ -119,6 +119,13 @@
             cannot receive or see it. Parts of a document you hid from AI are not sent.
           </li>
           <li>
+            Voice notes are recorded, written down (Cohere Transcribe 2 Nano) and split by speaker (NVIDIA Nemotron 3
+            Diarization) on your PC or phone. The app sends the recorded sound and its text nowhere. Only when you ask
+            the AI beside a note does the note's text go, as above, to the AI service you chose; even then the sound
+            does not. The microphone is used only while you record and while the start screen shows how loud it is.
+            The speech models are downloaded only if you agree.
+          </li>
+          <li>
             The only personal information the operator handles directly is what users choose to send: the feedback
             survey, email inquiries and the question helper on the website. Article 2 lists the items. Posts on
             GitHub Issues are published publicly on GitHub and follow GitHub's policies.
@@ -314,6 +321,7 @@
           Changed on December 18, 2026, effective the same day: the policy now states what the mobile app's version check and
           Android document scan send, and Article 5 says "your own device" instead of "your own account".
           Also on that day: the policy now states what Solar Free in the mobile app sends and who may use Solar Free (people aged 14 or over).
+          Changed on YYYY-MM-DD, effective the same day: the policy now covers voice notes (recording and writing down on the device, downloading the speech models, and the microphone).
         </p>
       </section>
 
@@ -329,7 +337,8 @@
           attached, skills (the text of those you pick or the AI uses, and the title and description of those the AI
           may use on its own), and the conversation are sent to the AI provider (your Claude or ChatGPT
           subscription, an API-key provider you chose, or a free connection through OpenRouter or Google). Each
-          request goes directly under your own account.
+          request goes directly under your own account. If you ask the AI beside a voice note, the note's text goes
+          the same way; the recorded sound is never sent.
         </li>
         <li>
           <b>Solar Free</b> (if you turn it on). Your conversation, the app's install token and your connection
@@ -351,6 +360,13 @@
           <b>Importing skills.</b> Files are downloaded from a public GitHub repository only when you import a skill
           by its GitHub address under Settings → Skills, confirm an install the agent window suggested, or press the
           update check. No sign-in information is sent.
+        </li>
+        <li>
+          <b>Downloading the speech models.</b> Only when you agree to download the speech models for voice notes,
+          the model files are downloaded from Hugging Face. If Hugging Face does not answer or gives a file other than
+          the expected one, they come from IeumOffice's copy on GitHub
+          (<a href="https://github.com/pblsketch/ieumoffice-models" rel="noopener">github.com/pblsketch/ieumoffice-models</a>).
+          No recording, text or account is sent. As with any download, those servers see your PC's IP address.
         </li>
         <li>
           <b>Send feedback.</b> Only when you press it, the app shows and copies the product version, operating
@@ -530,6 +546,21 @@
           to end the sign-in and deletes it from this PC. It is separate from the Codex program's login, and the
           app never sees your ChatGPT password.
         </li>
+        <li>
+          Voice notes. What you record is written straight to <code>voice/sessions</code> in the data folder by a
+          small recorder program that comes with the app, and goes into the <code>.voicenote</code> file when you
+          save. Only that recorder opens the microphone, and only while you record and while the start screen shows
+          how loud it is; an icon next to the clock shows while it records. So that nothing is lost, recording goes
+          on when the window is hidden and when the app crashes, and ends by itself when the app has not come back
+          after ten minutes. The sound and the text in the note file and in that folder are kept as they are, not
+          encrypted. The folder's sound is deleted once the app has checked that the saved file holds it, and the
+          rest once the text is in the file. A recording you have not saved stays until you delete it; it is not
+          deleted after 30 days. Nothing by which a voice could be recognized is stored.
+        </li>
+        <li>
+          The speech models (<code>speech</code> in the data folder), once you downloaded them. They hold nothing of
+          yours, and you can delete them under Settings → General.
+        </li>
       </ul>
       <p class="note">
         PRIVACY.md's "What stays on your PC" section lists everything that is kept locally, where,
@@ -553,6 +584,13 @@
         any time. Without it, the app does not scan the rest of your storage. The PDF tools (merge, split, compress and so on) also run
         on the device.
       </p>
+      <p>
+        Voice notes use the microphone. The app asks for the microphone, and for notifications, when you first start
+        a recording, and records only after you start it. Recording goes on with the screen off or in another app;
+        while it does, a notification shows this the whole time on Android, and the system's microphone indicator
+        does on iOS. Recording, writing down what was said (Cohere Transcribe 2 Nano) and telling the speakers apart
+        (NVIDIA Nemotron 3 Diarization) happen on the device, and the app sends the sound and the text nowhere.
+      </p>
       <h3>What leaves your device</h3>
       <p>
         AI is off at first, and while it is off the app makes no AI or search requests. Data leaves only in the
@@ -567,6 +605,7 @@
           <b>AI requests.</b> When you turn AI on and send a request, what you typed, the conversation, the
           document content the request works on and any photo you attached go to the provider you chose, or to the
           HTTPS server address you entered. Providers of OpenRouter free models and the Gemini free tier may use what they receive to improve their AI.
+          If you ask AI in a voice note, the note's text goes; the recorded sound is never sent.
         </li>
         <li>
           <b>Solar Free</b> (if you turn it on). Your conversation, the app's install token and your connection
@@ -592,13 +631,19 @@
         </li>
         <li><b>Document Scan (Android).</b> Scanned pictures and recognized text are processed on the device and are not sent. On Android the app uses Google ML Kit. From the first time you use Document Scan or text recognition, ML Kit sends diagnostic and usage metrics to Google: device information, the app's name and version, a per-installation identifier, performance, input and output sizes, and error codes. On iOS nothing is sent.</li>
         <li><b>New version check.</b> When the home opens (once per app start) or when you check yourself, iOS sends the app's identifier and the device's country code to Apple. On Android the app itself sends nothing; Google Play on the device answers. You can turn the notice on the home off in Settings.</li>
+        <li><b>Downloading the speech models.</b> Only when you agree to download the speech models for a voice note, the model files are downloaded from Hugging Face. If Hugging Face does not answer or gives a file other than the expected one, they come from IeumOffice's copy on GitHub (<a href="https://github.com/pblsketch/ieumoffice-models" rel="noopener">github.com/pblsketch/ieumoffice-models</a>). Over Wi-Fi only, unless you turn that off. The request names only the app; no recording, text or account is sent. As with any download, those servers see your device's IP address.</li>
       </ul>
       <h3>What stays on your device, and how to delete it</h3>
       <p>
         Settings, the lists of recent files, favorites and linked folders, reading positions, recovery copies, up
         to 20 backups of original HWP files, AI settings and AI-made pictures, temporary files and preview
         pictures stay in the app's private storage. API keys are encrypted (AES-256-GCM) with a key protected by
-        the Android Keystore or the iOS Keychain. You can delete recovery copies, temporary files, backups and AI
+        the Android Keystore or the iOS Keychain. If you use voice notes, recordings, copies of the audio files you
+        open and their text until you save the note, a copy of a note while it is open or until its file was written
+        completely, and the speech models once you downloaded them stay in <code>voice/</code> in the app's private
+        storage. A recording you have not saved stays until you delete it or uninstall the app. The folder is left
+        out of device backups. Nothing by which a voice could be recognized is stored.
+        You can delete recovery copies, temporary files, backups and AI
         results in the app's settings, and removing the app removes everything in its private storage.
       </p>
       <p class="note">

@@ -114,6 +114,13 @@
             전송되지 않습니다.
           </li>
           <li>
+            녹음 노트의 녹음, 말을 글로 옮기기(Cohere Transcribe 2 Nano), 말한 사람 나누기(NVIDIA Nemotron 3
+            Diarization)는 사용자의 PC나 휴대폰 안에서 합니다. 앱은 녹음한 소리와 옮긴 글을 어디에도 보내지 않습니다.
+            사용자가 노트 옆의 AI에게 물을 때만 노트의 글이 위와 같이 사용자가 고른 AI 서비스로 가고, 소리는 그때도
+            가지 않습니다. 마이크는 녹음할 때와 녹음 시작 화면에 소리 크기를 보여 줄 때만 씁니다. 말을 글로 옮기는
+            모델은 사용자가 받겠다고 할 때만 내려받습니다.
+          </li>
+          <li>
             운영자가 직접 처리하는 개인정보는 이용자가 스스로 보내는 경우뿐입니다. 의견 보내기 설문, 이메일 문의,
             소개 사이트의 질문 도우미가 여기에 해당하며, 제2조에 항목을 적습니다. GitHub 이슈에 쓴 글은 GitHub에
             공개 게시되며 GitHub의 방침을 따릅니다.
@@ -301,6 +308,7 @@
           2026년 12월 18일 변경(같은 날 시행): 모바일 앱의 새 버전 확인과 Android 문서 스캔이 보내는 것을 적었고, 제5조의
           "본인의 계정에서"를 "본인의 기기에서"로 고쳤습니다.
           같은 날 모바일 앱의 Solar Free가 보내는 것과 Solar Free를 쓸 수 있는 나이(만 14세 이상)를 적었습니다.
+          2026년 ○월 ○일 변경(같은 날 시행): 녹음 노트의 녹음과 글 옮기기, 음성 모델 받기, 마이크 사용에 관한 내용을 더했습니다.
         </p>
       </section>
 
@@ -314,7 +322,8 @@
         <li>
           <b>AI 대화.</b> 사용자가 보낸 글, 요청이 다루는 문서 내용, 첨부한 파일과 그림, 스킬(고르거나
           AI가 쓴 스킬의 내용, AI가 스스로 쓰게 둔 스킬의 제목과 설명), 대화 기록이 AI 제공자(사용자의 Claude·ChatGPT 구독, 사용자가 고른 API 키 제공자, 또는 무료
-          연결의 OpenRouter·Google)에게 갑니다. 각 전송은 사용자 계정으로 직접 갑니다.
+          연결의 OpenRouter·Google)에게 갑니다. 각 전송은 사용자 계정으로 직접 갑니다. 녹음 노트 옆의 AI에게 물으면
+          노트의 글이 같은 길로 가고, 녹음한 소리는 보내지 않습니다.
         </li>
         <li>
           <b>Solar Free</b>(켠 경우). 대화 내용, 앱 설치 토큰, 접속 정보(IP)가 업스테이지로 갑니다. 업스테이지는 Solar Free
@@ -333,6 +342,12 @@
         <li>
           <b>스킬 가져오기.</b> 설정 → 스킬에서 GitHub 주소로 스킬을 가져오거나, 에이전트 창이
           제안한 설치를 확인하거나, 업데이트 확인을 누를 때만 그 공개 저장소의 파일을 GitHub에서 받습니다. 로그인 정보는 보내지 않습니다.
+        </li>
+        <li>
+          <b>음성 모델 받기.</b> 녹음 노트에 쓸 음성 모델을 받겠다고 했을 때만 모델 파일을 Hugging Face에서 받습니다.
+          Hugging Face가 응답하지 않거나 예상한 파일과 다른 파일을 주면, GitHub에 둔 이음오피스의
+          사본(<a href="https://github.com/pblsketch/ieumoffice-models" rel="noopener">github.com/pblsketch/ieumoffice-models</a>)에서
+          받습니다. 녹음, 글, 계정은 보내지 않습니다. 파일을 내주는 서버는 여느 내려받기와 마찬가지로 PC의 IP 주소를 봅니다.
         </li>
         <li>
           <b>의견 보내기.</b> 사용자가 누를 때만 제품 버전·운영체제·화면 언어를 보여 주고
@@ -506,6 +521,19 @@
           않은 채 저장합니다. 연결을 끊으면 OpenAI에 연결 종료를 요청하고 이 PC에서 지웁니다. Codex 프로그램의
           로그인과는 따로이고, ChatGPT 비밀번호는 앱이 보지 않습니다.
         </li>
+        <li>
+          녹음 노트 — 녹음은 앱과 함께 설치되는 작은 녹음기 프로그램이 데이터 폴더의 <code>voice/sessions</code>에 바로
+          쓰고, 저장하면 <code>.voicenote</code> 파일에 들어갑니다. 마이크를 여는 것은 이 녹음기뿐이고, 녹음할 때와 녹음
+          시작 화면에 소리 크기를 보여 줄 때만 엽니다. 녹음하는 동안에는 시계 옆에 녹음기 아이콘이 보입니다. 녹음이
+          끊기지 않도록 창을 숨기거나 앱이 갑자기 꺼져도 녹음은 이어지고, 앱이 10분 안에 돌아오지 않으면 스스로
+          끝납니다. 노트 파일과 그 폴더의 소리와 글은 암호화하지 않은 채 둡니다. 폴더의 소리는 저장한 파일에 들어
+          있는 것을 확인한 뒤에, 나머지는 글이 파일에 들어간 뒤에 지웁니다. 저장하지 않은 녹음은 사용자가 지울 때까지
+          남고, 30일이 지나도 지우지 않습니다. 목소리로 사람을 알아볼 수 있는 정보는 저장하지 않습니다.
+        </li>
+        <li>
+          음성 모델(데이터 폴더의 <code>speech</code>) — 받은 경우에만 있습니다. 사용자의 자료는 들어 있지 않고, 설정 →
+          일반에서 지울 수 있습니다.
+        </li>
       </ul>
       <p class="note">
         무엇이 어디에 남는지, 언제 지워지는지의 전체 목록도 PRIVACY.md의 "What stays on your PC"에
@@ -528,6 +556,12 @@
         않으면 기기의 나머지 저장 공간은 훑지 않습니다. PDF 도구(합치기·나누기·압축 등)도 기기 안에서
         처리합니다.
       </p>
+      <p>
+        녹음 노트는 마이크를 씁니다. 처음 녹음을 시작할 때 마이크와 알림 권한을 먼저 묻고, 사용자가 녹음을 시작한
+        뒤에만 녹음합니다. 화면을 끄거나 다른 앱으로 가도 녹음은 이어지며, 그동안 Android에서는 녹음 중이라는 알림이,
+        iOS에서는 시스템의 마이크 표시가 계속 보입니다. 녹음, 말을 글로 옮기기(Cohere Transcribe 2 Nano), 말한 사람
+        나누기(NVIDIA Nemotron 3 Diarization)는 기기 안에서 하고, 녹음한 소리와 옮긴 글을 앱이 어디에도 보내지 않습니다.
+      </p>
       <h3>기기 밖으로 나가는 것</h3>
       <p>
         AI는 처음에 꺼져 있고, 꺼져 있는 동안에는 AI와 검색 요청을 보내지 않습니다. 아래 경우에만, 사용자의
@@ -540,6 +574,7 @@
         <li>
           <b>AI 요청.</b> AI를 켜고 요청하면 입력한 글, 대화, 요청이 다루는 문서 내용, 첨부한 사진이 사용자가
           고른 제공자(또는 사용자가 넣은 HTTPS 서버 주소)로 갑니다. OpenRouter 무료 모델과 Gemini 무료 등급의 제공자는 받은 내용을 AI 개선에 쓸 수 있습니다.
+          녹음 노트에서 AI에게 물으면 노트의 글이 가고, 녹음한 소리는 보내지 않습니다.
         </li>
         <li>
           <b>Solar Free</b>(켠 경우). 대화 내용, 앱 설치 토큰, 접속 정보(IP)가 업스테이지로 갑니다. 업스테이지는 Solar Free
@@ -562,13 +597,17 @@
         </li>
         <li><b>문서 스캔(Android).</b> 스캔한 사진과 인식한 글자는 기기 안에서만 처리하고 보내지 않습니다. Android에서는 Google ML Kit을 쓰며, 문서 스캔이나 글자 인식을 처음 쓸 때부터 ML Kit이 진단·사용 지표(기기 정보, 앱 이름과 버전, 설치별 식별자, 성능, 입출력 크기, 오류 코드)를 Google로 보냅니다. iOS에서는 보내는 것이 없습니다.</li>
         <li><b>새 버전 확인.</b> 홈을 열 때(앱을 켤 때마다 한 번)나 직접 확인을 누를 때, iOS는 앱 식별자와 기기의 국가 코드를 Apple에 보냅니다. Android는 앱이 직접 보내지 않고 기기의 Google Play가 답합니다. 홈의 알림은 설정에서 끌 수 있습니다.</li>
+        <li><b>음성 모델 받기.</b> 녹음 노트에 쓸 음성 모델을 받겠다고 했을 때만 모델 파일을 Hugging Face에서 받습니다. Hugging Face가 응답하지 않거나 예상한 파일과 다른 파일을 주면 GitHub에 둔 이음오피스의 사본(<a href="https://github.com/pblsketch/ieumoffice-models" rel="noopener">github.com/pblsketch/ieumoffice-models</a>)에서 받습니다. 사용자가 끄지 않으면 Wi-Fi에서만 받습니다. 요청에는 앱 이름만 들어가고, 녹음, 글, 계정은 보내지 않습니다. 파일을 내주는 서버는 여느 내려받기와 마찬가지로 기기의 IP 주소를 봅니다.</li>
       </ul>
       <h3>기기에 남는 것과 지우는 방법</h3>
       <p>
         설정, 최근 파일·즐겨찾기·연결한 폴더 목록, 읽던 위치, 복구 사본, 한글 원본 백업(최대 20개), AI 설정과
         AI가 만든 그림, 임시 파일과 미리보기 그림이 앱 전용 저장 공간에 남습니다. API 키는 Android Keystore나
-        iOS 키체인이 지키는 키로 암호화해(AES-256-GCM) 저장합니다. 복구 사본·임시 파일·백업·AI 결과는 앱
-        설정에서 지울 수 있고, 앱을 지우면 앱 전용 저장 공간의 자료가 함께 지워집니다.
+        iOS 키체인이 지키는 키로 암호화해(AES-256-GCM) 저장합니다. 녹음 노트를 쓰면 녹음, 사용자가 연 소리 파일의
+        사본과 노트를 저장하기 전까지의 글, 노트가 열려 있는 동안이나 파일을 다 쓰기 전까지의 노트 사본, 받은 음성
+        모델이 앱 전용 저장 공간의 <code>voice/</code>에 남습니다. 저장하지 않은 녹음은 사용자가 지우거나 앱을 지울
+        때까지 남고, 이 폴더는 기기 백업에서 뺍니다. 목소리로 사람을 알아볼 수 있는 정보는 저장하지 않습니다.
+        복구 사본·임시 파일·백업·AI 결과는 앱 설정에서 지울 수 있고, 앱을 지우면 앱 전용 저장 공간의 자료가 함께 지워집니다.
       </p>
       <p class="note">
         모바일 항목의 전체 목록은 PRIVACY.md의 "IeumOffice Mobile"에 있습니다.
@@ -634,6 +673,7 @@
         give both optional consents, and deletes stored original data within 5 days of turning a consent off. Upstage
         keeps connection information (IP), the install token and a usage log for 1 year (its
         <a href="https://www.upstage.ai/privacy-policy" rel="noopener">privacy policy</a>).
+        If you ask AI beside a voice note, the note's text goes to the AI provider in the same way; its sound never does.
       </p>
 
       <h2 id="google-drive-en">Google Drive</h2>
@@ -794,6 +834,22 @@
           keyring; on macOS and on Linux without a keyring it is stored unencrypted. Disconnecting asks OpenAI
           to end the sign-in and deletes it here. It is not the Codex program's login, and the app never sees
           your ChatGPT password.
+        </li>
+        <li>
+          Voice notes. What you record is written straight to <code>voice/sessions</code> in the data folder by a
+          small recorder program that comes with the app, and goes into the <code>.voicenote</code> file when you
+          save. Only that recorder opens the microphone, and only while you record and while the start screen shows
+          how loud it is; an icon next to the clock shows while it records. Recording, writing down what was said
+          (Cohere Transcribe 2 Nano) and telling the speakers apart (NVIDIA Nemotron 3 Diarization) happen on this PC,
+          and the app sends the sound and the text nowhere. They are kept as they are, not encrypted. A recording you
+          have not saved stays until you delete it. Nothing by which a voice could be recognized is stored.
+        </li>
+        <li>
+          The speech models (<code>speech</code> in the data folder), downloaded only if you agree: from Hugging
+          Face, or, only when it does not answer or gives a file other than the expected one, from IeumOffice's copy
+          on GitHub (<a href="https://github.com/pblsketch/ieumoffice-models" rel="noopener">github.com/pblsketch/ieumoffice-models</a>).
+          No recording, text or account is sent; those servers see your IP address, as for any download. The models
+          hold nothing of yours, and you can delete them under Settings → General.
         </li>
       </ul>
       <p class="note">

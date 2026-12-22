@@ -119,6 +119,14 @@
             contenido. Las partes del documento ocultas a la IA no se envían.
           </li>
           <li>
+            La grabación de las notas de voz, su transcripción (Cohere Transcribe 2 Nano) y la separación por
+            hablantes (NVIDIA Nemotron 3 Diarization) se hacen en el PC o el teléfono del usuario. La aplicación no
+            envía a ningún sitio el sonido grabado ni su texto. Solo cuando el usuario pregunta a la IA junto a una
+            nota, el texto de la nota va, como se indica arriba, al servicio de IA que eligió; ni siquiera entonces se
+            envía el sonido. El micrófono solo se usa mientras se graba y mientras la pantalla de inicio muestra el
+            volumen. Los modelos de voz solo se descargan si el usuario acepta.
+          </li>
+          <li>
             El responsable solo trata directamente la información personal que los usuarios le envían por su
             cuenta: el formulario de «Enviar comentarios», las consultas por correo electrónico y el asistente de
             preguntas del sitio web. Los datos de cada uno se indican en el artículo 2. Lo que escribas en las
@@ -320,6 +328,7 @@
           Cambio del 18 de diciembre de 2026, en vigor ese mismo día: se indica qué envían la comprobación de versiones y el
           escaneo de documentos en Android de la aplicación móvil, y el artículo 5 dice «desde su dispositivo» en lugar de «desde su cuenta».
           También ese día: se indica qué envía Solar Free en la aplicación móvil y quién puede usar Solar Free (mayores de 14 años).
+          Cambio del DD de MM de AAAA, en vigor ese mismo día: se añaden las notas de voz (grabación y transcripción en el dispositivo, descarga de los modelos de voz y uso del micrófono).
         </p>
       </section>
 
@@ -335,7 +344,8 @@
           petición, los archivos e imágenes que adjuntas, las habilidades (el texto de las que eliges o usa la IA,
           y el título y la descripción de las que la IA puede usar por su cuenta) y el historial de la conversación
           van al proveedor de IA (tu suscripción a Claude o ChatGPT, el proveedor de clave de API que elegiste, o
-          OpenRouter o Google en la conexión gratuita). Cada envío va directamente con tu cuenta.
+          OpenRouter o Google en la conexión gratuita). Cada envío va directamente con tu cuenta. Si preguntas a la
+          IA junto a una nota de voz, el texto de la nota va por el mismo camino; el sonido grabado nunca se envía.
         </li>
         <li>
           <b>Solar Free</b> (si lo activas). El contenido de la conversación, el token de instalación de la app y la
@@ -359,6 +369,14 @@
           Configuración → Habilidades, confirmas una instalación que propone el panel del agente o pulsas
           comprobar actualizaciones, se descargan desde GitHub los archivos de ese repositorio público. No se
           envían datos de inicio de sesión.
+        </li>
+        <li>
+          <b>Descargar los modelos de voz.</b> Solo cuando aceptas descargar los modelos de voz para las notas de
+          voz, los archivos de los modelos se descargan de Hugging Face. Si Hugging Face no responde o entrega un
+          archivo distinto del esperado, se descargan de la copia de IeumOffice en GitHub
+          (<a href="https://github.com/pblsketch/ieumoffice-models" rel="noopener">github.com/pblsketch/ieumoffice-models</a>).
+          No se envían grabaciones, texto ni cuentas. Como en cualquier descarga, esos servidores ven la dirección IP
+          de tu PC.
         </li>
         <li>
           <b>Enviar comentarios.</b> Solo cuando lo pulsas, muestra y copia la versión del producto, el sistema
@@ -546,6 +564,21 @@
           pide a OpenAI que cierre la conexión y se borra de este PC. Es independiente del inicio de sesión del
           programa Codex, y la app nunca ve tu contraseña de ChatGPT.
         </li>
+        <li>
+          Las notas de voz. Lo que grabas lo escribe directamente en <code>voice/sessions</code>, dentro de la
+          carpeta de datos, un pequeño programa grabador que viene con la app, y pasa al archivo
+          <code>.voicenote</code> al guardar. Solo ese grabador abre el micrófono, y solo mientras grabas y mientras
+          la pantalla de inicio muestra el volumen; mientras graba, se ve un icono junto al reloj. Para no perder
+          nada, la grabación sigue si ocultas la ventana o si la app se cierra de golpe, y termina sola si la app no
+          vuelve en diez minutos. El sonido y el texto del archivo de la nota y de esa carpeta se guardan tal cual,
+          sin cifrar. El sonido de la carpeta se borra cuando la app ha comprobado que el archivo guardado lo
+          contiene, y el resto cuando el texto está en el archivo. Una grabación que no has guardado se queda hasta
+          que la borres; no se borra a los 30 días. No se guarda nada que permita reconocer una voz.
+        </li>
+        <li>
+          Los modelos de voz (<code>speech</code> en la carpeta de datos), si los descargaste. No contienen nada
+          tuyo y puedes borrarlos en Configuración → General.
+        </li>
       </ul>
       <p class="note">
         La lista completa de qué se guarda, dónde y cuándo se borra también está en la sección «What stays on your
@@ -556,11 +589,12 @@
       <p>IeumOffice Mobile abre y edita documentos en el teléfono o la tableta. De lo descrito arriba para el PC, los programas de suscripción y Google Drive no existen en la aplicación móvil. La aplicación móvil tampoco tiene cuentas, anuncios, estadísticas de uso ni rastreo. Salvo la denuncia de una respuesta de la IA que decidas enviar (más abajo), no envía nada a quienes la desarrollan.</p>
       <h3>Lo que lee en el dispositivo</h3>
       <p>Los archivos y carpetas que eliges en el selector del sistema y los archivos que envías a IeumOffice desde otras aplicaciones. En Android 11 o posterior puedes activar tú mismo el «acceso a todos los archivos». Es opcional y la aplicación funciona igual sin él. Si lo activas, «Documentos de este dispositivo» en la pestaña Carpetas muestra los documentos del dispositivo (solo los formatos que abre la aplicación). La lista se crea en el dispositivo cada vez y no se envía a ningún sitio, y el contenido de un documento solo se lee cuando lo abres. Puedes retirar el acceso en los ajustes del dispositivo cuando quieras. Sin él, no examina el resto del almacenamiento. Las herramientas PDF (combinar, dividir, comprimir, etc.) también funcionan en el dispositivo.</p>
+      <p>Las notas de voz usan el micrófono. La aplicación pide permiso para el micrófono y las notificaciones la primera vez que empiezas a grabar, y solo graba después de que lo inicies. La grabación sigue con la pantalla apagada o en otra aplicación; mientras dura, en Android se ve todo el tiempo una notificación, y en iOS, el indicador de micrófono del sistema. La grabación, la transcripción (Cohere Transcribe 2 Nano) y la separación por hablantes (NVIDIA Nemotron 3 Diarization) se hacen en el dispositivo, y la aplicación no envía a ningún sitio el sonido ni el texto.</p>
       <h3>Lo que sale del dispositivo</h3>
       <p>La IA está desactivada al principio y, mientras lo está, la aplicación no hace solicitudes de IA ni de búsqueda. Los datos salen solo en los casos siguientes y van <b>directamente</b> de tu dispositivo al destino indicado. Ese servicio puede ver la dirección IP pública del dispositivo.</p>
       <ul>
         <li><b>Guardar una clave de API.</b> La clave se envía al proveedor que elegiste en la lista de Ajustes (OpenRouter, Google, OpenAI, Anthropic, Upstage y otros) para comprobarla y obtener la lista de modelos. No se envía contenido de documentos.</li>
-        <li><b>Solicitudes a la IA.</b> Al activar la IA y enviar una solicitud, lo que escribes, la conversación, el contenido del documento con el que trabaja y las fotos adjuntas se envían al proveedor que elegiste o al servidor HTTPS que indicaste. Los proveedores de los modelos gratuitos de OpenRouter y del nivel gratuito de Gemini pueden usar lo que reciben para mejorar su IA.</li>
+        <li><b>Solicitudes a la IA.</b> Al activar la IA y enviar una solicitud, lo que escribes, la conversación, el contenido del documento con el que trabaja y las fotos adjuntas se envían al proveedor que elegiste o al servidor HTTPS que indicaste. Los proveedores de los modelos gratuitos de OpenRouter y del nivel gratuito de Gemini pueden usar lo que reciben para mejorar su IA. Si preguntas a la IA en una nota de voz, se envía el texto de la nota; el sonido grabado nunca se envía.</li>
         <li>
           <b>Solar Free</b> (si lo activas). El contenido de la conversación, el token de instalación de la app y la
           información de conexión (IP) van a Upstage. Upstage conserva la información de conexión, el token de instalación
@@ -577,9 +611,10 @@
         <li><b>Imprimir y compartir como PDF.</b> El PDF creado en el dispositivo se entrega a la impresora o aplicación que elijas.</li>
         <li><b>Escaneo de documentos (Android).</b> Las imágenes escaneadas y el texto reconocido se procesan en el dispositivo y no se envían. En Android la aplicación usa Google ML Kit. Desde la primera vez que usas el escaneo o el reconocimiento de texto, ML Kit envía a Google métricas de diagnóstico y de uso: información del dispositivo, nombre y versión de la aplicación, un identificador por instalación, rendimiento, tamaños de entrada y salida y códigos de error. En iOS no se envía nada.</li>
         <li><b>Comprobación de versiones nuevas.</b> Al abrirse el inicio (una vez por arranque) o cuando lo compruebas tú, iOS envía a Apple el identificador de la aplicación y el código de país del dispositivo. En Android la aplicación no envía nada por sí misma; responde Google Play en el dispositivo. Puedes desactivar el aviso del inicio en Ajustes.</li>
+        <li><b>Descargar los modelos de voz.</b> Solo cuando aceptas descargar los modelos de voz para una nota de voz, los archivos de los modelos se descargan de Hugging Face. Si Hugging Face no responde o entrega un archivo distinto del esperado, se descargan de la copia de IeumOffice en GitHub (<a href="https://github.com/pblsketch/ieumoffice-models" rel="noopener">github.com/pblsketch/ieumoffice-models</a>). Solo por Wi-Fi, salvo que lo desactives. La solicitud solo identifica la aplicación; no se envían grabaciones, texto ni cuentas. Como en cualquier descarga, esos servidores ven la dirección IP del dispositivo.</li>
       </ul>
       <h3>Lo que queda en el dispositivo y cómo borrarlo</h3>
-      <p>Los ajustes, las listas de archivos recientes, favoritos y carpetas vinculadas, las posiciones de lectura, las copias de recuperación, hasta 20 copias de seguridad de originales HWP, los ajustes de IA y las imágenes creadas por la IA, los archivos temporales y las vistas previas quedan en el almacenamiento privado de la aplicación. Las claves de API se cifran (AES-256-GCM) con una clave protegida por Android Keystore o el llavero de iOS. Las copias de recuperación, los archivos temporales, las copias de seguridad y los resultados de IA se pueden borrar en los ajustes; al desinstalar la aplicación se borra todo lo que hay en su almacenamiento privado.</p>
+      <p>Los ajustes, las listas de archivos recientes, favoritos y carpetas vinculadas, las posiciones de lectura, las copias de recuperación, hasta 20 copias de seguridad de originales HWP, los ajustes de IA y las imágenes creadas por la IA, los archivos temporales y las vistas previas quedan en el almacenamiento privado de la aplicación. Las claves de API se cifran (AES-256-GCM) con una clave protegida por Android Keystore o el llavero de iOS. Si usas las notas de voz, las grabaciones, las copias de los archivos de audio que abres y su texto hasta que guardas la nota, una copia de la nota mientras está abierta o hasta que su archivo se termina de escribir, y los modelos de voz que descargaste quedan en <code>voice/</code>, dentro del almacenamiento privado de la aplicación. Una grabación que no has guardado se queda hasta que la borres o desinstales la aplicación. Esa carpeta queda fuera de las copias de seguridad del dispositivo. No se guarda nada que permita reconocer una voz. Las copias de recuperación, los archivos temporales, las copias de seguridad y los resultados de IA se pueden borrar en los ajustes; al desinstalar la aplicación se borra todo lo que hay en su almacenamiento privado.</p>
       <p class="note">La lista completa para móviles está en «IeumOffice Mobile», en PRIVACY.md.</p>
 
       <h2 id="ask">El asistente de preguntas de este sitio</h2>
