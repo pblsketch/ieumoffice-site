@@ -72,7 +72,7 @@
       <p class="meta langs"><a href="/privacy.html" hreflang="ko" lang="ko">한국어</a> · <a href="/en/privacy.html" hreflang="en" lang="en" aria-current="page">English</a> · <a href="/ja/privacy.html" hreflang="ja" lang="ja">日本語</a> · <a href="/zh-tw/privacy.html" hreflang="zh-TW" lang="zh-TW">繁體中文</a> · <a href="/es/privacy.html" hreflang="es" lang="es">Español</a></p>
       <h1>IeumOffice Privacy Policy</h1>
       <p class="meta">
-        Last updated: December 18, 2026 · <a href="#articles">Policy by article</a> · Complete list of data flows:
+        Last updated: December 23, 2026 · <a href="#articles">Policy by article</a> · Complete list of data flows:
         <a href="https://github.com/pblsketch/ieumoffice/blob/main/PRIVACY.md" rel="noopener">PRIVACY.md</a>
       </p>
       <p class="note">
@@ -114,7 +114,7 @@
           </li>
           <li>
             When you use AI features, document content is sent directly from your PC, under your own account, to the
-            AI service you chose (Anthropic's Claude, OpenAI's ChatGPT or Codex, the provider of an API key you
+            AI service you chose (Anthropic's Claude, OpenAI's ChatGPT or Codex, Google's Antigravity, the provider of an API key you
             entered, and so on). This transfer happens under your own agreement with that company, and the operator
             cannot receive or see it. Parts of a document you hid from AI are not sent.
           </li>
@@ -272,7 +272,7 @@
           </li>
           <li>
             AI features run on the AI company account you connected yourself and follow that company's age limits
-            (for example, Anthropic's Claude is for users 18 and older). When you hand a document with student
+            (for example, Anthropic's Claude and Google's Antigravity are for users 18 and older). When you hand a document with student
             information to AI, we recommend hiding names and other identifying details with Hide from AI, or
             deleting them, first.
           </li>
@@ -323,9 +323,11 @@
           Changed on December 18, 2026, effective the same day: the policy now states what the mobile app's version check and
           Android document scan send, and Article 5 says "your own device" instead of "your own account".
           Also on that day: the policy now states what Solar Free in the mobile app sends and who may use Solar Free (people aged 14 or over).
-          Changed on YYYY-MM-DD, effective the same day: the policy now covers voice notes (recording and writing down
+          Changed on December 23, 2026, effective the same day: the policy now covers voice notes (recording and writing down
           on the device, downloading the speech models, and the microphone). This applies from the version that has
-          voice notes.
+          voice notes. Also on that day: the policy now states what goes to Google Antigravity and to the AI in the image editor,
+          and covers [Book] scanning and the camera permission in the mobile app, and the scans in progress and AI conversations
+          kept on the device. The image editor, [Book] scanning and scans in progress apply from the version that has them.
         </p>
       </section>
 
@@ -339,11 +341,17 @@
         <li>
           <b>AI chat.</b> What you typed, the document content the request works on, the files and images you
           attached, skills (the text of those you pick or the AI uses, and the title and description of those the AI
-          may use on its own), and the conversation are sent to the AI provider (your Claude or ChatGPT subscription,
+          may use on its own), and the conversation are sent to the AI provider (your Claude, ChatGPT or Google Antigravity subscription,
           an API-key provider you chose, or a free connection through OpenRouter or Google). Each request goes
           directly under your own account. If you ask the AI beside a voice note, attach the note in another AI panel,
           or the home AI finds and reads it among your files, the note's text goes the same way. Another AI program
           you connected to the app can also read the text of a note that is open. The recorded sound is never sent.
+        </li>
+        <li>
+          <b>Google Antigravity</b> (if you connect it). When you use Antigravity in the AI panel or Agent Mode, what you typed, the open document's content or the project files the work uses, the files and images you attached, and the conversation go to Google under your own Google account. The app only runs Google's own program installed on your PC and does not read its sign-in. Under <a href="https://antigravity.google/terms/" rel="noopener">Google's Antigravity terms</a>, Google employees and contractors may see what you send, and Google may use it to improve its products and machine-learning technologies. You can change the improvement choice in Antigravity's settings. Do not send confidential material. Antigravity is for people aged 18 and over. When a picture is made through Antigravity, its description and the reference pictures passed along go to Google, and the temporary folder the app made for it is deleted when the picture is done.
+        </li>
+        <li>
+          <b>AI in the image editor.</b> When you send a message in the image editor's AI panel, a copy of the picture open at that moment, shrunk to about 1.1 megapixels and without camera and place data, goes to the AI you chose, with what you typed, the picture's size, and the texts and shapes you put on it. No copy is sent when the model you chose cannot read pictures. When the AI repaints part of a picture, that part and what surrounds it go, without camera data, to the provider that makes the picture (OpenAI, Google, or the provider whose key you entered). The feature that finds faces in a photo to cover them finds them on your PC and does not send the photo.
         </li>
         <li>
           <b>Solar Free</b> (if you turn it on). Your conversation, the app's install token and your connection
@@ -443,7 +451,7 @@
           <b>The AI provider you chose</b>, only when you hand a document opened from Drive to the AI,
           attach a Drive file to the AI panel, or let the AI search and read the files you chose: the list of
           files found and the text read go to that chat's AI provider. That is the one you picked:
-          Anthropic (Claude), OpenAI (ChatGPT or Codex), or the provider of an API key you entered. It goes
+          Anthropic (Claude), OpenAI (ChatGPT or Codex), Google (Antigravity), or the provider of an API key you entered. It goes
           directly from your PC under your account. Parts you hid with Hide from AI stay hidden.
         </li>
         <li>
@@ -598,6 +606,13 @@
         and telling the speakers apart (NVIDIA Nemotron 3 Diarization) happen on the device, and the app sends the
         sound and the text nowhere by itself. What leaves when you ask AI or share a note is listed below.
       </p>
+      <p>
+        Document Scan uses the camera. On Android, [Document] uses Google's own scanning screen, so the app does not ask for the
+        camera permission. [Book] on Android uses the app's own camera screen, and the app asks for the camera permission only the
+        first time you use it. On iOS, iOS asks for the camera permission the first time you scan. Splitting open spreads,
+        flattening curved pages and removing fingers happen on the device, and the photos, the processed pages and the
+        recognized text are not sent.
+      </p>
       <h3>What leaves your device</h3>
       <p>
         AI is off at first, and while it is off the app makes no AI or search requests. Data leaves only in the
@@ -636,7 +651,7 @@
         <li>
           <b>Print and Share as PDF.</b> A PDF made on the device is handed to the printer or app you choose.
         </li>
-        <li><b>Document Scan (Android).</b> Scanned pictures and recognized text are processed on the device and are not sent. On Android the app uses Google ML Kit. From the first time you use Document Scan or text recognition, ML Kit sends diagnostic and usage metrics to Google: device information, the app's name and version, a per-installation identifier, performance, input and output sizes, and error codes. On iOS nothing is sent.</li>
+        <li><b>Document Scan (Android).</b> Scanned pictures and recognized text are processed on the device and are not sent. On Android the app uses Google ML Kit for [Document] scanning and for text recognition (including pages taken with [Book]). From the first time you use either, ML Kit sends diagnostic and usage metrics to Google: device information, the app's name and version, a per-installation identifier, performance, input and output sizes, and error codes. On iOS nothing is sent.</li>
         <li><b>New version check.</b> When the home opens (once per app start) or when you check yourself, iOS sends the app's identifier and the device's country code to Apple. On Android the app itself sends nothing; Google Play on the device answers. You can turn the notice on the home off in Settings.</li>
         <li><b>Downloading the speech models.</b> Only when you agree to download the speech models for a voice note, the model files are downloaded from Hugging Face. If Hugging Face does not answer or gives a file other than the expected one, they come from IeumOffice's copy on GitHub (<a href="https://github.com/pblsketch/ieumoffice-models" rel="noopener">github.com/pblsketch/ieumoffice-models</a>). Over Wi-Fi only, unless you turn that off. The request names only the app; no recording, text or account is sent. As with any download, those servers see your device's IP address.</li>
         <li><b>Sharing a voice note.</b> When you press Share in a voice note, the app hands the document you chose, or a copy of the note, to the device's share sheet, and it goes to the app or person you pick. At first only the text is chosen. For a note that has no text yet, and for Send to computer, the sound is chosen; you can change this before sending. Share in the home's list hands over the note file as it is, with its sound and memos, so the app asks first.</li>
@@ -653,6 +668,20 @@
         out of device backups. Nothing by which a voice could be recognized is stored.
         You can delete recovery copies, temporary files, backups and AI
         results in the app's settings, and removing the app removes everything in its private storage.
+      </p>
+      <p>
+        Your conversations with the AI are kept for each document in <code>ai-chats/</code> in the app's private storage, so you can
+        go on later: what you and the AI wrote, the text you had selected for a question, and the names of the steps the AI took,
+        for the last 100 documents. Photos you attached and what the AI's tools read are not kept, and nothing is kept for a
+        document opened with a password, a distribution document, or a new document you have not saved yet. The folder is left
+        out of device backups. Starting a new chat, or deleting the file in the app, deletes that document's conversation, and
+        Settings → Storage and backups deletes all of them. When you go on with a conversation, it is sent to the AI you use.
+      </p>
+      <p>
+        The original photos you take or import in Document Scan, the page edit settings, the processed pages and the recognized
+        text are kept in <code>scan-drafts/</code> in the app's private storage so you can go on later. They never leave the device
+        and are left out of device backups. You can delete them one by one, or all at once in Settings → Storage and backups. Scans taken
+        to add pages to an open PDF are deleted when you close that screen and when the app starts.
       </p>
       <p class="note">
         The complete list for mobile is under "IeumOffice Mobile" in PRIVACY.md.
