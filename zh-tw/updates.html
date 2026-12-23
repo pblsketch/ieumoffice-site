@@ -61,6 +61,63 @@
 
       <!-- Newest first. Each release adds one <article> at the top (see the site README, "after releasing a new version"). -->
 
+      <article class="release" id="v0.14.4">
+        <p class="release-meta"><b>0.14.4</b><time datetime="2026-12-23">2026 年 12 月 23 日</time></p>
+        <div class="split-head">
+          <h2>錄音後依說話者整理成文字，<br />照片用新的圖片編輯器修改</h2>
+          <p>
+            新增錄音筆記：錄下會議或對話後，會依說話者整理成文字。轉成文字的過程在電腦內完成。也新增了可以開啟並修改照片的圖片編輯器。還能在 PDF 中尋找並刪除個人資訊，以及逐張編輯 HTML 投影片。
+          </p>
+        </div>
+        <figure class="window window-flat new-shot">
+          <img src="/shots/voice-note-0144-1600.webp" srcset="/shots/voice-note-0144-1600.webp 1600w, /shots/voice-note-0144-2880.webp 2880w" sizes="(min-width: 1230px) 1180px, 96vw" alt="在錄音筆記開啟書展營運會議的畫面。左側「3 位說話者」列出三個人的名字與各自說話的時間，下方「標記和備忘」有「2 樓集中放體驗攤位」等備忘與標記，並附上時間。右側是依說話者分段的文字，每段旁邊都有時間，正在播放的字詞以藍色顯示。最下方的播放列用三種顏色標出每個人說話的時段（韓文介面）。" loading="lazy" />
+        </figure>
+        <p class="new-caption"><b>錄音後依說話者整理成文字</b> 在首頁選擇錄音筆記開始錄音，或開啟手邊的音訊檔。內容會依說話者分開整理成文字，按一下段落旁的時間，就從那裡開始播放。開啟其他文件，或應用程式意外關閉時，錄音仍會繼續。可以匯出成韓文、Word、Markdown 與字幕檔。語音辨識模型（約 500 MB）只在第一次使用時下載一次。姓名、數字與多人同時說話的地方可能會出錯，請重聽後修正。</p>
+        <div class="new-pair">
+          <figure>
+            <div class="window window-flat">
+              <img src="/shots/image-faces-0144-1600.webp" srcset="/shots/image-faces-0144-1600.webp 1600w, /shots/image-faces-0144-2880.webp 2880w" sizes="(min-width: 1230px) 580px, 96vw" alt="在圖片編輯器開啟書展插圖並開啟「遮住臉部」的畫面。站在書架前的六個人，臉部都用貓、花、笑臉、兔子和熊的貼圖遮住了。右側「遮住臉部」窗格在馬賽克、模糊、貼圖中選了貼圖，並顯示「已遮蓋 6 處，未遮蓋 0 處」，以及儲存前請檢查是否有遺漏臉部的提醒（韓文介面）。" loading="lazy" />
+            </div>
+            <figcaption><b>開啟照片當場修改</b> 在分頁中裁切、調整色彩、移除背景，並加上文字與箭頭。[遮住臉部] 會找出照片中的臉部，用馬賽克或貼圖遮住。臉部在電腦內尋找，不會為此傳送照片。可能會有漏掉的臉部，儲存前請先確認。</figcaption>
+          </figure>
+          <figure>
+            <div class="window window-flat">
+              <img src="/shots/pdf-pii-0144-1600.webp" srcset="/shots/pdf-pii-0144-1600.webp 1600w, /shots/pdf-pii-0144-2880.webp 2880w" sizes="(min-width: 1230px) 580px, 96vw" alt="在 PDF 工具用「塗黑個人資訊」檢查一份活動志工報名名單 PDF 的畫面。結果顯示「2 頁中有 36 處」，下方表格列出頁碼、種類、值與備註，姓名、居民登錄號碼、電話、電子郵件、地址與帳號都只露出一部分，例如「880412-*******」。每一列都已勾選，姓名與地址標有「需要確認」（韓文介面）。" loading="lazy" />
+            </div>
+            <figcaption><b>在 PDF 中尋找並刪除個人資訊</b> PDF 工具的 [塗黑個人資訊] 會找出韓國居民登錄號碼、電話號碼、電子郵件、姓名、地址等，並列成表格。確認後，只刪除你保留勾選的項目，另存成新的 PDF，原始檔案保持不變。不使用 AI 與網路。一次處理一個檔案。掃描圖片中的文字等內容無法找出，請務必檢查產生的 PDF。</figcaption>
+          </figure>
+        </div>
+        <dl class="hwp-facts new-facts">
+          <div>
+            <dt>逐張編輯 HTML 投影片</dt>
+            <dd>在左側清單新增、複製、刪除投影片，或拖曳改變順序。可以寫主講者備忘稿，按 F5 從目前的投影片開始簡報。</dd>
+          </div>
+          <div>
+            <dt>在 PDF 上手寫</dt>
+            <dd>新增筆、手繪螢光筆、文字方塊與橡皮擦。已儲存在檔案中的手寫內容也能擦掉。</dd>
+          </div>
+          <div>
+            <dt>PDF 尋找與取代</dt>
+            <dd>按 Ctrl+H，逐一或一次全部取代文件中的文字。</dd>
+          </div>
+          <div>
+            <dt>韓文的分頁與列印</dt>
+            <dd>修改內文後，頁面會盡量在與 Hancom 韓文相同的位置分頁。列印時以文字而非圖片送出頁面，字跡更清晰。</dd>
+          </div>
+          <div>
+            <dt>以前修改並儲存過的 Excel 檔案</dt>
+            <dd>修正了修改儲存格並儲存後，公式結果可能停留在舊值的問題。以前用 IeumOffice 修改並儲存過的檔案，請用 Excel 開啟並儲存一次。</dd>
+          </div>
+          <div>
+            <dt>以前用塗黑區域遮蓋過的 PDF</dt>
+            <dd>如果曾在同一頁一次塗黑多處，或塗黑過有註解的位置，刪除的文字可能仍留在檔案中。0.14.4 已修正，請用原始檔案重新塗黑。</dd>
+          </div>
+        </dl>
+        <p class="credit">
+          <a href="https://github.com/pblsketch/ieumoffice/releases/tag/v0.14.4" rel="noopener">查看 0.14.4 的所有內容與修正</a>
+        </p>
+      </article>
+
       <article class="release" id="android">
         <p class="release-meta"><b>Android App</b><time datetime="2026-12-20">2026年12月20日</time></p>
         <div class="split-head">

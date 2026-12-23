@@ -16,6 +16,8 @@ export const FORMAT_COPY = {
     epub: ['EPUB', 'EPUB e-books', 'Open EPUB books to read, edit the text and save. Translate a book into another language and save the translation as its own file.', 'A book fair guide open in the EPUB editor'],
     diagram: ['Diagram', 'Diagram .drawio', 'Open draw.io files to edit flowcharts and layouts, and save them in the same format. Visio files (.vsdx) come in as new diagrams.', 'A sign-up process flowchart open in the diagram editor'],
     whiteboard: ['Whiteboard', 'Whiteboard .whiteboard', 'Place sticky notes, shapes, connectors, handwriting, tables and stickers on a paper-textured board. Put a PDF behind a page to mark it up, bring in Excalidraw files, and export to PNG, SVG or PDF.', 'A 2026 autumn alley book fair planning board open in the whiteboard editor'],
+    image: ['Image', 'Image .png .jpg .webp', 'Open photos and pictures to crop them, fix the colors, and add text and arrows. Find the faces in a photo and cover them with a mosaic or a sticker, then save as PNG, JPEG or WebP. GIF and BMP files open too.', 'A drawing of a book fair open in the image editor, with the faces covered by stickers'],
+    voice: ['Voice note', 'Voice note .voicenote', 'Record a meeting or a conversation, or open a sound file, and get the text split by speaker. The writing down happens on your own PC. Export to Hangul, Word, Markdown or a subtitle file.', 'A book fair planning meeting open in a voice note'],
   },
   ja: {
     home: ['ホーム', 'ホーム', '最近の文書やフォルダーを確認し、ファイル名や内容で検索します。新しい文書もここから作れます。', 'IeumOffice のホーム画面'],
@@ -30,6 +32,8 @@ export const FORMAT_COPY = {
     epub: ['EPUB', 'EPUB 電子書籍', 'EPUB の本を開いて読み、本文を直して保存します。別の言語に翻訳し、翻訳版のファイルとして保存できます。', 'EPUB エディターでブックフェアの案内冊子を開いた画面'],
     diagram: ['ダイアグラム', 'ダイアグラム .drawio', 'draw.io ファイルを開いてフローチャートや構成図を編集し、同じ形式のまま保存します。Visio ファイル（.vsdx）は新しいダイアグラムとして取り込みます。', 'ダイアグラムエディターで参加申込の処理フローを開いた画面'],
     whiteboard: ['ホワイトボード', 'ホワイトボード .whiteboard', '付箋メモ、図形、接続線、手書き、表、ステッカーを紙の質感のボード上に並べて整理します。PDF をページの背景に敷いて書き込んだり、Excalidraw ファイルを取り込んだりでき、画像（PNG・SVG）や PDF に書き出せます。', 'ホワイトボードエディターで 2026 秋の路地ブックフェア運営企画ボードを開いた画面'],
+    image: ['画像', '画像 .png .jpg .webp', '写真や画像を開いて切り抜き、色を直し、文字や矢印を入れます。写真の中の顔を探してモザイクやスタンプで隠し、PNG・JPEG・WebP で保存します。GIF と BMP も開けます。', '画像エディターでブックフェアのイラストを開き、顔をスタンプで隠した画面'],
+    voice: ['録音ノート', '録音ノート .voicenote', '会議や会話を録音するか音声ファイルを開くと、話した人を分けて文字にします。文字起こしは自分の PC の中で行います。ハングル・Word・Markdown・字幕ファイルに書き出せます。', '録音ノートでブックフェアの運営会議を開いた画面'],
   },
   'zh-TW': {
     home: ['首頁', '首頁', '查看最近的文件與資料夾，並依檔名和內容搜尋。新文件也從這裡建立。', 'IeumOffice 首頁畫面'],
@@ -44,6 +48,8 @@ export const FORMAT_COPY = {
     epub: ['EPUB', 'EPUB 電子書', '開啟 EPUB 書籍閱讀，修改內文後儲存。也能翻譯成其他語言，另存成譯本檔案。', '在 EPUB 編輯器中開啟書展導覽手冊的畫面'],
     diagram: ['圖表', '圖表 .drawio', '開啟 draw.io 檔案編輯流程圖或架構圖，並以相同格式儲存。Visio 檔案（.vsdx）會匯入成新的圖表。', '在圖表編輯器中開啟報名處理流程圖的畫面'],
     whiteboard: ['白板', '白板 .whiteboard', '在紙張質感的白板上擺放便利貼、圖形、連接線、手寫筆跡、表格與貼紙來整理想法。可以把 PDF 鋪成頁面背景直接標記，也能匯入 Excalidraw 檔案，並匯出成圖片（PNG、SVG）或 PDF。', '在白板編輯器中開啟 2026 秋季巷弄書展營運企劃白板的畫面'],
+    image: ['圖片', '圖片 .png .jpg .webp', '開啟照片與圖片，裁切、調整色彩，並加上文字與箭頭。找出照片中的臉部，用馬賽克或貼圖遮住，再儲存成 PNG、JPEG 或 WebP。也能開啟 GIF 與 BMP。', '在圖片編輯器開啟書展插圖並用貼圖遮住臉部的畫面'],
+    voice: ['錄音筆記', '錄音筆記 .voicenote', '錄下會議或對話，或開啟音訊檔，就會依說話者整理成文字。轉成文字的過程在自己的電腦內完成。可以匯出成韓文、Word、Markdown 與字幕檔。', '在錄音筆記開啟書展營運會議的畫面'],
   },
   es: {
     home: ['Inicio', 'Inicio', 'Consulta los documentos y carpetas recientes y busca por nombre de archivo o por contenido. Los documentos nuevos también se crean aquí.', 'La pantalla de inicio de IeumOffice'],
@@ -58,5 +64,7 @@ export const FORMAT_COPY = {
     epub: ['EPUB', 'Libros EPUB', 'Abre libros EPUB para leerlos, corrige el texto y guarda. Traduce un libro a otro idioma y guarda la traducción como un archivo aparte.', 'La guía de una feria del libro abierta en el editor de EPUB'],
     diagram: ['Diagrama', 'Diagrama .drawio', 'Abre archivos de draw.io para editar diagramas de flujo y esquemas, y guárdalos en el mismo formato. Los archivos de Visio (.vsdx) se importan como diagramas nuevos.', 'Un diagrama de flujo de inscripciones abierto en el editor de diagramas'],
     whiteboard: ['Pizarra', 'Pizarra .whiteboard', 'Coloca notas adhesivas, formas, conectores, trazos a mano, tablas y pegatinas sobre una pizarra con textura de papel. Pon un PDF como fondo de página para anotar encima, importa archivos de Excalidraw y exporta a PNG, SVG o PDF.', 'Un tablero de organización de la feria del libro abierto en el editor de pizarra'],
+    image: ['Imagen', 'Imagen .png .jpg .webp', 'Abre fotos e imágenes para recortarlas, corregir el color y añadir texto y flechas. Busca las caras de una foto y tápalas con un mosaico o una pegatina, y guarda en PNG, JPEG o WebP. También abre GIF y BMP.', 'Un dibujo de la feria del libro abierto en el editor de imágenes, con las caras tapadas con pegatinas'],
+    voice: ['Nota de voz', 'Nota de voz .voicenote', 'Graba una reunión o una conversación, o abre un archivo de sonido, y obtén el texto separado por hablante. La transcripción se hace en tu propio PC. Se exporta a Hangul, Word, Markdown o un archivo de subtítulos.', 'Una reunión para organizar la feria del libro abierta en una nota de voz'],
   },
 }

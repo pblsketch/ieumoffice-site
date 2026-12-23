@@ -61,6 +61,63 @@
 
       <!-- Newest first. Each release adds one <article> at the top (README "after releasing a new version"). -->
 
+      <article class="release" id="v0.14.4">
+        <p class="release-meta"><b>0.14.4</b><time datetime="2026-12-23">2026年12月23日</time></p>
+        <div class="split-head">
+          <h2>録音すると誰が話したかを分けて文字に、<br />写真は新しい画像エディターで</h2>
+          <p>
+            会議や会話を録音すると、誰が何を話したかを分けて文字にする録音ノートが加わりました。文字起こしは PC の中で行います。写真を開いて直す画像エディターも新しくできました。PDF から個人情報を探して消したり、HTML スライドを 1 枚ずつ編集したりもできます。
+          </p>
+        </div>
+        <figure class="window window-flat new-shot">
+          <img src="/shots/voice-note-0144-1600.webp" srcset="/shots/voice-note-0144-1600.webp 1600w, /shots/voice-note-0144-2880.webp 2880w" sizes="(min-width: 1230px) 1180px, 96vw" alt="録音ノートでブックフェアの運営会議を開いた画面。左の「話者 3 人」に 3 人の名前とそれぞれが話した時間があり、その下の「マークとメモ」に「2 階は体験ブースを集める」などのメモとマークが時刻付きで並んでいます。右には話した人ごとに分かれた文章が時刻とともに続き、再生中の言葉が青く表示されています。下の再生バーには、3 人が話した時間が別々の色で描かれています（韓国語表示）。" loading="lazy" />
+        </figure>
+        <p class="new-caption"><b>録音すると誰が話したかを分けて文字に</b> ホームで録音ノートを選んで録音するか、手元の音声ファイルを開きます。話した人を分けて文字にし、段落の横の時刻を押すとそこから再生します。ほかの文書を開いても、アプリが突然終了しても、録音は続きます。ハングル、Word、Markdown、字幕ファイルに書き出せます。音声認識モデル（約 500MB）は、初めて使うときに一度だけダウンロードします。名前や数字、声が重なった部分は間違うことがあるので、聞き直して直してください。</p>
+        <div class="new-pair">
+          <figure>
+            <div class="window window-flat">
+              <img src="/shots/image-faces-0144-1600.webp" srcset="/shots/image-faces-0144-1600.webp 1600w, /shots/image-faces-0144-2880.webp 2880w" sizes="(min-width: 1230px) 580px, 96vw" alt="画像エディターでブックフェアのイラストを開き、「顔を隠す」をオンにした画面。本棚の前に並ぶ 6 人の顔が、猫、花、笑顔、うさぎ、くまのスタンプで隠れています。右の「顔を隠す」パネルではモザイク、ぼかし、スタンプのうちスタンプが選ばれ、「隠す 6 か所、そのまま 0 か所」という表示と、見逃した顔がないか保存前に確認するよう促す案内が見えます（韓国語表示）。" loading="lazy" />
+            </div>
+            <figcaption><b>写真を開いてその場で直す</b> 切り抜き、色の補正、背景の削除、文字や矢印の追加をタブの中で行います。[顔を隠す] は写真の中の顔を探し、モザイクやスタンプで隠します。顔は PC の中で探し、そのために写真を送ることはありません。見落とした顔があることもあるので、保存する前に確認してください。</figcaption>
+          </figure>
+          <figure>
+            <div class="window window-flat">
+              <img src="/shots/pdf-pii-0144-1600.webp" srcset="/shots/pdf-pii-0144-1600.webp 1600w, /shots/pdf-pii-0144-2880.webp 2880w" sizes="(min-width: 1230px) 580px, 96vw" alt="PDF ツールの「個人情報を墨消し」で、イベント補助スタッフの受付名簿の PDF 1 つを調べた画面。「2 ページに 36 か所」という結果の下の表に、ページ、種類、値、備考が並び、名前、住民登録番号、電話、メール、住所、口座番号が「880412-*******」のように一部だけ見える形で載っています。すべての行にチェックが付き、名前と住所には「要確認」の印があります（韓国語表示）。" loading="lazy" />
+            </div>
+            <figcaption><b>PDF から個人情報を探して消す</b> PDF ツールの [個人情報を墨消し] が、韓国の住民登録番号、電話番号、メールアドレス、氏名、住所などを探して表に示します。確認して残したものだけを消した新しい PDF を作り、元のファイルはそのまま残します。AI もインターネットも使いません。一度に 1 ファイルずつ処理します。スキャンした画像の中の文字のように見つけられないものもあるので、できた PDF を必ず確認してください。</figcaption>
+          </figure>
+        </div>
+        <dl class="hwp-facts new-facts">
+          <div>
+            <dt>HTML スライドを 1 枚ずつ</dt>
+            <dd>左の一覧でスライドを追加、複製、削除し、ドラッグで順番を変えます。発表者ノートを書き、F5 で今のスライドから発表します。</dd>
+          </div>
+          <div>
+            <dt>PDF に手で書く</dt>
+            <dd>ペン、手書き蛍光ペン、テキストボックス、消しゴムが加わりました。保存済みの手書きも消せます。</dd>
+          </div>
+          <div>
+            <dt>PDF の検索と置換</dt>
+            <dd>Ctrl+H で文書の文字を 1 つずつ、またはまとめて置き換えます。</dd>
+          </div>
+          <div>
+            <dt>ハングルの改ページと印刷</dt>
+            <dd>本文を直した後のページが、Hancom ハングルと同じ位置で分かれるように合わせました。印刷ではページを画像ではなく文字として送るので、文字がはっきりします。</dd>
+          </div>
+          <div>
+            <dt>以前に編集して保存した Excel ファイル</dt>
+            <dd>セルを直して保存すると、数式の結果が古い値のまま残ることがある問題を直しました。以前に IeumOffice で編集して保存したファイルは、Excel で開いて一度保存してください。</dd>
+          </div>
+          <div>
+            <dt>以前に墨消し領域で隠した PDF</dt>
+            <dd>1 ページの複数箇所を一度に隠した場合や、メモのある場所を隠した場合、消した文字がファイルに残っていることがあります。0.14.4 で直したので、元のファイルからもう一度墨消ししてください。</dd>
+          </div>
+        </dl>
+        <p class="credit">
+          <a href="https://github.com/pblsketch/ieumoffice/releases/tag/v0.14.4" rel="noopener">0.14.4 の修正をすべて見る</a>
+        </p>
+      </article>
+
       <article class="release" id="android">
         <p class="release-meta"><b>Android アプリ</b><time datetime="2026-12-20">2026年12月20日</time></p>
         <div class="split-head">
