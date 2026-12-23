@@ -335,6 +335,7 @@
           [Libro] y el permiso de cámara de la aplicación móvil, y los escaneos en curso y las conversaciones con la IA que quedan
           en el dispositivo. Lo relativo al editor de imágenes, al escaneo [Libro] y a los escaneos en curso se aplica desde la
           versión que los incluye.
+          La sección de Google Drive indica además dónde se desactiva el entrenamiento de modelos en Antigravity.
         </p>
       </section>
 
@@ -482,6 +483,11 @@
           cuentas de IA que usas con archivos de Drive, y te muestra dónde se desactiva (en Claude, Configuración →
           Privacidad; en ChatGPT y Codex, Configuración → Controles de datos → «Mejorar el modelo para todos»).
           Hasta que lo confirmes no puedes conectar, elegir archivos ni pasar archivos de Drive a la IA.
+        </li>
+        <li>
+          Si usas Antigravity con archivos de Drive, desactiva «Enable Telemetry» en Settings → Account de la aplicación
+          Antigravity. En Antigravity CLI es la misma opción, en <code>/config</code>. Algunos modelos de terceros solo
+          funcionan con ella activada; no uses archivos de Drive con esos modelos.
         </li>
         <li>
           Las API de Anthropic y OpenAI (proveedores con clave) no usan por defecto para entrenar lo que reciben por

@@ -328,6 +328,7 @@
           voice notes. Also on that day: the policy now states what goes to Google Antigravity and to the AI in the image editor,
           and covers [Book] scanning and the camera permission in the mobile app, and the scans in progress and AI conversations
           kept on the device. The image editor, [Book] scanning and scans in progress apply from the version that has them.
+          The Google Drive section now also says where to turn off model training in Antigravity.
         </p>
       </section>
 
@@ -469,6 +470,11 @@
           accounts you use with Drive files, and shows where to turn it off (Claude: Settings → Privacy;
           ChatGPT and Codex: Settings → Data controls → "Improve the model for everyone"). Until you
           confirm, you cannot connect, choose files, or hand Drive files to the AI.
+        </li>
+        <li>
+          If you use Antigravity with Drive files, turn off "Enable Telemetry" in the Antigravity app under Settings →
+          Account. In the Antigravity CLI it is the same item under <code>/config</code>. Some third-party models work only
+          while it is on; do not use Drive files with those models.
         </li>
         <li>
           The Anthropic and OpenAI APIs (key providers) do not use API inputs for training by default.
