@@ -453,11 +453,8 @@ function fillStats(strip, data) {
     '[data-stat-android]': 'androidInstalls',
     '[data-stat-stars]': 'stars',
   }
-  // Mobile store items stay hidden while 0 (e.g. Android in testing) and appear once reports arrive.
+  // Mobile store items stay hidden while 0 and appear once store reports arrive.
   const hideWhenZero = new Set(['iosInstalls', 'androidInstalls'])
-  // Google Play reports installs several days late, so the first days after the 2026-12-20 launch
-  // would show only the closed-test installs. The item opens by itself on this date.
-  const showFrom = { androidInstalls: Date.parse('2026-12-26T00:00:00+09:00') }
   let filled = 0
   for (const [sel, key] of Object.entries(pick)) {
     const el = document.querySelector(sel)
@@ -465,7 +462,7 @@ function fillStats(strip, data) {
     const value = data[key]
     const hasValue = typeof value === 'number' && value >= 0
     if (hideWhenZero.has(key)) {
-      const visible = hasValue && value > 0 && Date.now() >= (showFrom[key] ?? 0)
+      const visible = hasValue && value > 0
       if (el.parentElement) el.parentElement.hidden = !visible
       if (!visible) continue
     }
