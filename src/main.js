@@ -453,16 +453,17 @@ function fillStats(strip, data) {
     '[data-stat-android]': 'androidInstalls',
     '[data-stat-stars]': 'stars',
   }
-  // Mobile store items stay hidden while 0 and appear once store reports arrive.
-  const hideWhenZero = new Set(['iosInstalls', 'androidInstalls'])
+  // Mobile store items stay hidden until post-launch store reports arrive
+  // (Android holds at 23 closed-test installs until Google Play's delayed CSV includes the launch).
+  const minVisible = { iosInstalls: 1, androidInstalls: 100 }
   let filled = 0
   for (const [sel, key] of Object.entries(pick)) {
     const el = document.querySelector(sel)
     if (!el) continue
     const value = data[key]
     const hasValue = typeof value === 'number' && value >= 0
-    if (hideWhenZero.has(key)) {
-      const visible = hasValue && value > 0
+    if (key in minVisible) {
+      const visible = hasValue && value >= minVisible[key]
       if (el.parentElement) el.parentElement.hidden = !visible
       if (!visible) continue
     }
