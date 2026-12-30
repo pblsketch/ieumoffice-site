@@ -61,6 +61,63 @@
 
       <!-- Newest first. Each release adds one <article> at the top (README "after releasing a new version"). -->
 
+      <article class="release" id="v0.14.5">
+        <p class="release-meta"><b>0.14.5</b><time datetime="2026-12-31">2026年12月31日</time></p>
+        <div class="split-head">
+          <h2>日付が変わったら、複数の文書をまとめて。<br />スライドはビデオにも</h2>
+          <p>
+            イベントの日付や場所が変わったとき、複数の文書に残った古い内容を探してまとめて直す、プロジェクトタブができました。スライドには SmartArt、新しいグラフとアニメーション、ビデオへの書き出しが加わりました。ハングル文書の表も編集しやすくなりました。Excel とハングルの文書でデータが失われることがある問題も直したので、アップデートしてください。
+          </p>
+        </div>
+        <figure class="window window-flat new-shot">
+          <img src="/shots/project-align-0145-1600.webp" srcset="/shots/project-align-0145-1600.webp 1600w, /shots/project-align-0145-2880.webp 2880w" sizes="(min-width: 1230px) 1180px, 96vw" alt="プロジェクトタブでブックフェアの文書を開いた画面。「共通の内容」に日付、場所、参加費があり、日付を変えたあと、文書ごとに古い日付が何に変わるかが並んでいます。下にそろえるボタンがあります（韓国語表示）。" loading="lazy" />
+        </figure>
+        <p class="new-caption"><b>日付が変わったら、複数の文書をまとめて</b> 同じ仕事で使う文書を 1 つのフォルダーに集め、ホームの [プロジェクト] から開きます。文書に共通する日付、時刻、金額、場所を「共通の内容」に入れておき、値を変えると、古い内容が残っている箇所を文書ごとに表示します。確認して [そろえる] ボタンを押すと、その部分の文字だけが変わります。「3月13日」と「2027-03-13」のように書き方が違っていても見つけます。ここまでは AI を使いません。AI を接続していれば、新しい文書をいくつか任せたり、今ある文書の修正を頼んだりもできます。どの文書をどうするかを先に示し、[開始] を押すまで何も変えません。直した文書は 1 つずつ元に戻せます。</p>
+        <div class="new-pair">
+          <figure>
+            <div class="window window-flat">
+              <img src="/shots/slides-smartart-0145-1600.webp" srcset="/shots/slides-smartart-0145-1600.webp 1600w, /shots/slides-smartart-0145-2880.webp 2880w" sizes="(min-width: 1230px) 580px, 96vw" alt="スライドの編集画面で、手順を表す SmartArt を選んだところ。上の SmartArt のデザインタブにレイアウトと色の一覧があります（韓国語表示）。" loading="lazy" />
+            </div>
+            <figcaption><b>箇条書きを図に、数字をグラフに</b> テキストボックスに書いた箇条書きを [SmartArt に変換] で手順の図や組織図などに変えます。グラフは 13 種類から 53 種類に、再生できるアニメーションは 18 種類から 95 種類に増えました。画像の色を直したり、表に線を引いてセルを分けたりもできます。</figcaption>
+          </figure>
+          <figure>
+            <div class="window window-flat">
+              <img src="/shots/hwp-table-0145-1600.webp" srcset="/shots/hwp-table-0145-1600.webp 1600w, /shots/hwp-table-0145-2880.webp 2880w" sizes="(min-width: 1230px) 580px, 96vw" alt="ハングルエディターで申込書の表を編集している画面。表の右クリックメニューに、行と列の挿入、セルの分割、表の反転があります（韓国語表示）。" loading="lazy" />
+            </div>
+            <figcaption><b>ハングル文書の表</b> 行や列を追加、削除しても、外枠と結合したセルはそのまま残ります。セルをコピーして貼り付けると、文字の間隔、画像、脚注も一緒に移ります。セルの罫線と背景、表の作成、セルの分割のウィンドウを新しくし、表を右クリックすると表のメニューが出ます。</figcaption>
+          </figure>
+        </div>
+        <dl class="hwp-facts new-facts">
+          <div>
+            <dt>スライドをビデオに</dt>
+            <dd>ファイルメニューの [ビデオとしてエクスポート] で、アニメーション、音、録音した説明の入った MP4 を作ります。発表中にペンで書いたものをスライドに残すこともできます。</dd>
+          </div>
+          <div>
+            <dt>2 つの発表資料を比較</dt>
+            <dd>校閲タブの [比較] が 2 つのファイルの違いを示します。必要なものだけを選んで取り込めます。</dd>
+          </div>
+          <div>
+            <dt>PDF をハングル文書に</dt>
+            <dd>PDF の表が、ハングル文書でも表として入ります。以前は単語ごとのテキストボックスに分かれていました。</dd>
+          </div>
+          <div>
+            <dt>録音しながら書く</dt>
+            <dd>広いノートに書いたメモが、文字起こしの中のその時刻の位置に表示されます。書き起こしを Excel やテキストファイルにもできます。</dd>
+          </div>
+          <div>
+            <dt>元に戻してから保存した大きな Excel ファイル</dt>
+            <dd>値の入ったセルが 5 万個を超えるファイルで、列の書式変更や行の削除を元に戻してから保存すると、値が消えることがある問題を直しました。0.14.4 以前でそのように保存したファイルは、空になったセルがないか確認してください。</dd>
+          </div>
+          <div>
+            <dt>変更履歴を使ったハングル文書</dt>
+            <dd>変更履歴を記録しながら消した文字が再び表示され、保存すると本文に残る問題を直しました。以前に IeumOffice で編集して保存した文書は、消した文字が残っていないか確認してください。</dd>
+          </div>
+        </dl>
+        <p class="credit">
+          <a href="https://github.com/pblsketch/ieumoffice/releases/tag/v0.14.5" rel="noopener">0.14.5 の修正をすべて見る</a>
+        </p>
+      </article>
+
       <article class="release" id="v0.14.4">
         <p class="release-meta"><b>0.14.4</b><time datetime="2026-12-23">2026年12月23日</time></p>
         <div class="split-head">

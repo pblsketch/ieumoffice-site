@@ -61,6 +61,63 @@
 
       <!-- Newest first. Each release adds one <article> at the top (see the site README, "after releasing a new version"). -->
 
+      <article class="release" id="v0.14.5">
+        <p class="release-meta"><b>0.14.5</b><time datetime="2026-12-31">2026 年 12 月 31 日</time></p>
+        <div class="split-head">
+          <h2>日期改了，多份文件一次改好，<br />投影片也能做成影片</h2>
+          <p>
+            活動的日期或地點變更時，新的專案分頁會找出多份文件中留下的舊內容，一次改好。投影片編輯器新增了 SmartArt、更多圖表與動畫，以及匯出影片。韓文文件的表格也更好編輯。這一版還修正了 Excel 與韓文文件可能遺失資料的問題，請更新。
+          </p>
+        </div>
+        <figure class="window window-flat new-shot">
+          <img src="/shots/project-align-0145-1600.webp" srcset="/shots/project-align-0145-1600.webp 1600w, /shots/project-align-0145-2880.webp 2880w" sizes="(min-width: 1230px) 1180px, 96vw" alt="在專案分頁開啟書展文件的畫面。「共用內容」列出活動日期、地點與報名費；修改日期後，逐一顯示各文件中的舊日期會改成什麼，下方有統一按鈕（韓文介面）。" loading="lazy" />
+        </figure>
+        <p class="new-caption"><b>日期改了，多份文件一次改好</b> 把同一件工作的文件放在一個資料夾，從首頁的 [專案] 開啟。先把各文件共同的日期、時間、金額和地點放進「共用內容」，之後修改其中一項，就會列出每份文件中還留著舊內容的位置。確認後按下 [統一]，只會改動那些文字。即使寫法不同，例如「3月13日」和「2027-03-13」，也找得到。以上都不使用 AI。如果已連結 AI，還可以請它撰寫多份新文件，或修改現有的文件。它會先說明要怎麼處理哪些文件，按下 [開始] 之前不會做任何更動。改過的文件可以逐份還原。</p>
+        <div class="new-pair">
+          <figure>
+            <div class="window window-flat">
+              <img src="/shots/slides-smartart-0145-1600.webp" srcset="/shots/slides-smartart-0145-1600.webp 1600w, /shots/slides-smartart-0145-2880.webp 2880w" sizes="(min-width: 1230px) 580px, 96vw" alt="在投影片編輯器選取一個步驟圖（SmartArt）的畫面。上方的 SmartArt 設計分頁有版面配置與色彩清單（韓文介面）。" loading="lazy" />
+            </div>
+            <figcaption><b>把清單變成圖，把數字變成圖表</b> 用 [轉換成 SmartArt] 可以把文字方塊裡的清單變成流程圖或組織圖等圖形。圖表從 13 種增加到 53 種，可播放的動畫從 18 種增加到 95 種。還能調整圖片色彩，或在表格上畫線來分割儲存格。</figcaption>
+          </figure>
+          <figure>
+            <div class="window window-flat">
+              <img src="/shots/hwp-table-0145-1600.webp" srcset="/shots/hwp-table-0145-1600.webp 1600w, /shots/hwp-table-0145-2880.webp 2880w" sizes="(min-width: 1230px) 580px, 96vw" alt="在韓文編輯器修改申請書表格的畫面。在表格上按右鍵的選單中，有插入列與欄、分割儲存格和翻轉表格（韓文介面）。" loading="lazy" />
+            </div>
+            <figcaption><b>韓文文件的表格</b> 新增或刪除列與欄後，外框與合併的儲存格都會保持原樣。複製並貼上儲存格時，字距、圖片和註腳也會一起帶過去。新增了儲存格框線與背景、建立表格、分割儲存格的視窗；在表格上按右鍵會出現表格選單。</figcaption>
+          </figure>
+        </div>
+        <dl class="hwp-facts new-facts">
+          <div>
+            <dt>把投影片做成影片</dt>
+            <dd>在檔案選單選擇 [匯出為影片]，製作含有動畫、聲音和旁白錄音的 MP4。簡報時用筆寫下的內容也能留在投影片上。</dd>
+          </div>
+          <div>
+            <dt>比較兩份簡報</dt>
+            <dd>校閱分頁的 [比較] 會列出兩個檔案的不同之處，只挑需要的部分帶過來。</dd>
+          </div>
+          <div>
+            <dt>PDF 轉成韓文文件</dt>
+            <dd>PDF 中的表格轉成韓文文件後仍是表格。以前會被拆成一個字詞一個文字方塊。</dd>
+          </div>
+          <div>
+            <dt>邊錄音邊寫</dt>
+            <dd>寫在大筆記區的備忘，會出現在逐字稿中對應的時間點。逐字稿也能存成 Excel 或文字檔。</dd>
+          </div>
+          <div>
+            <dt>以前復原後儲存過的大型 Excel 檔案</dt>
+            <dd>在有值的儲存格超過 5 萬個的檔案中，更改整欄格式或刪除列後復原，再儲存，可能會清掉部分的值。這個問題已修正。如果曾用 0.14.4 或更早的版本這樣儲存過檔案，請檢查是否有變空的儲存格。</dd>
+          </div>
+          <div>
+            <dt>用過追蹤修訂的韓文文件</dt>
+            <dd>修正了開啟追蹤修訂時刪除的文字會再次出現、儲存後留在內文中的問題。以前用 IeumOffice 修改並儲存過的這類文件，請檢查是否還留有已刪除的文字。</dd>
+          </div>
+        </dl>
+        <p class="credit">
+          <a href="https://github.com/pblsketch/ieumoffice/releases/tag/v0.14.5" rel="noopener">查看 0.14.5 的所有內容與修正</a>
+        </p>
+      </article>
+
       <article class="release" id="v0.14.4">
         <p class="release-meta"><b>0.14.4</b><time datetime="2026-12-23">2026 年 12 月 23 日</time></p>
         <div class="split-head">

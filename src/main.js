@@ -36,7 +36,7 @@ const FORMATS_KO = [
   { id: 'hwp', label: '한글', file: 'hwp', color: '#2e7faa', title: '한글 .hwp .hwpx', text: 'HWP·HWPX 문서를 열어 고치고, 연 형식 그대로 저장합니다. 다른 이름으로 저장에서 HWP와 HWPX를 바꿔 저장하거나 PDF 사본을 만듭니다.', alt: '한글 편집기에서 참가 신청서를 연 화면' },
   { id: 'docs', label: '워드', file: 'docx', color: '#5160be', title: '워드 .docx .doc .odt', text: '워드와 ODT 문서를 열고 고칩니다. 저장할 때 고친 부분만 원본 파일에 반영하므로, 손대지 않은 서식은 그대로 남습니다. 옛 워드 파일(.doc)은 변환한 사본으로 열고, 한글 문서(.hwp, .hwpx)로 내보낼 수도 있습니다.', alt: '워드 편집기에서 기획서를 연 화면' },
   { id: 'sheets', label: '엑셀', file: 'xlsx', color: '#2a8572', title: '엑셀 .xlsx .ods', text: '수식과 서식, 차트가 든 통합 문서를 열고 그 형식 그대로 저장합니다. ODS 파일은 xlsx 사본으로 열고, ODS로 내보낼 수도 있습니다.', alt: '엑셀 편집기에서 예산표를 연 화면' },
-  { id: 'slides', label: '파워포인트', file: 'pptx', color: '#c27630', title: '파워포인트 .pptx .ppt', text: '슬라이드를 고치고, 자료를 주면 발표 자료를 새로 만듭니다. 옛 파워포인트 파일(.ppt)은 변환한 사본으로 엽니다.', alt: '파워포인트 편집기에서 발표 자료를 연 화면' },
+  { id: 'slides', label: '파워포인트', file: 'pptx', color: '#c27630', title: '파워포인트 .pptx .ppt', text: '슬라이드를 고치고, 자료를 주면 발표 자료를 새로 만듭니다. 전환과 애니메이션이 든 MP4 비디오로 내보냅니다. 옛 파워포인트 파일(.ppt)은 변환한 사본으로 엽니다.', alt: '파워포인트 편집기에서 발표 자료를 연 화면' },
   { id: 'pdf', label: 'PDF', file: 'pdf', color: '#b84a5c', title: 'PDF', text: '쪽 위의 글자를 고치고, 읽으면서 형광펜과 메모를 남깁니다. PDF를 워드·엑셀·파워포인트 파일로 내 PC에서 바꾸고, 한글 문서로도 가져옵니다.', alt: 'PDF 편집기에서 안내문을 연 화면' },
   { id: 'markdown', label: '마크다운', file: 'md', color: '#4a5568', title: '마크다운 .md', text: '서식이 보이는 화면에서 쓰고, 필요하면 원문으로 바꿔 고칩니다.', alt: '마크다운 편집기에서 회의 메모를 연 화면' },
   { id: 'html', label: 'HTML', file: 'html', color: '#8257b6', title: 'HTML', text: '웹 페이지를 보이는 화면에서 고치고, 수식도 넣습니다. 고른 자료로 새 페이지를 만들 수도 있습니다.', alt: 'HTML 편집기에서 행사 소개 페이지를 연 화면' },
@@ -45,7 +45,7 @@ const FORMATS_KO = [
   { id: 'diagram', shot: 'diagram-01211', label: '다이어그램', file: 'diagram', color: '#7a8b2c', title: '다이어그램 .drawio', text: 'draw.io 파일을 열어 순서도나 구성도를 고치고 연 형식 그대로 저장합니다. Visio 파일(.vsdx)은 새 다이어그램으로 가져옵니다.', alt: '다이어그램 편집기에서 북페어 참가 신청 처리 순서도를 연 화면' },
   { id: 'whiteboard', shot: 'whiteboard-0131', label: '화이트보드', file: 'whiteboard', color: '#2b8a9e', title: '화이트보드 .whiteboard', text: '스티커 메모, 도형, 연결선, 손글씨, 표, 스티커를 종이 질감 보드 위에 놓고 정리합니다. PDF를 페이지 배경으로 깔고 그 위에 표시하거나 Excalidraw 파일을 가져오며, 그림(PNG·SVG)과 PDF로 내보냅니다.', alt: '화이트보드 편집기에서 2026 가을 골목 북페어 운영 기획 보드를 연 화면' },
   { id: 'image', shot: 'image-faces-0144', label: '이미지', file: 'image', color: '#5a9e2c', title: '이미지 .png .jpg .webp', text: '사진과 그림을 열어 자르고, 색을 고치고, 글자와 화살표를 넣습니다. 사진 속 얼굴을 찾아 모자이크나 스티커로 가리고, PNG·JPEG·WebP로 저장합니다. GIF와 BMP도 엽니다.', alt: '이미지 편집기에서 북페어 그림을 열고 얼굴을 스티커로 가린 화면' },
-  { id: 'voice', shot: 'voice-note-0144', label: '녹음 노트', file: 'voice', color: '#d4552e', title: '녹음 노트 .voicenote', text: '회의나 대화를 녹음하거나 소리 파일을 열면, 말한 사람을 나눠 글로 옮깁니다. 받아쓰기는 내 PC 안에서 합니다. 한글·워드·마크다운·자막 파일로 내보냅니다.', alt: '녹음 노트에서 북페어 운영 회의를 연 화면' },
+  { id: 'voice', shot: 'voice-note-0144', label: '녹음 노트', file: 'voice', color: '#d4552e', title: '녹음 노트 .voicenote', text: '회의나 대화를 녹음하거나 소리 파일을 열면, 말한 사람을 나눠 글로 옮깁니다. 받아쓰기는 내 PC 안에서 합니다. 한글·워드·엑셀·마크다운·텍스트·자막 파일로 내보냅니다.', alt: '녹음 노트에서 북페어 운영 회의를 연 화면' },
 ]
 
 // other languages swap in their words (src/formats-copy.js); ids, icons and captures stay
