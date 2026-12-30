@@ -72,7 +72,7 @@
       <p class="meta langs"><a href="/privacy.html" hreflang="ko" lang="ko">한국어</a> · <a href="/en/privacy.html" hreflang="en" lang="en" aria-current="page">English</a> · <a href="/ja/privacy.html" hreflang="ja" lang="ja">日本語</a> · <a href="/zh-tw/privacy.html" hreflang="zh-TW" lang="zh-TW">繁體中文</a> · <a href="/es/privacy.html" hreflang="es" lang="es">Español</a></p>
       <h1>IeumOffice Privacy Policy</h1>
       <p class="meta">
-        Last updated: December 30, 2026 · <a href="#articles">Policy by article</a> · Complete list of data flows:
+        Last updated: December 31, 2026 · <a href="#articles">Policy by article</a> · Complete list of data flows:
         <a href="https://github.com/pblsketch/ieumoffice/blob/main/PRIVACY.md" rel="noopener">PRIVACY.md</a>
       </p>
       <p class="note">
@@ -336,6 +336,8 @@
           Also on that day: the policy now covers the desktop app's trial connection to GitHub Copilot, opening documents from
           a web link, the copies projects keep on your PC and recording in slides, and names Vercel AI Gateway among the
           API-key providers. This applies from version 0.14.5 of the desktop app.
+          Changed on December 31, 2026, effective the same day: corrected to say that the mobile app connects to Google Drive
+          on iPhone and iPad only, and that the Android app does not have it yet.
         </p>
       </section>
 
@@ -613,7 +615,7 @@
       <h2 id="mobile">Mobile app (Android and iOS)</h2>
       <p>
         IeumOffice Mobile opens and edits documents on your phone or tablet. Of the desktop features above,
-        subscription programs are not part of the mobile app. Google Drive can be connected from version 1.0.9. The mobile app
+        subscription programs are not part of the mobile app. Google Drive can be connected on iPhone and iPad from version 1.0.9; the Android app does not have it yet. The mobile app
         also has no accounts, ads, analytics or tracking. Apart from an AI answer report you choose to send (below),
         the app sends nothing to its maintainers.
       </p>
@@ -646,9 +648,9 @@
       <p>Recording while you write in a PDF uses the microphone in the same way. The app records only after you press [Record], and goes on with the screen off or in another app. The recording is put <b>into that PDF file</b> as an attachment, with the time at which each stroke was written. Whoever receives the PDF therefore gets the sound with it. You can delete the recording in the app; once you save, its sound is gone from the file.</p>
       <p>Turning handwriting in a PDF into text, and finding it, happens on the device. Your strokes and the text read from them are not sent, and that text is kept in memory only, until the app closes. Reading a PDF aloud hands the text to the voice (text-to-speech) app on your device. Only installed voices that say they need no network are used.</p>
       <h3 id="mobile-drive">Google Drive in the mobile app</h3>
-      <p>Connecting is optional and starts only when you press <b>Connect Google Drive</b> under Settings → Google Drive. Before that, the app asks you to confirm that model training is off in the AI accounts you use with Drive files. As on the PC, the app requests the single scope <code>https://www.googleapis.com/auth/drive.file</code>, so it reaches only the files you choose in Google's window and the files the app made. The account's name and email address are used only to show in Settings which account is connected, and are kept only on the device.</p>
+      <p>Google Drive can be connected on iPhone and iPad from version 1.0.9. The Android app does not have it yet. Connecting is optional and starts only when you press <b>Connect Google Drive</b> under Settings → Google Drive. Before that, the app asks you to confirm that model training is off in the AI accounts you use with Drive files. As on the PC, the app requests the single scope <code>https://www.googleapis.com/auth/drive.file</code>, so it reaches only the files you choose in Google's window and the files the app made. The account's name and email address are used only to show in Settings which account is connected, and are kept only on the device.</p>
       <ul>
-        <li><b>Sign-in and tokens.</b> On Android, Google Play services on the device handles the sign-in, and the app keeps only a one-hour access token, in memory. On iOS, Google's sign-in page opens in a system window, and the token that keeps you signed in (refresh token) is encrypted with a key protected by the iOS Keychain and kept in the app's private storage. The app never receives your Google password.</li>
+        <li><b>Sign-in and tokens.</b> Google's sign-in page opens in a system window, and the token that keeps you signed in (refresh token) is encrypted with a key protected by the iOS Keychain and kept in the app's private storage. The app never receives your Google password.</li>
         <li><b>Copies of files.</b> A file you open from Drive is copied into <code>drive/</code> in the app's private storage, and goes back to Drive when you save. A save made without internet is uploaded later. Copies you have not opened for a month are deleted when the app starts, but not documents that are still to be uploaded or that you chose to keep on this device only. You can also delete the copies with [Clear] under Settings → Google Drive. The folder is left out of device backups.</li>
         <li><b>AI.</b> When you ask the AI about a document opened from Drive, its content goes to the AI provider you use. While AI and "Let the AI find and read files in Drive" are on (the latter is on once you connect), the AI can find and read the files you chose. The list of files found and the text read then go to the AI provider you use. The AI cannot change or delete Drive files. A file with parts hidden from AI is not read. Nothing from Drive, documents opened from Drive included, goes to a free AI connection. The same holds for Solar Free while both of its data consents are on. A chat in which Drive content was read does not use the internet tools.</li>
         <li><b>Disconnecting.</b> <b>Disconnect</b> removes the connection and the token from this device only; your other devices stay connected. To take back all access, remove the app under <a href="https://myaccount.google.com/connections" rel="noopener">Third-party connections</a> in your Google Account.</li>
@@ -691,7 +693,7 @@
         <li>
           <b>Print and Share as PDF.</b> A PDF made on the device is handed to the printer or app you choose.
         </li>
-        <li><b>Google Drive</b> (if you connect it)<b>.</b> Sign-in, the list of the files you chose and your search words among them, downloading a file you open, and uploading a file you save go directly between your device and Google, under your account. Details are <a href="#mobile-drive">above</a>.</li>
+        <li><b>Google Drive</b> (if you connect it on iPhone or iPad)<b>.</b> Sign-in, the list of the files you chose and your search words among them, downloading a file you open, and uploading a file you save go directly between your device and Google, under your account. Details are <a href="#mobile-drive">above</a>.</li>
         <li><b>Handwriting recognition in PDFs (Android).</b> The app asks before the first use. If you agree, Google ML Kit downloads the recognition data for the app's language (about 20 MB) from Google once, over Wi-Fi only unless you turn that off. From then on ML Kit sends Google the same diagnostic and usage metrics as in Document Scan below, and the <b>configured language</b>; there is no way to turn this off. Your strokes and the text read from them are not sent. On iOS, Apple's Vision reads the handwriting on the device, and nothing is downloaded or sent.</li>
         <li><b>Sharing a PDF with a recording in it.</b> When you share a PDF that holds a recording, the sound and the times of the strokes go with the file to the app or person you pick.</li>
         <li><b>Document Scan (Android).</b> Scanned pictures and recognized text are processed on the device and are not sent. On Android the app uses Google ML Kit for [Document] scanning and for text recognition (including pages taken with [Book] and scanned pages recognized in the PDF editor). From the first time you use either, ML Kit sends diagnostic and usage metrics to Google: device information, the app's name and version, a per-installation identifier, performance, input and output sizes, and error codes. On iOS nothing is sent.</li>
