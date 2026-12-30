@@ -114,7 +114,7 @@
           <li>
             Si usas las funciones de IA, el contenido del documento se envía directamente desde el PC, con la
             cuenta del propio usuario, al servicio de IA que el usuario eligió (Claude de Anthropic, ChatGPT o
-            Codex de OpenAI, Antigravity de Google, el proveedor de la clave de API que el usuario introdujo, etc.). Este envío se rige
+            Codex de OpenAI, Antigravity de Google, Copilot de GitHub, el proveedor de la clave de API que el usuario introdujo, etc.). Este envío se rige
             por el contrato que el usuario tiene con esa empresa, y el responsable no puede recibir ni ver ese
             contenido. Las partes del documento ocultas a la IA no se envían.
           </li>
@@ -340,6 +340,9 @@
           Cambio del 30 de diciembre de 2026, en vigor ese mismo día: se añaden la conexión con Google Drive en la aplicación
           móvil, lo que envía Google ML Kit al leer escritura a mano en Android, la lectura de PDF en voz alta y las
           grabaciones que quedan dentro de un PDF. Se aplica desde la versión 1.0.9 de la aplicación móvil.
+          También ese día: se añaden la conexión de prueba con GitHub Copilot en la aplicación para PC, la apertura de
+          documentos desde un enlace web, las copias que los proyectos guardan en el PC y la grabación en presentaciones, y se
+          nombra Vercel AI Gateway entre los proveedores de clave de API. Se aplica desde la versión 0.14.5 para PC.
         </p>
       </section>
 
@@ -354,7 +357,7 @@
           <b>Conversaciones con la IA.</b> Lo que escribes, el contenido del documento con el que trabaja la petición,
           los archivos e imágenes que adjuntas, las habilidades (el texto de las que eliges o usa la IA, y el título y
           la descripción de las que la IA puede usar por su cuenta) y el historial de la conversación van al proveedor
-          de IA (tu suscripción a Claude, ChatGPT o Google Antigravity, el proveedor de clave de API que elegiste, o OpenRouter o Google
+          de IA (tu suscripción a Claude, ChatGPT, Google Antigravity o GitHub Copilot, el proveedor de clave de API que elegiste, o OpenRouter o Google
           en la conexión gratuita). Cada envío va directamente con tu cuenta. Si preguntas a la IA junto a una nota de
           voz, adjuntas la nota en otro panel de IA o la IA del inicio la encuentra y la lee entre tus archivos, el
           texto de la nota va por el mismo camino. Otro programa de IA que hayas conectado a la app también puede leer
@@ -362,6 +365,12 @@
         </li>
         <li>
           <b>Google Antigravity</b> (si lo conectas). Cuando usas Antigravity en el panel de IA o en el modo agente, lo que escribes, el contenido del documento abierto o los archivos del proyecto que usa el trabajo, los archivos e imágenes que adjuntas y la conversación van a Google con tu propia cuenta de Google. La app solo ejecuta el programa oficial de Google instalado en tu PC y no lee sus datos de inicio de sesión. Según los <a href="https://antigravity.google/terms/" rel="noopener">términos de Antigravity de Google</a>, los empleados y contratistas de Google pueden ver lo que envías y Google puede usarlo para mejorar sus productos y sus tecnologías de aprendizaje automático. El uso para mejoras se puede cambiar en los ajustes de Antigravity. No envíes material confidencial. Antigravity es para mayores de 18 años. Cuando se crea una imagen con Antigravity, su descripción y las imágenes de referencia van a Google, y la carpeta temporal que la app creó para ella se borra al terminar la imagen.
+        </li>
+        <li>
+          <b>GitHub Copilot</b> (conexión de prueba, solo si lo eliges tú). Lo que escribes, el contenido del documento abierto que lee la IA, los archivos e imágenes adjuntos y la conversación van con tu cuenta de GitHub a GitHub (Copilot) y al proveedor del modelo que utiliza. La aplicación ejecuta sin modificar el Copilot CLI oficial de GitHub instalado en tu PC y no lee su inicio de sesión. Si has iniciado sesión en GitHub CLI, Copilot CLI puede usar esa sesión. <b>En los planes individuales, GitHub puede usar lo intercambiado para entrenar modelos, salvo que lo desactives en los ajustes de GitHub.</b> No envíes material confidencial. Los documentos abiertos desde Drive no se envían a Copilot.
+        </li>
+        <li>
+          <b>Vercel AI Gateway</b> (si introduces una clave de API). El mismo contenido que en las conversaciones con la IA va a Vercel con tu cuenta de Vercel, y Vercel lo pasa al proveedor del modelo que elegiste.
         </li>
         <li>
           <b>La IA del editor de imágenes.</b> Cuando envías un mensaje en el panel de IA del editor de imágenes, una copia de la imagen abierta en ese momento, reducida a unos 1,1 megapíxeles y sin datos de cámara ni de ubicación, va a la IA que elegiste, junto con lo que escribes, el tamaño de la imagen y los textos y formas que pusiste encima. Si el modelo elegido no puede leer imágenes, no se envía ninguna copia. Cuando la IA vuelve a pintar una parte de la imagen, esa parte y lo que la rodea van, sin datos de cámara, al proveedor que crea la imagen (OpenAI, Google o el proveedor cuya clave introdujiste). La función que busca caras en una foto para taparlas las busca en tu PC y no envía la foto para ello.
@@ -396,6 +405,9 @@
           (<a href="https://github.com/pblsketch/ieumoffice-models" rel="noopener">github.com/pblsketch/ieumoffice-models</a>).
           No se envían grabaciones, texto ni cuentas. Como en cualquier descarga, esos servidores ven la dirección IP
           de tu PC.
+        </li>
+        <li>
+          <b>Abrir documentos desde un enlace web.</b> Cuando pulsas en una página web un enlace que abre documentos en IeumOffice, la aplicación muestra primero todas las direcciones desde las que descargaría y pregunta. Solo si aceptas se descargan los documentos de los sitios de esas direcciones. No se envían cookies. Los documentos se guardan en tu carpeta de guardado predeterminada.
         </li>
         <li>
           <b>Enviar comentarios.</b> Solo cuando lo pulsas, muestra y copia la versión del producto, el sistema
@@ -489,6 +501,7 @@
           Privacidad; en ChatGPT y Codex, Configuración → Controles de datos → «Mejorar el modelo para todos»).
           Hasta que lo confirmes no puedes conectar, elegir archivos ni pasar archivos de Drive a la IA.
         </li>
+        <li>A GitHub Copilot no se envían los documentos abiertos desde Drive.</li>
         <li>
           Si usas Antigravity con archivos de Drive, desactiva «Enable Telemetry» en Settings → Account de la aplicación
           Antigravity. En Antigravity CLI es la misma opción, en <code>/config</code>. Algunos modelos de terceros solo
@@ -604,6 +617,12 @@
           Los modelos de voz (<code>speech</code> en la carpeta de datos), si los descargaste. No contienen nada
           tuyo y puedes borrarlos en Configuración → General.
         </li>
+        <li>
+          Proyectos: antes de cambiar un documento de un proyecto, la aplicación guarda el archivo completo tal como estaba en <code>project-copies</code>, en la carpeta de datos, junto con el texto de los lugares cambiados. Al terminar la comprobación del documento se borran sus copias; si no, se borran al iniciar la aplicación cuando tienen más de 30 días. Lo que pides para los documentos que encargas a la IA y el texto en curso se guardan en <code>project-work</code> hasta que el documento está terminado y comprobado. El texto de los archivos que la IA leyó para un documento se conserva mientras ese documento se haga en el proyecto, para poder avisarte de que un archivo ha cambiado. Al quitar el proyecto de la lista se borra lo que hay en <code>project-work</code>. Nada de esto se cifra, y la aplicación no lo envía por su cuenta a ningún sitio.
+        </li>
+        <li>
+          Grabación en presentaciones: el micrófono solo está abierto mientras grabas. El sonido que decides conservar queda dentro de esa presentación, así que quien la recibe recibe también el sonido. Una grabación que no conservas no se guarda en ningún sitio.
+        </li>
       </ul>
       <p class="note">
         La lista completa de qué se guarda, dónde y cuándo se borra también está en la sección «What stays on your
@@ -629,7 +648,7 @@
       <h3>Lo que sale del dispositivo</h3>
       <p>La IA está desactivada al principio y, mientras lo está, la aplicación no hace solicitudes de IA ni de búsqueda. Los datos salen solo en los casos siguientes y van <b>directamente</b> de tu dispositivo al destino indicado. Ese servicio puede ver la dirección IP pública del dispositivo.</p>
       <ul>
-        <li><b>Guardar una clave de API.</b> La clave se envía al proveedor que elegiste en la lista de Ajustes (OpenRouter, Google, OpenAI, Anthropic, Upstage y otros) para comprobarla y obtener la lista de modelos. No se envía contenido de documentos.</li>
+        <li><b>Guardar una clave de API.</b> La clave se envía al proveedor que elegiste en la lista de Ajustes (OpenRouter, Google, OpenAI, Anthropic, Upstage, Vercel y otros) para comprobarla y obtener la lista de modelos. No se envía contenido de documentos.</li>
         <li><b>Solicitudes a la IA.</b> Al activar la IA y enviar una solicitud, lo que escribes, la conversación, el contenido del documento con el que trabaja y las fotos adjuntas se envían al proveedor que elegiste o al servidor HTTPS que indicaste. Los proveedores de los modelos gratuitos de OpenRouter y del nivel gratuito de Gemini pueden usar lo que reciben para mejorar su IA. Si preguntas a la IA en una nota de voz, se envía el texto de la nota; el sonido grabado nunca se envía.</li>
         <li>
           <b>Solar Free</b> (si lo activas). El contenido de la conversación, el token de instalación de la app y la

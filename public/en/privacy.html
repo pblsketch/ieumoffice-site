@@ -114,7 +114,7 @@
           </li>
           <li>
             When you use AI features, document content is sent directly from your PC, under your own account, to the
-            AI service you chose (Anthropic's Claude, OpenAI's ChatGPT or Codex, Google's Antigravity, the provider of an API key you
+            AI service you chose (Anthropic's Claude, OpenAI's ChatGPT or Codex, Google's Antigravity, GitHub's Copilot, the provider of an API key you
             entered, and so on). This transfer happens under your own agreement with that company, and the operator
             cannot receive or see it. Parts of a document you hid from AI are not sent.
           </li>
@@ -333,6 +333,9 @@
           Changed on December 30, 2026, effective the same day: the policy now covers connecting Google Drive in the mobile
           app, what Google ML Kit sends when handwriting is read on Android, reading a PDF aloud, and recordings kept inside a
           PDF. This applies from version 1.0.9 of the mobile app.
+          Also on that day: the policy now covers the desktop app's trial connection to GitHub Copilot, opening documents from
+          a web link, the copies projects keep on your PC and recording in slides, and names Vercel AI Gateway among the
+          API-key providers. This applies from version 0.14.5 of the desktop app.
         </p>
       </section>
 
@@ -346,7 +349,7 @@
         <li>
           <b>AI chat.</b> What you typed, the document content the request works on, the files and images you
           attached, skills (the text of those you pick or the AI uses, and the title and description of those the AI
-          may use on its own), and the conversation are sent to the AI provider (your Claude, ChatGPT or Google Antigravity subscription,
+          may use on its own), and the conversation are sent to the AI provider (your Claude, ChatGPT, Google Antigravity or GitHub Copilot subscription,
           an API-key provider you chose, or a free connection through OpenRouter or Google). Each request goes
           directly under your own account. If you ask the AI beside a voice note, attach the note in another AI panel,
           or the home AI finds and reads it among your files, the note's text goes the same way. Another AI program
@@ -354,6 +357,12 @@
         </li>
         <li>
           <b>Google Antigravity</b> (if you connect it). When you use Antigravity in the AI panel or Agent Mode, what you typed, the open document's content or the project files the work uses, the files and images you attached, and the conversation go to Google under your own Google account. The app only runs Google's own program installed on your PC and does not read its sign-in. Under <a href="https://antigravity.google/terms/" rel="noopener">Google's Antigravity terms</a>, Google employees and contractors may see what you send, and Google may use it to improve its products and machine-learning technologies. You can change the improvement choice in Antigravity's settings. Do not send confidential material. Antigravity is for people aged 18 and over. When a picture is made through Antigravity, its description and the reference pictures passed along go to Google, and the temporary folder the app made for it is deleted when the picture is done.
+        </li>
+        <li>
+          <b>GitHub Copilot</b> (on trial, only if you pick it yourself). What you typed, the open document's content the AI reads, the files and images you attached, and the conversation go under your GitHub account to GitHub (Copilot) and the model provider it uses. The app runs GitHub's official Copilot CLI installed on your PC, unmodified, and does not read its sign-in. If you are signed in to the GitHub CLI, the Copilot CLI may use that sign-in. <b>On individual plans, GitHub may use what is exchanged to train models unless you turn that off in your GitHub settings.</b> Do not send confidential material. Documents opened from Drive are not sent to Copilot.
+        </li>
+        <li>
+          <b>Vercel AI Gateway</b> (if you enter an API key for it). The same content as in AI chat goes to Vercel under your Vercel account, and Vercel passes it on to the provider of the model you chose.
         </li>
         <li>
           <b>AI in the image editor.</b> When you send a message in the image editor's AI panel, a copy of the picture open at that moment, shrunk to about 1.1 megapixels and without camera and place data, goes to the AI you chose, with what you typed, the picture's size, and the texts and shapes you put on it. No copy is sent when the model you chose cannot read pictures. When the AI repaints part of a picture, that part and what surrounds it go, without camera data, to the provider that makes the picture (OpenAI, Google, or the provider whose key you entered). The feature that finds faces in a photo to cover them finds them on your PC and does not send the photo.
@@ -385,6 +394,9 @@
           the expected one, they come from IeumOffice's copy on GitHub
           (<a href="https://github.com/pblsketch/ieumoffice-models" rel="noopener">github.com/pblsketch/ieumoffice-models</a>).
           No recording, text or account is sent. As with any download, those servers see your PC's IP address.
+        </li>
+        <li>
+          <b>Opening documents from a web link.</b> When you press a link on a web page that opens documents in IeumOffice, the app first shows every address it would download from, and asks. Only when you press [Open] are the documents downloaded from the sites at those addresses. No cookies are sent. The documents are saved in your default save folder.
         </li>
         <li>
           <b>Send feedback.</b> Only when you press it, the app shows and copies the product version, operating
@@ -476,6 +488,7 @@
           ChatGPT and Codex: Settings → Data controls → "Improve the model for everyone"). Until you
           confirm, you cannot connect, choose files, or hand Drive files to the AI.
         </li>
+        <li>Documents opened from Drive are not sent to GitHub Copilot.</li>
         <li>
           If you use Antigravity with Drive files, turn off "Enable Telemetry" in the Antigravity app under Settings →
           Account. In the Antigravity CLI it is the same item under <code>/config</code>. Some third-party models work only
@@ -585,6 +598,12 @@
           The speech models (<code>speech</code> in the data folder), once you downloaded them. They hold nothing of
           yours, and you can delete them under Settings → General.
         </li>
+        <li>
+          Projects. Before the app changes a document of a project, it keeps the whole file as it was in <code>project-copies</code> in the data folder, with the text of the changed places. [Done checking] deletes that document's copies; otherwise they are deleted when the app starts, once they are 30 days old. Your requests for documents you hand over to the AI and the text being written are kept in <code>project-work</code> until the document is done and checked. The text of the files the AI read for a document stays there while the document is made in the project, so that the app can tell you when a file has changed. Removing the project from the list deletes what is in <code>project-work</code>. None of this is encrypted, and the app does not send it anywhere by itself.
+        </li>
+        <li>
+          Recording in slides. The microphone is open only while you record. Sound you choose to keep goes into that presentation, so whoever receives it gets the sound with it. A recording you do not keep is not stored anywhere.
+        </li>
       </ul>
       <p class="note">
         PRIVACY.md's "What stays on your PC" section lists everything that is kept locally, where,
@@ -642,7 +661,7 @@
       </p>
       <ul>
         <li>
-          <b>Saving an API key.</b> The key is sent to the provider you picked in the Settings list (OpenRouter, Google, OpenAI, Anthropic, Upstage and others) to check it and list models. No document content is sent.
+          <b>Saving an API key.</b> The key is sent to the provider you picked in the Settings list (OpenRouter, Google, OpenAI, Anthropic, Upstage, Vercel and others) to check it and list models. No document content is sent.
         </li>
         <li>
           <b>AI requests.</b> When you turn AI on and send a request, what you typed, the conversation, the
