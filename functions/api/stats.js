@@ -2,7 +2,12 @@
 // Uses Cloudflare's edge Cache API so GitHub sees at most a handful of requests
 // an hour however many visitors load the page.
 
-import { countDownloads, mergeStoreDownloads } from '../../lib/growth-count.js'
+import {
+  countDownloads,
+  mergeMirrorIntoSnapshot,
+  mergeStoreDownloads,
+} from '../../lib/growth-count.js'
+import { readMirrorStats } from '../../lib/mirror-stats.js'
 
 const REPO = 'pblsketch/ieumoffice'
 const SNAPSHOT_URL = `https://raw.githubusercontent.com/${REPO}/main/docs/tracking/growth-latest.json`
@@ -42,15 +47,17 @@ export async function onRequestGet({ request, env, waitUntil }) {
 
   let body
   let maxAge = 600
-  const [liveResult, snapshotResult] = await Promise.allSettled([
+  const [liveResult, snapshotResult, mirrorResult] = await Promise.allSettled([
     liveNumbers(env?.GITHUB_TOKEN),
     snapshotNumbers(),
+    readMirrorStats(env?.STATS_DB),
   ])
   const snapshot = snapshotResult.status === 'fulfilled' ? snapshotResult.value : null
+  const mirror = mirrorResult.status === 'fulfilled' ? mirrorResult.value : null
   if (liveResult.status === 'fulfilled') {
-    body = mergeStoreDownloads(liveResult.value, snapshot)
+    body = mergeStoreDownloads(liveResult.value, snapshot, mirror)
   } else if (snapshot) {
-    body = snapshot
+    body = mergeMirrorIntoSnapshot(snapshot, mirror)
     maxAge = 120
   } else {
     return Response.json(

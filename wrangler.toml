@@ -6,3 +6,8 @@ compatibility_flags = ["nodejs_compat"]
 [[r2_buckets]]
 binding = "DOWNLOADS"
 bucket_name = "ieumoffice-downloads"
+
+[[d1_databases]]
+binding = "STATS_DB"
+database_name = "ieumoffice-stats"
+database_id = "50ad3b60-5a11-4418-b6b2-4d73410df9a1"

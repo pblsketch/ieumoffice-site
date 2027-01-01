@@ -1,7 +1,8 @@
-// Syncs the latest stable desktop installers from GitHub Releases
-// (pblsketch/ieumoffice) into the Cloudflare R2 bucket `ieumoffice-downloads`
-// and updates `releases.json`, keeping at most the current and previous sets
-// so storage stays well within R2's 10 GB free tier.
+// Syncs the latest stable desktop installers and electron-updater feeds from
+// GitHub Releases (pblsketch/ieumoffice) into the Cloudflare R2 bucket
+// `ieumoffice-downloads`, updating `releases.json` and `latest*.yml` atomically
+// after all referenced binaries are in place. Keeps at most the current and
+// previous sets so storage stays well within R2's 10 GB free tier.
 //
 // Usage:
 //   node scripts/mirror-releases.mjs --dry-run
@@ -34,17 +35,28 @@ const ASSET_SLOTS = [
   ['linuxRpm', (name) => /^ieumoffice-.*\.rpm$/i.test(name)],
 ]
 
-export function selectReleaseFiles(releases) {
-  const stable = releases.filter((r) => !r.draft && !r.prerelease)
-  const latest = stable[0]
-  if (!latest) throw new Error('No stable GitHub release found')
+const UPDATE_ASSET_SLOTS = [
+  [
+    'winBlockmap',
+    (name) => /^IeumOffice-Setup-.*\.exe\.blockmap$/i.test(name) && !/-arm64\.exe\.blockmap$/i.test(name),
+  ],
+  ['macArmZip', (name) => /^IeumOffice-.*-arm64-mac\.zip$/i.test(name)],
+  ['macIntelZip', (name) => /^IeumOffice-.*-mac\.zip$/i.test(name) && !/-arm64-mac\.zip$/i.test(name)],
+]
 
-  const files = {}
-  for (const [slot, match] of ASSET_SLOTS) {
+const UPDATE_MANIFEST_SLOTS = [
+  ['winManifest', (name) => name === 'latest.yml'],
+  ['macManifest', (name) => name === 'latest-mac.yml'],
+  ['linuxManifest', (name) => name === 'latest-linux.yml'],
+]
+
+function pickSlots(stable, slots) {
+  const picked = {}
+  for (const [slot, match] of slots) {
     for (const rel of stable) {
       const asset = (rel.assets ?? []).find((a) => match(a.name) && isAllowedDownloadFile(a.name))
       if (!asset) continue
-      files[slot] = {
+      picked[slot] = {
         version: rel.tag_name.replace(/^v/, ''),
         tag: rel.tag_name,
         name: asset.name,
@@ -55,11 +67,20 @@ export function selectReleaseFiles(releases) {
       break
     }
   }
+  return picked
+}
+
+export function selectReleaseFiles(releases) {
+  const stable = releases.filter((r) => !r.draft && !r.prerelease)
+  const latest = stable[0]
+  if (!latest) throw new Error('No stable GitHub release found')
 
   return {
     version: latest.tag_name.replace(/^v/, ''),
     tag: latest.tag_name,
-    files,
+    files: pickSlots(stable, ASSET_SLOTS),
+    updateFiles: pickSlots(stable, UPDATE_ASSET_SLOTS),
+    manifests: pickSlots(stable, UPDATE_MANIFEST_SLOTS),
   }
 }
 
@@ -176,12 +197,11 @@ class R2Client {
       accessKeyId: this.accessKeyId,
       secretAccessKey: this.secretAccessKey,
     })
-    const res = await fetch(signed.url, {
+    return fetch(signed.url, {
       method,
       headers: signed.headers,
       body: method === 'GET' || method === 'HEAD' || method === 'DELETE' ? undefined : payload,
     })
-    return res
   }
 
   async getJson(key) {
@@ -220,7 +240,12 @@ class R2Client {
       const fh = await open(filePath, 'r')
       try {
         const buf = Buffer.allocUnsafe(size)
-        await fh.read(buf, 0, size, 0)
+        let readTotal = 0
+        while (readTotal < size) {
+          const { bytesRead } = await fh.read(buf, readTotal, size - readTotal, readTotal)
+          if (bytesRead === 0) throw new Error(`Unexpected EOF reading ${filePath}`)
+          readTotal += bytesRead
+        }
         await this.putBuffer(key, buf, contentType)
       } finally {
         await fh.close()
@@ -277,7 +302,9 @@ class R2Client {
         }
         if (!etag) throw new Error(`R2 UploadPart ${key}#${partNumber} missing ETag`)
         parts.push({ partNumber, etag })
-        console.log(`  uploaded part ${partNumber}/${totalParts} (${Math.round((offset + length) / 1024 / 1024)}/${Math.round(size / 1024 / 1024)} MB)`)
+        console.log(
+          `  uploaded part ${partNumber}/${totalParts} (${Math.round((offset + length) / 1024 / 1024)}/${Math.round(size / 1024 / 1024)} MB)`,
+        )
       }
 
       const completeXml =
@@ -346,10 +373,14 @@ async function fetchGithubReleases() {
   return res.json()
 }
 
-async function downloadAndHash(url, destPath, expectedSize) {
+function assertGithubAssetUrl(url) {
   if (!url.startsWith(`https://github.com/${REPO}/releases/download/`)) {
     throw new Error(`Unexpected GitHub asset URL: ${url}`)
   }
+}
+
+async function downloadAndHash(url, destPath, expectedSize) {
+  assertGithubAssetUrl(url)
   const headers = { 'User-Agent': 'ieumoffice-site-mirror' }
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`
   const res = await fetch(url, { headers, redirect: 'follow' })
@@ -370,6 +401,29 @@ async function downloadAndHash(url, destPath, expectedSize) {
   return hash.digest('hex')
 }
 
+async function downloadBuffer(url, expectedSize) {
+  assertGithubAssetUrl(url)
+  const headers = { 'User-Agent': 'ieumoffice-site-mirror' }
+  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`
+  const res = await fetch(url, { headers, redirect: 'follow' })
+  if (!res.ok) throw new Error(`Download failed (${res.status}): ${url}`)
+  const buf = Buffer.from(await res.arrayBuffer())
+  if (buf.length !== expectedSize) {
+    throw new Error(`Size mismatch for ${url}: expected ${expectedSize}, got ${buf.length}`)
+  }
+  return buf
+}
+
+function collectNames(manifest) {
+  const names = []
+  for (const group of [manifest?.files, manifest?.updateFiles, manifest?.manifests]) {
+    for (const entry of Object.values(group ?? {})) {
+      if (entry?.name) names.push(entry.name)
+    }
+  }
+  return [...new Set(names)]
+}
+
 async function main() {
   const dryRun = process.argv.includes('--dry-run')
   const releases = await fetchGithubReleases()
@@ -378,6 +432,12 @@ async function main() {
   console.log(`Latest stable release: ${selected.tag}`)
   for (const [slot, info] of Object.entries(selected.files)) {
     console.log(`  ${slot.padEnd(14)} ${info.name} (${Math.round(info.size / 1024 / 1024)} MB, ${info.tag})`)
+  }
+  for (const [slot, info] of Object.entries(selected.updateFiles)) {
+    console.log(`  ${slot.padEnd(14)} ${info.name} (${Math.round(info.size / 1024 / 1024)} MB, ${info.tag})`)
+  }
+  for (const [slot, info] of Object.entries(selected.manifests)) {
+    console.log(`  ${slot.padEnd(14)} ${info.name} (${info.size} B, ${info.tag})`)
   }
 
   if (dryRun) {
@@ -396,14 +456,21 @@ async function main() {
   const r2 = new R2Client({ accountId, bucket, accessKeyId, secretAccessKey })
   const existingManifest = await r2.getJson('releases.json')
   const existingByName = new Map()
-  for (const entry of Object.values(existingManifest?.files ?? {})) {
-    if (entry?.name) existingByName.set(entry.name, entry)
+  for (const group of [existingManifest?.files, existingManifest?.updateFiles]) {
+    for (const entry of Object.values(group ?? {})) {
+      if (entry?.name) existingByName.set(entry.name, entry)
+    }
   }
 
+  // 1. Upload all versioned binaries and blockmaps BEFORE publishing manifests
   const workDir = await mkdtemp(join(tmpdir(), 'ieum-mirror-'))
   let uploadedCount = 0
   try {
-    for (const [slot, info] of Object.entries(selected.files)) {
+    const versionedEntries = [
+      ...Object.values(selected.files),
+      ...Object.values(selected.updateFiles),
+    ]
+    for (const info of versionedEntries) {
       const key = `files/${info.name}`
       const head = await r2.headObject(key)
       const prev = existingByName.get(info.name)
@@ -425,15 +492,31 @@ async function main() {
     await rm(workDir, { recursive: true, force: true })
   }
 
-  const previousNames = [...new Set(Object.values(existingManifest?.files ?? {}).map((f) => f?.name).filter(Boolean))]
-  const currentNames = new Set(Object.values(selected.files).map((f) => f.name))
+  // 2. Upload mutable electron-updater manifests (latest*.yml) once every binary is present
+  for (const [slot, info] of Object.entries(selected.manifests)) {
+    const key = `files/${info.name}`
+    const buf = await downloadBuffer(info.githubUrl, info.size)
+    info.sha256 = sha256Hex(buf)
+    const prev = existingManifest?.manifests?.[slot]
+    const head = await r2.headObject(key)
+    if (head && prev?.sha256 === info.sha256 && prev?.tag === info.tag) {
+      console.log(`Skipping ${info.name} (unchanged)`)
+      continue
+    }
+    console.log(`Uploading ${key} (${info.tag}, sha256=${info.sha256.slice(0, 12)}...)...`)
+    await r2.putBuffer(key, buf, 'text/yaml; charset=utf-8')
+    uploadedCount++
+  }
+
+  const previousNames = collectNames(existingManifest)
+  const currentNames = new Set(collectNames(selected))
 
   const manifestChanged =
     uploadedCount > 0 ||
     existingManifest?.tag !== selected.tag ||
-    JSON.stringify(Object.keys(existingManifest?.files ?? {}).sort()) !==
-      JSON.stringify(Object.keys(selected.files).sort()) ||
-    Object.entries(selected.files).some(([slot, f]) => existingManifest?.files?.[slot]?.name !== f.name)
+    JSON.stringify(existingManifest?.files ?? {}) !== JSON.stringify(selected.files) ||
+    JSON.stringify(existingManifest?.updateFiles ?? {}) !== JSON.stringify(selected.updateFiles) ||
+    JSON.stringify(existingManifest?.manifests ?? {}) !== JSON.stringify(selected.manifests)
 
   if (manifestChanged) {
     const manifest = {
@@ -441,6 +524,8 @@ async function main() {
       tag: selected.tag,
       syncedAt: new Date().toISOString(),
       files: selected.files,
+      updateFiles: selected.updateFiles,
+      manifests: selected.manifests,
     }
     await r2.putBuffer('releases.json', Buffer.from(JSON.stringify(manifest, null, 2)), 'application/json; charset=utf-8')
     console.log(`Updated releases.json (${selected.tag})`)

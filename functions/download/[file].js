@@ -1,7 +1,15 @@
-// GET & HEAD /download/:file — streams mirrored installers directly from R2
-// on the same origin (ieumoffice.com), with byte-range resume and ETag support.
+// GET & HEAD /download/:file — streams mirrored installers and auto-update
+// feeds directly from R2 on the same origin (ieumoffice.com), with byte-range
+// resume, ETag support, and aggregate D1 download counting.
 
-import { isAllowedDownloadFile, parseByteRange } from '../../lib/downloads.js'
+import {
+  classifyDownloadPlatform,
+  isAllowedDownloadFile,
+  isUpdateManifest,
+  parseByteRange,
+  shouldCountDownload,
+} from '../../lib/downloads.js'
+import { incrementMirrorCount } from '../../lib/mirror-stats.js'
 
 function fileFromParams(params) {
   const raw = params?.file
@@ -15,17 +23,34 @@ function fileFromParams(params) {
 }
 
 function commonHeaders(file, head) {
+  const manifest = isUpdateManifest(file)
   const headers = new Headers({
-    'Content-Type': head.httpMetadata?.contentType || 'application/octet-stream',
-    'Content-Disposition': `attachment; filename="${file}"`,
+    'Content-Type': manifest
+      ? 'text/yaml; charset=utf-8'
+      : head.httpMetadata?.contentType || 'application/octet-stream',
     'Accept-Ranges': 'bytes',
-    'Cache-Control': 'public, max-age=31536000, immutable',
-    'CDN-Cache-Control': 'public, max-age=31536000, immutable',
+    'Cache-Control': manifest
+      ? 'public, max-age=60, s-maxage=300, must-revalidate'
+      : 'public, max-age=31536000, immutable',
+    'CDN-Cache-Control': manifest
+      ? 'public, s-maxage=300, must-revalidate'
+      : 'public, max-age=31536000, immutable',
     'X-Content-Type-Options': 'nosniff',
   })
+  if (!manifest) {
+    headers.set('Content-Disposition', `attachment; filename="${file}"`)
+  }
   if (head.httpEtag) headers.set('ETag', head.httpEtag)
   if (head.uploaded) headers.set('Last-Modified', head.uploaded.toUTCString())
   return headers
+}
+
+function trackDownload(env, waitUntil, file, parsedRange) {
+  if (!env?.STATS_DB || !shouldCountDownload(file, parsedRange)) return
+  const platform = classifyDownloadPlatform(file)
+  if (!platform) return
+  const task = incrementMirrorCount(env.STATS_DB, platform, file).catch(() => {})
+  if (typeof waitUntil === 'function') waitUntil(task)
 }
 
 export async function onRequestHead({ params, env }) {
@@ -43,7 +68,7 @@ export async function onRequestHead({ params, env }) {
   return new Response(null, { status: 200, headers })
 }
 
-export async function onRequestGet({ request, params, env }) {
+export async function onRequestGet({ request, params, env, waitUntil }) {
   const bucket = env?.DOWNLOADS
   if (!bucket) return new Response('Mirror unavailable', { status: 503 })
 
@@ -71,6 +96,7 @@ export async function onRequestGet({ request, params, env }) {
     if (parsed) {
       const object = await bucket.get(key, { range: parsed.r2Range })
       if (!object || !object.body) return new Response('Not found', { status: 404 })
+      trackDownload(env, waitUntil, file, parsed)
       const headers = commonHeaders(file, object)
       headers.set('Content-Length', String(parsed.length))
       headers.set('Content-Range', `bytes ${parsed.start}-${parsed.end}/${head.size}`)
@@ -86,6 +112,7 @@ export async function onRequestGet({ request, params, env }) {
     return new Response(null, { status: 304, headers })
   }
 
+  trackDownload(env, waitUntil, file, null)
   headers.set('Content-Length', String(object.size))
   return new Response(object.body, { status: 200, headers })
 }
