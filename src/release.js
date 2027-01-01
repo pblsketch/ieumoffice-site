@@ -23,6 +23,16 @@ export function getReleases() {
   return (releasesCache ??= fetchJson(`https://api.github.com/repos/${REPO}/releases?per_page=100`))
 }
 
+export async function getSiteReleases() {
+  const res = await fetch('/api/releases')
+  if (!res.ok) throw new Error(String(res.status))
+  const data = await res.json()
+  if (!data || typeof data !== 'object' || !data.files || typeof data.files !== 'object') {
+    throw new Error('invalid mirror manifest')
+  }
+  return data
+}
+
 export async function getLatestRelease() {
   const list = await getReleases().catch(() => null)
   if (Array.isArray(list)) {
@@ -94,47 +104,98 @@ export async function wireDownload() {
   const linuxRpm = document.querySelector('[data-linux-rpm]')
 
   try {
-    const rel = await getLatestRelease()
-    // a system whose build is not on the newest release yet (the Mac disks are built
-    // apart and can come later) gets the newest release that has it
-    const list = await getReleases().catch(() => null)
-    const stable = Array.isArray(list) ? list.filter((r) => !r.draft && !r.prerelease) : []
-    const newestWith = (re) =>
-      [rel, ...stable].find((r) => r.assets?.some((a) => re.test(a.name))) ?? rel
-    wireMac(newestWith(MAC_ARM), newestWith(MAC_INTEL))
-    wireLinux(rel)
-    const exe = rel.assets?.find((a) => /^IeumOffice-Setup-.*\.exe$/i.test(a.name))
+    const resolved = await resolveDownloads()
+    wireMac(resolved.macArm, resolved.macIntel)
+    wireLinux(resolved.linuxAppImage, resolved.linuxDeb, resolved.linuxRpm)
+    const exe = resolved.win
     if (!exe) throw new Error('no installer')
-    const version = rel.tag_name.replace(/^v/, '')
     const mb = Math.round(exe.size / 1024 / 1024)
     links.forEach((a) => {
-      a.href = exe.browser_download_url
+      a.href = exe.url
     })
     guardRepeatedDownload([...links])
-    if (label) label.textContent = L.win(version)
+    if (label) label.textContent = L.win(exe.version)
     if (meta) meta.textContent = `${exe.name} (${mb}MB)`
-    if (versionNote) versionNote.textContent = `${version} ${L.beta}`
+    if (versionNote) versionNote.textContent = `${exe.version} ${L.beta}`
   } catch {
-    // no published release yet, or GitHub is unreachable: the button keeps
-    // pointing at the releases page, which says what is there
+    // no published release yet, or both the site mirror and GitHub are unreachable:
+    // the button keeps pointing at the releases page, which says what is there
     if (label) label.textContent = L.releases
+  }
+
+  /** Try the same-origin R2 mirror (/api/releases) first so networks blocking
+   *  GitHub can resolve and download installers directly from ieumoffice.com;
+   *  fall back to GitHub Releases when the mirror is unavailable (e.g. local dev). */
+  async function resolveDownloads() {
+    try {
+      const mirror = await getSiteReleases()
+      const f = mirror.files ?? {}
+      const pick = (entry) =>
+        entry?.name && entry?.url && entry?.version
+          ? { version: entry.version, name: entry.name, size: Number(entry.size) || 0, url: entry.url }
+          : null
+      const result = {
+        win: pick(f.win),
+        macArm: pick(f.macArm),
+        macIntel: pick(f.macIntel),
+        linuxAppImage: pick(f.linuxAppImage),
+        linuxDeb: pick(f.linuxDeb),
+        linuxRpm: pick(f.linuxRpm),
+      }
+      if (Object.values(result).some(Boolean)) return result
+    } catch {
+      // mirror unavailable: fall through to GitHub Releases
+    }
+
+    const rel = await getLatestRelease()
+    const list = await getReleases().catch(() => null)
+    const stable = Array.isArray(list) ? list.filter((r) => !r.draft && !r.prerelease) : []
+    const newestAsset = (re) => {
+      for (const r of [rel, ...stable]) {
+        const asset = r.assets?.find((a) => re.test(a.name))
+        if (asset) {
+          return {
+            version: r.tag_name.replace(/^v/, ''),
+            name: asset.name,
+            size: asset.size,
+            url: asset.browser_download_url,
+          }
+        }
+      }
+      return null
+    }
+    const fromRel = (re) => {
+      const asset = rel.assets?.find((a) => re.test(a.name))
+      return asset
+        ? {
+            version: rel.tag_name.replace(/^v/, ''),
+            name: asset.name,
+            size: asset.size,
+            url: asset.browser_download_url,
+          }
+        : null
+    }
+    return {
+      win: fromRel(/^IeumOffice-Setup-(?!.*-arm64\.exe$).*\.exe$/i) ?? fromRel(/^IeumOffice-Setup-.*\.exe$/i),
+      macArm: newestAsset(MAC_ARM),
+      macIntel: newestAsset(MAC_INTEL),
+      linuxAppImage: fromRel(/^IeumOffice-.*\.AppImage$/i),
+      linuxDeb: fromRel(/^ieumoffice_.*\.deb$/i),
+      linuxRpm: fromRel(/^ieumoffice-.*\.rpm$/i),
+    }
   }
 
   /** the two Mac disks, when the release carries them: Apple Silicon and Intel
    *  are built and attached separately, and an Intel Mac cannot run the arm64 one */
-  function wireMac(armRel, intelRel) {
-    const version = armRel.tag_name.replace(/^v/, '')
-    const intelVersion = intelRel.tag_name.replace(/^v/, '')
-    const arm = armRel.assets?.find((a) => MAC_ARM.test(a.name))
-    const intel = intelRel.assets?.find((a) => MAC_INTEL.test(a.name))
+  function wireMac(arm, intel) {
     const mb = (asset) => Math.round(asset.size / 1024 / 1024)
 
     if (arm) {
       macLinks.forEach((a) => {
-        a.href = arm.browser_download_url
+        a.href = arm.url
       })
       guardRepeatedDownload([...macLinks])
-      if (macLabel) macLabel.textContent = L.mac(version)
+      if (macLabel) macLabel.textContent = L.mac(arm.version)
       if (macMeta) macMeta.textContent = `${arm.name} (${mb(arm)}MB) · Apple Silicon`
     } else {
       // this release has no Apple Silicon build yet: say so rather than open a page without one
@@ -148,10 +209,10 @@ export async function wireDownload() {
 
     if (intel) {
       macIntelLinks.forEach((a) => {
-        a.href = intel.browser_download_url
+        a.href = intel.url
       })
       guardRepeatedDownload([...macIntelLinks])
-      if (macIntelLabel) macIntelLabel.textContent = L.intel(intelVersion)
+      if (macIntelLabel) macIntelLabel.textContent = L.intel(intel.version)
       if (macIntelMeta) macIntelMeta.textContent = `${intel.name} (${mb(intel)}MB)`
       // on the landing page the Intel line stays out of the way until there is a file for it
       if (macAlt) macAlt.hidden = false
@@ -169,19 +230,16 @@ export async function wireDownload() {
   }
 
   /** the Linux x64 AppImage / deb / rpm packages, when the release carries them */
-  function wireLinux(rel) {
-    const appImage = rel.assets?.find((a) => /^IeumOffice-.*\.AppImage$/i.test(a.name))
-    const deb = rel.assets?.find((a) => /^ieumoffice_.*\.deb$/i.test(a.name))
-    const rpm = rel.assets?.find((a) => /^ieumoffice-.*\.rpm$/i.test(a.name))
+  function wireLinux(appImage, deb, rpm) {
     const primary = appImage ?? deb ?? rpm
     if (primary) {
       linuxLinks.forEach((a) => {
-        a.href = primary.browser_download_url
+        a.href = primary.url
       })
       const primaryGuideLink =
         primary === appImage ? linuxAppImage : primary === deb ? linuxDeb : linuxRpm
       guardRepeatedDownload([...linuxLinks, primaryGuideLink])
-      if (linuxLabel) linuxLabel.textContent = L.linux(rel.tag_name.replace(/^v/, ''))
+      if (linuxLabel) linuxLabel.textContent = L.linux(primary.version)
       if (linuxMeta) linuxMeta.textContent = `${primary.name} (${Math.round(primary.size / 1024 / 1024)}MB) · x64`
     } else {
       linuxLinks.forEach((a) => {
@@ -191,15 +249,15 @@ export async function wireDownload() {
       if (linuxLabel) linuxLabel.textContent = L.linuxPending
     }
     if (appImage && linuxAppImage) {
-      linuxAppImage.href = appImage.browser_download_url
+      linuxAppImage.href = appImage.url
       linuxAppImage.textContent = `${appImage.name} (${Math.round(appImage.size / 1024 / 1024)}MB)`
     }
     if (deb && linuxDeb) {
-      linuxDeb.href = deb.browser_download_url
+      linuxDeb.href = deb.url
       linuxDeb.textContent = `${deb.name} (${Math.round(deb.size / 1024 / 1024)}MB)`
     }
     if (rpm && linuxRpm) {
-      linuxRpm.href = rpm.browser_download_url
+      linuxRpm.href = rpm.url
       linuxRpm.textContent = `${rpm.name} (${Math.round(rpm.size / 1024 / 1024)}MB)`
     }
   }

@@ -1,0 +1,36 @@
+# Mirrors the latest stable desktop installers from pblsketch/ieumoffice
+# GitHub Releases into Cloudflare R2 (`ieumoffice-downloads`), so users on
+# networks that block GitHub or Microsoft Store can download directly from
+# ieumoffice.com/download/<file>.
+
+name: Mirror releases to R2
+
+on:
+  schedule:
+    - cron: '15 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mirror-releases
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Sync latest installers to Cloudflare R2
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: node scripts/mirror-releases.mjs

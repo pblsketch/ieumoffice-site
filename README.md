@@ -22,7 +22,7 @@ npm run build    # dist/ 에 만들기
 
 검색 등록: `robots.txt`와 `sitemap.xml`이 `public/`에 있습니다. 페이지를 더하면 `sitemap.xml`에도 넣고, 각 페이지 `<head>`에 `canonical`을 `https://ieumoffice.com/...`으로 답니다.
 
-내려받기 버튼은 페이지가 열릴 때 GitHub API로 최신 릴리스의 `IeumOffice-Setup-*.exe`를 찾아 연결합니다. Mac은 `-arm64.dmg`(Apple Silicon)와 `-x64.dmg`(Intel)를 따로 찾아 두 줄로 안내하고, 그 버전에 없는 파일은 "준비 중"으로 둡니다. 찾지 못하면 릴리스 페이지로 갑니다. 새 버전을 낼 때 사이트를 다시 올릴 필요는 없습니다.
+내려받기 버튼은 페이지가 열릴 때 먼저 이 사이트의 R2 미러(`/api/releases`)를 읽어 `/download/<파일명>`으로 직접 연결합니다. 그래서 GitHub와 Microsoft Store가 막힌 기관·행정망에서도 `ieumoffice.com`만 열리면 설치 파일을 바로 받을 수 있습니다. 미러가 아직 없거나 응답하지 않을 때는 GitHub API로 최신 릴리스의 `IeumOffice-Setup-*.exe`·Mac(`-arm64.dmg`, `-x64.dmg`)·Linux 파일을 찾아 연결합니다. R2 버킷(`ieumoffice-downloads`)은 `.github/workflows/mirror-releases.yml`(`scripts/mirror-releases.mjs`)이 6시간마다 또는 수동 실행 때 GitHub 릴리스에서 최신 정식 설치 파일을 복제하고 직전 1세대만 남긴 채 정리합니다. 이 워크플로는 저장소 secrets의 `CLOUDFLARE_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`를 씁니다. 새 버전을 낼 때 사이트를 다시 올릴 필요는 없습니다.
 
 ## 여러 언어
 

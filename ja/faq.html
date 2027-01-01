@@ -70,6 +70,7 @@
         <a href="#chatgpt">ChatGPT の接続</a>
         <a href="#gemini">Gemini の有料プラン</a>
         <a href="#business">企業での利用</a>
+        <a href="#restricted-network">制限のあるネットワーク</a>
         <a href="#hwp-compare">Hancom Hangul との比較</a>
         <a href="#local-llm">ローカル LLM</a>
         <a href="#ai-retry">AI の再試行</a>
@@ -371,6 +372,24 @@
             </p>
             <p>
               ライセンスの全文は <a class="text-link" href="https://github.com/pblsketch/ieumoffice/blob/main/LICENSE" rel="noopener">GitHub の LICENSE</a> にあります。
+            </p>
+          </div>
+        </section>
+
+        <section class="guide" id="restricted-network">
+          <div class="guide-head">
+            <p class="guide-tag">社内・閉域網</p>
+            <h2>GitHub や Microsoft Store がブロックされた機関・社内ネットワークでも入手できますか？</h2>
+          </div>
+          <div class="faq-answer">
+            <p>
+              GitHub と Microsoft Store だけが制限されていて、このサイト（ieumoffice.com）を開ける環境なら、<a class="text-link" href="/ja/#download">ダウンロード欄</a>から GitHub を経由せずにインストーラーを直接ダウンロードできます。
+            </p>
+            <p>
+              外部インターネットにつながらない閉域網では、公式配布元から入手したインストーラーを改変せずに、組織内の共有フォルダーや社内配布システムへ置いて利用できます（Apache License 2.0）。改変して再配布する場合は、<a class="text-link" href="/ja/legal.html#name">法的事項</a>のライセンスと名称の基準に従ってください。
+            </p>
+            <p>
+              インターネットがなくても文書の編集と保存はすべて使えます。<b>設定 → エディターと AI</b> で AI 機能をオフにでき、アプリは利用統計を送りません。セキュリティ確認に必要な送信内容は<a class="text-link" href="/ja/privacy.html">プライバシーポリシー</a>にまとめており、GitHub でビルドされたインストーラーは <code>gh attestation verify</code> で出所を確認できます。
             </p>
           </div>
         </section>

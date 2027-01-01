@@ -2,3 +2,7 @@ name = "ieumoffice-site"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-11-27"
 compatibility_flags = ["nodejs_compat"]
+
+[[r2_buckets]]
+binding = "DOWNLOADS"
+bucket_name = "ieumoffice-downloads"
