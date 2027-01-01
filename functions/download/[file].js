@@ -30,11 +30,11 @@ function commonHeaders(file, head) {
       : head.httpMetadata?.contentType || 'application/octet-stream',
     'Accept-Ranges': 'bytes',
     'Cache-Control': manifest
-      ? 'public, max-age=60, s-maxage=300, must-revalidate'
+      ? 'public, max-age=60, must-revalidate'
       : 'public, max-age=31536000, immutable',
-    'CDN-Cache-Control': manifest
-      ? 'public, s-maxage=300, must-revalidate'
-      : 'public, max-age=31536000, immutable',
+    // Keep edge cache off so every download passes through the Function and is
+    // counted in D1 (R2 -> Pages streaming stays inside Cloudflare at $0 egress).
+    'CDN-Cache-Control': 'no-store',
     'X-Content-Type-Options': 'nosniff',
   })
   if (!manifest) {
